@@ -183,7 +183,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h
     loginError.textContent = message;
   }
 
-  async function showApp(user) {
+ async function showApp(user) {
   const { data, error } = await client
     .from("admins")
     .select("display_name")
@@ -205,13 +205,9 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h
 
   loginScreen.classList.add("hidden");
   appScreen.classList.remove("hidden");
+
   await openPage("dashboard");
 }
-    document.getElementById("adminName").textContent = data.display_name;
-    loginScreen.classList.add("hidden");
-    appScreen.classList.remove("hidden");
-    await openPage("dashboard");
-  }
 
   document.getElementById("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
