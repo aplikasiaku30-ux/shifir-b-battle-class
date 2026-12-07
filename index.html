@@ -184,18 +184,29 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h
   }
 
   async function showApp(user) {
-    const { data, error } = await client
-      .from("admins")
-      .select("display_name")
-      .eq("user_id", user.id)
-      .maybeSingle();
+  const { data, error } = await client
+    .from("admins")
+    .select("display_name")
+    .eq("user_id", user.id)
+    .maybeSingle();
 
-    if (error || !data) {
-      await client.auth.signOut();
-      showLogin("Akun ini belum terdaftar sebagai administrator Shifir B.");
-      return;
-    }
+  if (error) {
+    showLogin("Gagal membaca data admin: " + error.message);
+    return;
+  }
 
+  if (!data) {
+    showLogin("UID akun ini belum ditemukan di tabel admins.");
+    return;
+  }
+
+  document.getElementById("adminName").textContent =
+    data.display_name || "Administrator";
+
+  loginScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
+  await openPage("dashboard");
+}
     document.getElementById("adminName").textContent = data.display_name;
     loginScreen.classList.add("hidden");
     appScreen.classList.remove("hidden");
