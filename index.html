@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101b32">
 <title>Shifir B - Battle Class | Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -18,23 +20,28 @@
   --white:#fff;
   --border:#e8ecf3;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
+
 button,input {font:inherit}
 .hidden {display:none!important}
 
 .login-wrap {
   min-height:100vh;
+  min-height:100dvh;
   display:grid;
   place-items:center;
   padding:22px;
   background:radial-gradient(circle at top right,#304c70,var(--navy) 65%);
 }
+
 .login-card {
   background:white;
   width:100%;
@@ -43,6 +50,7 @@ button,input {font:inherit}
   border-radius:22px;
   box-shadow:0 20px 70px #0004;
 }
+
 .logo {
   width:58px;
   height:58px;
@@ -55,23 +63,38 @@ button,input {font:inherit}
   font-weight:900;
   margin-bottom:20px;
 }
+
 h1 {font-size:24px;margin:0 0 8px}
-.sub {color:var(--muted);font-size:14px;line-height:1.6}
+
+.sub {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
 label {
   display:block;
   font-size:13px;
   font-weight:bold;
   margin:20px 0 8px;
 }
+
 input {
   width:100%;
   padding:14px;
   border:1px solid var(--border);
   border-radius:10px;
   outline:none;
+  background:white;
+  color:var(--text);
 }
-input:focus {border-color:#5876a5}
-.primary, .primary-btn {
+
+input:focus {
+  border-color:#5876a5;
+  box-shadow:0 0 0 3px #5876a51a;
+}
+
+.primary,.primary-btn {
   border:0;
   background:var(--navy);
   color:white;
@@ -80,8 +103,18 @@ input:focus {border-color:#5876a5}
   font-weight:bold;
   cursor:pointer;
 }
-.primary:disabled, .primary-btn:disabled {opacity:.6;cursor:wait}
-.login-card .primary {width:100%;margin-top:22px;padding:14px 18px}
+
+.primary:disabled,.primary-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.login-card .primary {
+  width:100%;
+  margin-top:22px;
+  padding:14px 18px;
+}
+
 .secondary-btn {
   border:1px solid var(--border);
   background:white;
@@ -90,6 +123,7 @@ input:focus {border-color:#5876a5}
   border-radius:10px;
   cursor:pointer;
 }
+
 .error {
   color:#c0392b;
   font-size:13px;
@@ -97,7 +131,19 @@ input:focus {border-color:#5876a5}
   line-height:1.5;
   overflow-wrap:anywhere;
 }
-.shell {min-height:100vh;display:flex}
+
+.success {
+  color:#16834a;
+  font-size:13px;
+  margin-top:12px;
+}
+
+.shell {
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+}
+
 aside {
   width:245px;
   background:var(--navy);
@@ -105,6 +151,7 @@ aside {
   padding:24px 15px;
   flex-shrink:0;
 }
+
 .brand {
   display:flex;
   align-items:center;
@@ -112,6 +159,7 @@ aside {
   padding:0 10px 26px;
   border-bottom:1px solid #ffffff20;
 }
+
 .brand-icon {
   width:42px;
   height:42px;
@@ -123,14 +171,17 @@ aside {
   font-weight:900;
   font-size:19px;
 }
+
 .brand strong {display:block;font-size:15px}
 .brand small {color:#aab7cc;font-size:11px}
+
 .nav-title {
   color:#8797b1;
   font-size:10px;
   letter-spacing:1.5px;
   margin:26px 10px 12px;
 }
+
 .nav button {
   width:100%;
   text-align:left;
@@ -143,16 +194,20 @@ aside {
   margin:3px 0;
   font-size:13px;
 }
+
 .nav button.active,.nav button:hover {
   background:#ffffff15;
   color:white;
 }
+
 .nav button span {
   display:inline-block;
   width:27px;
   color:var(--gold);
 }
+
 main {flex:1;min-width:0}
+
 header {
   height:75px;
   background:white;
@@ -161,10 +216,23 @@ header {
   align-items:center;
   justify-content:space-between;
   padding:0 30px;
+  gap:12px;
 }
+
 header strong {font-size:15px}
-.admin-info {color:var(--muted);font-size:13px}
-.content {padding:30px;max-width:1300px;margin:auto}
+
+.admin-info {
+  color:var(--muted);
+  font-size:13px;
+  text-align:right;
+}
+
+.content {
+  padding:30px;
+  max-width:1300px;
+  margin:auto;
+}
+
 .welcome {
   background:linear-gradient(115deg,#172845,#304e73);
   color:white;
@@ -173,8 +241,10 @@ header strong {font-size:15px}
   position:relative;
   overflow:hidden;
 }
+
 .welcome h1 {font-size:23px;margin-bottom:9px}
 .welcome p {color:#d0d9e8;margin:0;font-size:14px}
+
 .welcome:after {
   content:"SB";
   position:absolute;
@@ -183,28 +253,43 @@ header strong {font-size:15px}
   font-size:100px;
   font-weight:900;
   color:#ffffff0b;
+  pointer-events:none;
 }
+
 .section-head {
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin:28px 0 15px;
 }
+
 .section-head h2 {font-size:17px;margin:0}
+
 .cards {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:16px;
 }
+
 .stat {
   background:white;
   border:1px solid var(--border);
   border-radius:15px;
   padding:20px;
+  min-width:0;
 }
+
 .stat-label {color:var(--muted);font-size:12px}
-.stat-value {font-size:28px;font-weight:800;margin:13px 0 5px}
+
+.stat-value {
+  font-size:28px;
+  font-weight:800;
+  margin:13px 0 5px;
+  overflow-wrap:anywhere;
+}
+
 .stat-note {color:var(--muted);font-size:11px}
+
 .stat-icon {
   width:36px;
   height:36px;
@@ -215,20 +300,30 @@ header strong {font-size:15px}
   color:#304e73;
   font-weight:bold;
 }
+
 .lower {
   display:grid;
   grid-template-columns:1.4fr 1fr;
   gap:16px;
   margin-top:20px;
 }
+
 .panel {
   background:white;
   border:1px solid var(--border);
   border-radius:15px;
   padding:21px;
+  min-width:0;
 }
+
 .panel h3 {margin:0 0 15px;font-size:15px}
-.quick {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.quick {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
 .quick button {
   border:1px solid var(--border);
   background:white;
@@ -238,13 +333,19 @@ header strong {font-size:15px}
   cursor:pointer;
   color:var(--text);
 }
-.quick button:hover {border-color:#9aaac2;background:#f8faff}
+
+.quick button:hover {
+  border-color:#9aaac2;
+  background:#f8faff;
+}
+
 .quick small {
   display:block;
   color:var(--muted);
   margin-top:5px;
   font-size:11px;
 }
+
 .notice {
   background:#f7f8fb;
   border-radius:10px;
@@ -253,29 +354,47 @@ header strong {font-size:15px}
   font-size:13px;
   line-height:1.6;
 }
+
 .logout {
   background:#ffffff12!important;
   color:#ffcece!important;
   margin-top:20px!important;
 }
+
 .module-page {
   background:white;
   border:1px solid var(--border);
   border-radius:15px;
   padding:25px;
 }
+
 .module-page h2 {margin-top:0}
-th, td {
+
+.table-wrap {
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:580px;
+}
+
+th,td {
   padding:12px 10px;
   border-bottom:1px solid var(--border);
   text-align:left;
   font-size:13px;
 }
+
 th {
   color:var(--muted);
   font-size:12px;
   background:#f8faff;
 }
+
 .action-btn {
   border:1px solid var(--border);
   background:#f8faff;
@@ -285,300 +404,884 @@ th {
   cursor:pointer;
   font-size:12px;
   margin-right:6px;
+  margin-bottom:4px;
 }
+
 .action-btn:hover {border-color:#9aaac2}
+
+button:focus-visible {
+  outline:3px solid #f2bd5580;
+  outline-offset:2px;
+}
+
+.loading {
+  color:var(--muted);
+  padding:20px;
+  text-align:center;
+}
 
 @media(max-width:900px) {
   aside {width:205px}
   .cards {grid-template-columns:repeat(2,1fr)}
   .lower {grid-template-columns:1fr}
 }
+
 @media(max-width:620px) {
   .shell {display:block}
-  aside {width:100%;padding:13px}
+
+  aside {
+    width:100%;
+    padding:13px;
+  }
+
   .brand {padding:0 8px 12px}
+
   .nav-title {margin:13px 8px 6px}
-  .nav {display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
-  .nav button {margin:0;padding:10px;font-size:12px}
-  header {height:58px;padding:0 16px}
+
+  .nav {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2px;
+  }
+
+  .nav button {
+    margin:0;
+    padding:10px;
+    font-size:12px;
+  }
+
+  header {
+    height:58px;
+    padding:0 16px;
+  }
+
   .content {padding:16px}
+
   .cards {gap:9px}
+
   .stat {padding:14px}
+
   .stat-value {font-size:23px}
+
   .welcome {padding:22px}
-  .welcome:after {font-size:65px;right:10px}
+
+  .welcome:after {
+    font-size:65px;
+    right:10px;
+  }
+
   .quick {grid-template-columns:1fr}
+
+  .panel,.module-page {padding:16px}
+
+  .login-card {padding:25px 21px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- =====================================
+     HALAMAN LOGIN
+===================================== -->
+
 <div id="loginScreen" class="login-wrap">
+
   <div class="login-card">
+
     <div class="logo">SB</div>
+
     <h1>Shifir B</h1>
+
     <div class="sub">
       Battle Class · Administrator Panel<br>
       Silakan masuk menggunakan akun admin.
     </div>
 
     <form id="loginForm">
+
       <label for="email">Email Admin</label>
-      <input id="email" type="email" placeholder="Email admin"
-        required autocomplete="username">
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email admin"
+        required
+        autocomplete="username"
+      >
 
       <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Password admin"
-        required autocomplete="current-password">
 
-      <button class="primary" id="loginButton" type="submit">
+      <input
+        id="password"
+        type="password"
+        placeholder="Password admin"
+        required
+        autocomplete="current-password"
+      >
+
+      <button
+        class="primary"
+        id="loginButton"
+        type="submit"
+      >
         Masuk ke Panel Admin
       </button>
-      <div id="loginError" class="error"></div>
+
+      <div
+        id="loginError"
+        class="error"
+        role="alert"
+      ></div>
+
     </form>
+
   </div>
 </div>
 
+
+<!-- =====================================
+     APLIKASI ADMIN
+===================================== -->
+
 <div id="appScreen" class="shell hidden">
+
   <aside>
+
     <div class="brand">
+
       <div class="brand-icon">SB</div>
+
       <div>
         <strong>SHIFIR B</strong>
         <small>BATTLE CLASS ADMIN</small>
       </div>
+
     </div>
 
     <div class="nav-title">MENU UTAMA</div>
 
     <nav class="nav" id="navigation">
-      <button class="active" data-page="dashboard"><span>⌂</span>Dashboard</button>
-      <button data-page="students"><span>♙</span>Data Murid</button>
-      <button data-page="questions"><span>▤</span>Bank Soal</button>
-      <button data-page="add-question"><span>＋</span>Tambah Soal</button>
-      <button data-page="import"><span>⇧</span>Import Excel</button>
-      <button data-page="rounds"><span>◷</span>Pengaturan Babak</button>
-      <button data-page="rooms"><span>▦</span>Room Pertandingan</button>
-      <button data-page="history"><span>◴</span>Riwayat Battle</button>
-      <button data-page="ranking"><span>♛</span>Peringkat Murid</button>
+
+      <button class="active" data-page="dashboard">
+        <span>⌂</span>Dashboard
+      </button>
+
+      <button data-page="students">
+        <span>♙</span>Data Murid
+      </button>
+
+      <button data-page="questions">
+        <span>▤</span>Bank Soal
+      </button>
+
+      <button data-page="add-question">
+        <span>＋</span>Tambah Soal
+      </button>
+
+      <button data-page="import">
+        <span>⇧</span>Import Excel
+      </button>
+
+      <button data-page="rounds">
+        <span>◷</span>Pengaturan Babak
+      </button>
+
+      <button data-page="rooms">
+        <span>▦</span>Room Pertandingan
+      </button>
+
+      <button data-page="history">
+        <span>◴</span>Riwayat Battle
+      </button>
+
+      <button data-page="ranking">
+        <span>♛</span>Peringkat Murid
+      </button>
+
     </nav>
 
     <button class="nav logout" id="logoutButton">
       ↪ Keluar dari akun
     </button>
+
   </aside>
 
+
   <main>
+
     <header>
+
       <strong id="pageTitle">Dashboard</strong>
-      <div class="admin-info" id="adminName">Administrator</div>
+
+      <div class="admin-info" id="adminName">
+        Administrator
+      </div>
+
     </header>
+
     <div class="content" id="pageContent"></div>
+
   </main>
+
 </div>
 
+
 <script>
-// KONFIGURASI SUPABASE
-const SUPABASE_URL = "https://zsxhyphbkawkzitdszld.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h";
 
-// MEMBUAT KONEKSI SUPABASE
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+// ==================================================
+// 1. KONFIGURASI SUPABASE
+// ==================================================
 
-// ELEMEN HALAMAN
-const loginScreen = document.getElementById("loginScreen");
-const appScreen = document.getElementById("appScreen");
-const loginError = document.getElementById("loginError");
-const loginButton = document.getElementById("loginButton");
-const pageContent = document.getElementById("pageContent");
+const SUPABASE_URL =
+  "https://zsxhyphbkawkzitdszld.supabase.co";
 
-const pageNames = {
-  dashboard:"Dashboard",
-  students:"Data Murid",
-  questions:"Bank Soal",
-  "add-question":"Tambah Soal",
-  import:"Import Soal Excel",
-  rounds:"Pengaturan Babak",
-  rooms:"Room Pertandingan",
-  history:"Riwayat Battle",
-  ranking:"Peringkat Murid"
-};
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h";
 
-function showLogin(message = "") {
-  appScreen.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-  loginError.textContent = message;
+if (!window.supabase) {
+  document.getElementById("loginError").textContent =
+    "Library Supabase gagal dimuat. Periksa koneksi internet.";
+  throw new Error("Supabase library tidak tersedia.");
 }
 
-// MEMERIKSA ADMIN DAN MEMBUKA DASHBOARD
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+
+// ==================================================
+// 2. ELEMEN HALAMAN
+// ==================================================
+
+const loginScreen =
+  document.getElementById("loginScreen");
+
+const appScreen =
+  document.getElementById("appScreen");
+
+const loginError =
+  document.getElementById("loginError");
+
+const loginButton =
+  document.getElementById("loginButton");
+
+const pageContent =
+  document.getElementById("pageContent");
+
+const pageTitle =
+  document.getElementById("pageTitle");
+
+const adminName =
+  document.getElementById("adminName");
+
+
+const pageNames = {
+  dashboard: "Dashboard",
+  students: "Data Murid",
+  questions: "Bank Soal",
+  "add-question": "Tambah Soal",
+  import: "Import Soal Excel",
+  rounds: "Pengaturan Babak",
+  rooms: "Room Pertandingan",
+  history: "Riwayat Battle",
+  ranking: "Peringkat Murid"
+};
+
+
+// ==================================================
+// 3. STATUS AUTENTIKASI
+// ==================================================
+
+let currentUserId = null;
+let authProcessing = false;
+let authGeneration = 0;
+let currentPage = "dashboard";
+
+
+// ==================================================
+// 4. FUNGSI TAMPILAN LOGIN
+// ==================================================
+
+function showLogin(message = "") {
+
+  appScreen.classList.add("hidden");
+
+  loginScreen.classList.remove("hidden");
+
+  loginError.textContent = message;
+
+  currentUserId = null;
+  authProcessing = false;
+
+}
+
+
+// ==================================================
+// 5. FUNGSI MENAMPILKAN DASHBOARD ADMIN
+// ==================================================
+
 async function showApp(user) {
+
+  if (!user || !user.id) {
+
+    showLogin(
+      "Sesi tidak valid. Silakan masuk kembali."
+    );
+
+    return false;
+  }
+
+  if (authProcessing) {
+
+    if (currentUserId === user.id) {
+      return false;
+    }
+
+    return false;
+  }
+
+  authProcessing = true;
+  currentUserId = user.id;
+
+  const generation = ++authGeneration;
+
   try {
+
+    loginError.textContent = "";
+
+    // Memeriksa UID administrator
     const { data, error } = await client
       .from("admins")
-      .select("display_name")
+      .select("user_id,display_name")
       .eq("user_id", user.id)
       .maybeSingle();
 
+    if (generation !== authGeneration) {
+      return false;
+    }
+
     if (error) {
-      showLogin("Gagal membaca data admin: " + error.message);
-      return;
+
+      console.error(
+        "Kesalahan membaca admins:",
+        error
+      );
+
+      showLogin(
+        "Autentikasi berhasil, tetapi data admin gagal dibaca. " +
+        "Periksa kebijakan RLS tabel admins. " +
+        "Detail: " + error.message
+      );
+
+      return false;
     }
 
     if (!data) {
-      showLogin("UID akun ini belum ditemukan di tabel admins.");
-      return;
+
+      showLogin(
+        "Akun berhasil login, tetapi UID belum terdaftar " +
+        "sebagai administrator di tabel admins."
+      );
+
+      return false;
     }
 
-    document.getElementById("adminName").textContent =
-      data.display_name || "Administrator";
+    // Menampilkan nama admin
+    adminName.textContent =
+      data.display_name ||
+      user.email ||
+      "Administrator";
 
+    // Membuka aplikasi
     loginScreen.classList.add("hidden");
     appScreen.classList.remove("hidden");
 
     await openPage("dashboard");
 
-  } catch (error) {
-    console.error("Kesalahan membuka dashboard:", error);
-    showLogin("Kesalahan membuka dashboard: " + error.message);
-  }
-}
-
-// PROSES LOGIN ADMIN
-document.getElementById("loginForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  loginButton.disabled = true;
-  loginButton.textContent = "Memeriksa akun...";
-  loginError.textContent = "";
-
-  try {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    const { data, error } = await client.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-    if (error) {
-      throw new Error(error.message);
-    }
-
-    if (!data.user) {
-      throw new Error("Data pengguna tidak ditemukan.");
-    }
-
-    await showApp(data.user);
+    return true;
 
   } catch (error) {
-    console.error("Login error:", error);
-    loginError.textContent = "Login gagal: " + error.message;
+
+    console.error(
+      "Kesalahan membuka aplikasi:",
+      error
+    );
+
+    if (generation === authGeneration) {
+
+      showLogin(
+        "Gagal membuka aplikasi: " + error.message
+      );
+
+    }
+
+    return false;
 
   } finally {
-    loginButton.disabled = false;
-    loginButton.textContent = "Masuk ke Panel Admin";
-  }
-});
 
-// LOGOUT ADMIN
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  const { error } = await client.auth.signOut();
+    if (generation === authGeneration) {
+      authProcessing = false;
+    }
 
-  if (error) {
-    alert("Gagal keluar: " + error.message);
-    return;
   }
 
-  showLogin();
-});
+}
 
-// NAVIGASI MENU
-document.getElementById("navigation").addEventListener("click", async (event) => {
-  const button = event.target.closest("button[data-page]");
-  if (!button) return;
 
-  document.querySelectorAll("#navigation button").forEach(item => {
-    item.classList.remove("active");
+// ==================================================
+// 6. PROSES LOGIN ADMIN
+// ==================================================
+
+document
+  .getElementById("loginForm")
+  .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (loginButton.disabled) return;
+
+    const email = document
+      .getElementById("email")
+      .value
+      .trim()
+      .toLowerCase();
+
+    const password = document
+      .getElementById("password")
+      .value;
+
+    if (!email || !password) {
+
+      loginError.textContent =
+        "Email dan password wajib diisi.";
+
+      return;
+    }
+
+    loginButton.disabled = true;
+
+    loginButton.textContent =
+      "Memverifikasi akun...";
+
+    loginError.textContent = "";
+
+    try {
+
+      const { data, error } =
+        await client.auth.signInWithPassword({
+
+          email: email,
+          password: password
+
+        });
+
+      if (error) {
+
+        const message =
+          error.message.toLowerCase();
+
+        if (
+          message.includes("invalid login credentials") ||
+          message.includes("invalid credentials")
+        ) {
+
+          throw new Error(
+            "Email atau password salah."
+          );
+
+        }
+
+        if (
+          message.includes("email not confirmed")
+        ) {
+
+          throw new Error(
+            "Email belum dikonfirmasi di Supabase."
+          );
+
+        }
+
+        throw new Error(error.message);
+
+      }
+
+      if (!data || !data.user) {
+
+        throw new Error(
+          "Data pengguna tidak ditemukan."
+        );
+
+      }
+
+      // Membuka dashboard setelah autentikasi berhasil.
+      // Tidak menunggu event SIGNED_IN agar tidak terjadi
+      // proses pembukaan halaman secara ganda.
+
+      await showApp(data.user);
+
+    } catch (error) {
+
+      console.error("Login error:", error);
+
+      loginError.textContent =
+        "Login gagal: " + error.message;
+
+    } finally {
+
+      loginButton.disabled = false;
+
+      loginButton.textContent =
+        "Masuk ke Panel Admin";
+
+    }
+
   });
 
-  button.classList.add("active");
-  await openPage(button.dataset.page);
-});
 
-// MENGHITUNG DATA DATABASE
-async function getCount(table) {
+// ==================================================
+// 7. LOGOUT ADMIN
+// ==================================================
+
+document
+  .getElementById("logoutButton")
+  .addEventListener("click", async function() {
+
+    const button = this;
+
+    button.disabled = true;
+
+    try {
+
+      // Membatalkan proses autentikasi sebelumnya
+      authGeneration++;
+
+      authProcessing = false;
+      currentUserId = null;
+
+      const { error } =
+        await client.auth.signOut();
+
+      if (error) throw error;
+
+      showLogin(
+        "Anda berhasil keluar dari akun."
+      );
+
+    } catch (error) {
+
+      alert(
+        "Gagal keluar: " + error.message
+      );
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
+  });
+
+
+// ==================================================
+// 8. PEMANTAUAN STATUS LOGIN
+// ==================================================
+
+client.auth.onAuthStateChange(
+  (event, session) => {
+
+    // Hanya menangani logout di sini.
+    // SIGNED_IN ditangani langsung oleh fungsi login.
+
+    if (event === "SIGNED_OUT") {
+
+      authGeneration++;
+
+      authProcessing = false;
+      currentUserId = null;
+
+      showLogin();
+
+    }
+
+  }
+);
+
+
+// ==================================================
+// 9. PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+// ==================================================
+
+async function checkExistingSession() {
+
   try {
-    const { count, error } = await client
-      .from(table)
-      .select("*", { count:"exact", head:true });
+
+    const { data, error } =
+      await client.auth.getSession();
 
     if (error) {
-      console.error("Gagal menghitung " + table, error);
+
+      console.error(
+        "Pemeriksaan sesi gagal:",
+        error
+      );
+
+      showLogin(
+        "Tidak dapat memeriksa sesi: " +
+        error.message
+      );
+
+      return;
+    }
+
+    if (
+      data.session &&
+      data.session.user
+    ) {
+
+      await showApp(data.session.user);
+
+    } else {
+
+      showLogin();
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Kesalahan pemeriksaan sesi:",
+      error
+    );
+
+    showLogin(
+      "Kesalahan sesi: " + error.message
+    );
+
+  }
+
+}
+
+
+// ==================================================
+// 10. NAVIGASI MENU
+// ==================================================
+
+document
+  .getElementById("navigation")
+  .addEventListener("click", async function(event) {
+
+    const button =
+      event.target.closest("button[data-page]");
+
+    if (!button) return;
+
+    document
+      .querySelectorAll("#navigation button")
+      .forEach(item => {
+
+        item.classList.remove("active");
+
+      });
+
+    button.classList.add("active");
+
+    await openPage(button.dataset.page);
+
+  });
+
+
+// ==================================================
+// 11. FUNGSI HITUNG DATABASE
+// ==================================================
+
+async function getCount(table) {
+
+  try {
+
+    const { count, error } = await client
+      .from(table)
+      .select("*", {
+        count: "exact",
+        head: true
+      });
+
+    if (error) {
+
+      console.error(
+        "Gagal menghitung " + table,
+        error
+      );
+
       return "—";
+
     }
 
     return count ?? 0;
 
   } catch (error) {
+
     console.error(error);
+
     return "—";
+
   }
+
 }
 
-// MEMBUKA HALAMAN
+
+// ==================================================
+// 12. FUNGSI KEAMANAN TAMPILAN TEKS
+// ==================================================
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]
+  );
+
+}
+
+
+// ==================================================
+// 13. MEMBUKA HALAMAN
+// ==================================================
+
 async function openPage(page) {
-  document.getElementById("pageTitle").textContent =
+
+  currentPage = page;
+
+  pageTitle.textContent =
     pageNames[page] || "Dashboard";
 
+
+  // ================================================
   // HALAMAN DATA MURID
+  // ================================================
+
   if (page === "students") {
+
     pageContent.innerHTML = `
+
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:12px;
+          flex-wrap:wrap
+        ">
+
           <div>
+
             <h3>Data Murid Shifir B</h3>
-            <p class="sub" style="margin:4px 0 0">Kelola peserta Battle Class</p>
+
+            <p class="sub" style="margin:4px 0 0">
+              Kelola peserta Battle Class
+            </p>
+
           </div>
-          <button id="addStudentBtn" class="primary-btn">+ Tambah Murid</button>
+
+          <button
+            id="addStudentBtn"
+            class="primary-btn"
+          >
+            + Tambah Murid
+          </button>
+
         </div>
 
-        <input id="searchStudent" type="text"
+        <input
+          id="searchStudent"
+          type="text"
           placeholder="Cari ID atau nama murid..."
-          style="width:100%;padding:12px;margin:16px 0">
+          style="width:100%;padding:12px;margin:16px 0"
+        >
 
         <div id="studentFormArea"></div>
-        <div id="studentTable">Memuat data murid...</div>
+
+        <div id="studentTable">
+          Memuat data murid...
+        </div>
+
       </div>
+
     `;
 
-    const formArea = document.getElementById("studentFormArea");
-    const tableArea = document.getElementById("studentTable");
+    const formArea =
+      document.getElementById("studentFormArea");
+
+    const tableArea =
+      document.getElementById("studentTable");
+
+
+    // ==============================================
+    // MEMUAT DATA MURID
+    // ==============================================
 
     async function loadStudents(keyword = "") {
+
+      tableArea.innerHTML =
+        '<div class="loading">Memuat data murid...</div>';
+
       const { data, error } = await client
         .from("students")
         .select("*")
         .order("full_name");
 
       if (error) {
-        tableArea.textContent = "Gagal memuat data: " + error.message;
+
+        tableArea.textContent =
+          "Gagal memuat data: " + error.message;
+
         return;
+
       }
 
-      const q = keyword.trim().toLowerCase();
-      const filtered = (data || []).filter(s =>
-        (s.full_name || "").toLowerCase().includes(q) ||
-        (s.student_code || "").toLowerCase().includes(q)
-      );
+      const q = keyword
+        .trim()
+        .toLowerCase();
+
+      const filtered = (data || []).filter(s => {
+
+        return (
+          (s.full_name || "")
+            .toLowerCase()
+            .includes(q) ||
+
+          (s.student_code || "")
+            .toLowerCase()
+            .includes(q)
+
+        );
+
+      });
+
 
       if (!filtered.length) {
+
         tableArea.innerHTML = `
-          <div style="overflow-x:auto">
-            <table style="width:100%;border-collapse:collapse">
+
+          <div class="table-wrap">
+
+            <table>
+
               <thead>
                 <tr>
                   <th>ID Murid</th>
@@ -588,23 +1291,45 @@ async function openPage(page) {
                   <th>Aksi</th>
                 </tr>
               </thead>
+
               <tbody>
+
                 <tr>
-                  <td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">
+
+                  <td
+                    colspan="5"
+                    style="
+                      text-align:center;
+                      padding:20px;
+                      color:var(--muted)
+                    "
+                  >
                     Belum ada data murid.
                   </td>
+
                 </tr>
+
               </tbody>
+
             </table>
+
           </div>
+
         `;
+
         return;
+
       }
 
+
       tableArea.innerHTML = `
-        <div style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse">
+
+        <div class="table-wrap">
+
+          <table>
+
             <thead>
+
               <tr>
                 <th>ID Murid</th>
                 <th>Nama</th>
@@ -612,302 +1337,667 @@ async function openPage(page) {
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
+
             </thead>
+
             <tbody>
+
               ${filtered.map(s => `
+
                 <tr>
-                  <td>${s.student_code || "-"}</td>
-                  <td>${s.full_name || "-"}</td>
-                  <td>${s.birth_date || "-"}</td>
-                  <td>${s.is_active ? "Aktif" : "Nonaktif"}</td>
+
                   <td>
-                    <button class="action-btn" data-edit="${s.id}">Edit</button>
-                    <button class="action-btn" data-toggle="${s.id}" data-active="${s.is_active}">
-                      ${s.is_active ? "Nonaktifkan" : "Aktifkan"}
-                    </button>
+                    ${escapeHTML(s.student_code || "-")}
                   </td>
+
+                  <td>
+                    ${escapeHTML(s.full_name || "-")}
+                  </td>
+
+                  <td>
+                    ${escapeHTML(s.birth_date || "-")}
+                  </td>
+
+                  <td>
+                    ${s.is_active ? "Aktif" : "Nonaktif"}
+                  </td>
+
+                  <td>
+
+                    <button
+                      class="action-btn"
+                      data-edit="${escapeHTML(s.id)}"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      class="action-btn"
+                      data-toggle="${escapeHTML(s.id)}"
+                      data-active="${s.is_active}"
+                    >
+                      ${s.is_active
+                        ? "Nonaktifkan"
+                        : "Aktifkan"}
+                    </button>
+
+                  </td>
+
                 </tr>
+
               `).join("")}
+
             </tbody>
+
           </table>
+
         </div>
+
       `;
+
     }
+
+
+    // ==============================================
+    // FORM TAMBAH DAN EDIT MURID
+    // ==============================================
 
     function showStudentForm(student = null) {
+
       formArea.innerHTML = `
-        <div class="panel" style="margin:15px 0;background:#fafbfe">
-          <h3>${student ? "Edit Murid" : "Tambah Murid"}</h3>
+
+        <div
+          class="panel"
+          style="
+            margin:15px 0;
+            background:#fafbfe
+          "
+        >
+
+          <h3>
+            ${student ? "Edit Murid" : "Tambah Murid"}
+          </h3>
+
           <form id="studentForm">
-            <label for="studentCode">ID Murid</label>
-            <input id="studentCode" required
-              value="${student?.student_code || ""}"
+
+            <label for="studentCode">
+              ID Murid
+            </label>
+
+            <input
+              id="studentCode"
+              required
+              value="${escapeHTML(student?.student_code || "")}"
               ${student ? "readonly" : ""}
-              style="width:100%;padding:11px;margin:7px 0 12px">
+              style="width:100%;padding:11px;margin:7px 0 12px"
+            >
 
-            <label for="studentName">Nama Lengkap</label>
-            <input id="studentName" required
-              value="${student?.full_name || ""}"
-              style="width:100%;padding:11px;margin:7px 0 12px">
+            <label for="studentName">
+              Nama Lengkap
+            </label>
 
-            <label for="studentBirth">Tanggal Lahir</label>
-            <input id="studentBirth" type="date" required
-              value="${student?.birth_date || ""}"
-              style="width:100%;padding:11px;margin:7px 0 16px">
+            <input
+              id="studentName"
+              required
+              value="${escapeHTML(student?.full_name || "")}"
+              style="width:100%;padding:11px;margin:7px 0 12px"
+            >
 
-            <button type="submit" class="primary-btn">Simpan</button>
-            <button type="button" id="cancelStudent" class="secondary-btn">Batal</button>
-            <p id="studentFormMessage" class="error"></p>
+            <label for="studentBirth">
+              Tanggal Lahir
+            </label>
+
+            <input
+              id="studentBirth"
+              type="date"
+              required
+              value="${escapeHTML(student?.birth_date || "")}"
+              style="width:100%;padding:11px;margin:7px 0 16px"
+            >
+
+            <button
+              type="submit"
+              class="primary-btn"
+            >
+              Simpan
+            </button>
+
+            <button
+              type="button"
+              id="cancelStudent"
+              class="secondary-btn"
+            >
+              Batal
+            </button>
+
+            <p
+              id="studentFormMessage"
+              class="error"
+            ></p>
+
           </form>
+
         </div>
+
       `;
 
-      document.getElementById("cancelStudent").onclick = () => {
-        formArea.innerHTML = "";
-      };
 
-      document.getElementById("studentForm").onsubmit = async event => {
-        event.preventDefault();
+      document
+        .getElementById("cancelStudent")
+        .onclick = () => {
 
-        const message = document.getElementById("studentFormMessage");
-        message.textContent = "";
+          formArea.innerHTML = "";
 
-        const payload = {
-          full_name: document.getElementById("studentName").value.trim(),
-          birth_date: document.getElementById("studentBirth").value
         };
 
-        let result;
 
-        if (student) {
-          result = await client.from("students")
-            .update(payload).eq("id", student.id);
-        } else {
-          payload.student_code =
-            document.getElementById("studentCode").value.trim();
-          payload.is_active = true;
+      document
+        .getElementById("studentForm")
+        .onsubmit = async function(event) {
 
-          result = await client.from("students").insert(payload);
-        }
+          event.preventDefault();
 
-        if (result.error) {
-          message.textContent = "Gagal menyimpan: " + result.error.message;
-          return;
-        }
+          const message =
+            document.getElementById("studentFormMessage");
 
-        formArea.innerHTML = "";
-        await loadStudents(document.getElementById("searchStudent").value);
-      };
+          const submitButton =
+            this.querySelector('[type="submit"]');
+
+          message.textContent = "";
+
+          submitButton.disabled = true;
+          submitButton.textContent = "Menyimpan...";
+
+          const payload = {
+
+            full_name:
+              document.getElementById("studentName")
+                .value.trim(),
+
+            birth_date:
+              document.getElementById("studentBirth")
+                .value
+
+          };
+
+          try {
+
+            let result;
+
+            if (student) {
+
+              result = await client
+                .from("students")
+                .update(payload)
+                .eq("id", student.id);
+
+            } else {
+
+              payload.student_code =
+                document.getElementById("studentCode")
+                  .value.trim();
+
+              payload.is_active = true;
+
+              result = await client
+                .from("students")
+                .insert(payload);
+
+            }
+
+            if (result.error) {
+
+              throw result.error;
+
+            }
+
+            formArea.innerHTML = "";
+
+            await loadStudents(
+              document.getElementById("searchStudent").value
+            );
+
+          } catch (error) {
+
+            message.textContent =
+              "Gagal menyimpan: " + error.message;
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Simpan";
+
+          }
+
+        };
+
     }
 
-    document.getElementById("addStudentBtn").onclick = () => {
-      showStudentForm();
-    };
 
-    document.getElementById("searchStudent").oninput = event => {
-      loadStudents(event.target.value);
-    };
+    // ==============================================
+    // TOMBOL TAMBAH MURID
+    // ==============================================
+
+    document
+      .getElementById("addStudentBtn")
+      .onclick = () => {
+
+        showStudentForm();
+
+      };
+
+
+    // ==============================================
+    // PENCARIAN MURID
+    // ==============================================
+
+    let searchTimer;
+
+    document
+      .getElementById("searchStudent")
+      .oninput = event => {
+
+        clearTimeout(searchTimer);
+
+        const keyword = event.target.value;
+
+        searchTimer = setTimeout(() => {
+
+          loadStudents(keyword);
+
+        }, 250);
+
+      };
+
+
+    // ==============================================
+    // EDIT DAN UBAH STATUS MURID
+    // ==============================================
 
     tableArea.onclick = async event => {
-      const editId = event.target.dataset.edit;
-      const toggleId = event.target.dataset.toggle;
 
-      if (editId) {
-        const { data, error } = await client.from("students")
-          .select("*").eq("id", editId).single();
+      const editButton =
+        event.target.closest("[data-edit]");
+
+      const toggleButton =
+        event.target.closest("[data-toggle]");
+
+
+      if (editButton) {
+
+        const editId = editButton.dataset.edit;
+
+        const { data, error } = await client
+          .from("students")
+          .select("*")
+          .eq("id", editId)
+          .single();
 
         if (error) {
+
           alert(error.message);
           return;
+
         }
 
         showStudentForm(data);
+
       }
 
-      if (toggleId) {
-        const current = event.target.dataset.active === "true";
 
-        const { error } = await client.from("students")
-          .update({ is_active: !current }).eq("id", toggleId);
+      if (toggleButton) {
+
+        const toggleId =
+          toggleButton.dataset.toggle;
+
+        const current =
+          toggleButton.dataset.active === "true";
+
+        toggleButton.disabled = true;
+
+        const { error } = await client
+          .from("students")
+          .update({
+            is_active: !current
+          })
+          .eq("id", toggleId);
 
         if (error) {
-          alert("Gagal mengubah status: " + error.message);
+
+          alert(
+            "Gagal mengubah status: " + error.message
+          );
+
+          toggleButton.disabled = false;
+
           return;
+
         }
 
         await loadStudents(
           document.getElementById("searchStudent").value
         );
+
       }
+
     };
 
+
     await loadStudents();
+
     return;
+
   }
 
+
+  // ================================================
+  // HALAMAN DASHBOARD
+  // ================================================
+
   if (page === "dashboard") {
+
     pageContent.innerHTML = `
+
       <section class="welcome">
+
         <h1>Selamat Datang di Shifir B!</h1>
-        <p>Panel pengelolaan game Cerdas Cermat FIQIH dan TAUHID.</p>
+
+        <p>
+          Panel pengelolaan game Cerdas Cermat
+          FIQIH dan TAUHID.
+        </p>
+
       </section>
+
 
       <div class="section-head">
+
         <h2>Ringkasan Sistem</h2>
+
       </div>
 
+
       <section class="cards">
+
         <div class="stat">
+
           <div class="stat-icon">♙</div>
-          <div class="stat-label">Total Murid</div>
-          <div class="stat-value" id="countStudents">...</div>
-          <div class="stat-note">Data peserta terdaftar</div>
+
+          <div class="stat-label">
+            Total Murid
+          </div>
+
+          <div
+            class="stat-value"
+            id="countStudents"
+          >...</div>
+
+          <div class="stat-note">
+            Data peserta terdaftar
+          </div>
+
         </div>
 
+
         <div class="stat">
+
           <div class="stat-icon">▤</div>
-          <div class="stat-label">Total Soal</div>
-          <div class="stat-value" id="countQuestions">...</div>
-          <div class="stat-note">Seluruh bank soal</div>
+
+          <div class="stat-label">
+            Total Soal
+          </div>
+
+          <div
+            class="stat-value"
+            id="countQuestions"
+          >...</div>
+
+          <div class="stat-note">
+            Seluruh bank soal
+          </div>
+
         </div>
 
+
         <div class="stat">
+
           <div class="stat-icon">▦</div>
-          <div class="stat-label">Total Room</div>
-          <div class="stat-value" id="countRooms">...</div>
-          <div class="stat-note">Room pertandingan</div>
+
+          <div class="stat-label">
+            Total Room
+          </div>
+
+          <div
+            class="stat-value"
+            id="countRooms"
+          >...</div>
+
+          <div class="stat-note">
+            Room pertandingan
+          </div>
+
         </div>
 
+
         <div class="stat">
+
           <div class="stat-icon">⚑</div>
-          <div class="stat-label">Pertandingan</div>
-          <div class="stat-value" id="countMatches">...</div>
-          <div class="stat-note">Seluruh pertandingan</div>
+
+          <div class="stat-label">
+            Pertandingan
+          </div>
+
+          <div
+            class="stat-value"
+            id="countMatches"
+          >...</div>
+
+          <div class="stat-note">
+            Seluruh pertandingan
+          </div>
+
         </div>
+
       </section>
 
+
       <section class="lower">
+
         <div class="panel">
+
           <h3>Akses Cepat</h3>
+
           <div class="quick">
+
             <button data-go="students">
               ♙ Data Murid
               <small>Kelola data peserta</small>
             </button>
+
             <button data-go="questions">
               ▤ Bank Soal
               <small>Kelola soal FIQIH dan TAUHID</small>
             </button>
+
             <button data-go="add-question">
               ＋ Tambah Soal
               <small>Input soal baru</small>
             </button>
+
             <button data-go="import">
               ⇧ Import Excel
               <small>Unggah kumpulan soal</small>
             </button>
+
           </div>
+
         </div>
+
 
         <div class="panel">
+
           <h3>Informasi Sistem</h3>
+
           <div class="notice">
-            Sistem Shifir B menggunakan room berisi 5 pemain.
-            Peserta memilih FIQIH atau TAUHID sebelum matchmaking.
+
+            Sistem Shifir B menggunakan room
+            berisi 5 pemain.
+
+            Peserta memilih FIQIH atau TAUHID
+            sebelum matchmaking.
+
             Setiap room berjalan secara mandiri.
+
           </div>
-          <div class="notice" style="margin-top:10px">
-            Tingkat kesulitan soal akan meningkat otomatis dari mudah
-            ke sedang lalu sulit.
+
+          <div
+            class="notice"
+            style="margin-top:10px"
+          >
+
+            Tingkat kesulitan soal akan meningkat
+            otomatis dari mudah ke sedang lalu sulit.
+
           </div>
+
         </div>
+
       </section>
+
     `;
 
-    pageContent.querySelectorAll("[data-go]").forEach(button => {
-      button.addEventListener("click", async () => {
-        const target = button.dataset.go;
 
-        document.querySelectorAll("#navigation button").forEach(item => {
-          item.classList.toggle("active", item.dataset.page === target);
+    // Akses cepat
+    pageContent
+      .querySelectorAll("[data-go]")
+      .forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+          const target = button.dataset.go;
+
+          document
+            .querySelectorAll("#navigation button")
+            .forEach(item => {
+
+              item.classList.toggle(
+                "active",
+                item.dataset.page === target
+              );
+
+            });
+
+          await openPage(target);
+
         });
 
-        await openPage(target);
       });
-    });
 
-    const [students, questions, rooms, matches] = await Promise.all([
-      getCount("students"),
-      getCount("questions"),
-      getCount("game_rooms"),
-      getCount("matches")
-    ]);
+
+    // Menghitung database
+    const [students, questions, rooms, matches] =
+      await Promise.all([
+
+        getCount("students"),
+        getCount("questions"),
+        getCount("game_rooms"),
+        getCount("matches")
+
+      ]);
+
 
     const values = {
-      countStudents:students,
-      countQuestions:questions,
-      countRooms:rooms,
-      countMatches:matches
+
+      countStudents: students,
+      countQuestions: questions,
+      countRooms: rooms,
+      countMatches: matches
+
     };
 
-    Object.entries(values).forEach(([id,value]) => {
-      const element = document.getElementById(id);
-      if (element) element.textContent = value;
+
+    Object.entries(values).forEach(([id, value]) => {
+
+      const element =
+        document.getElementById(id);
+
+      if (element) {
+
+        element.textContent = value;
+
+      }
+
     });
 
     return;
+
   }
+
+
+  // ================================================
+  // HALAMAN MODUL LAIN
+  // ================================================
 
   const descriptions = {
-    students:"Kelola data murid yang akan mengikuti pertandingan.",
-    questions:"Kelola bank soal berdasarkan mata pelajaran FIQIH dan TAUHID.",
-    "add-question":"Formulir untuk menambahkan soal baru ke bank soal.",
-    import:"Unggah file Excel untuk memasukkan banyak soal sekaligus.",
-    rounds:"Atur jumlah soal, poin, waktu, dan aturan setiap babak.",
-    rooms:"Pantau room pertandingan dan jumlah pemain di setiap room.",
-    history:"Lihat riwayat pertandingan yang telah berlangsung.",
-    ranking:"Lihat peringkat peserta berdasarkan hasil pertandingan."
+
+    students:
+      "Kelola data murid yang akan mengikuti pertandingan.",
+
+    questions:
+      "Kelola bank soal berdasarkan mata pelajaran FIQIH dan TAUHID.",
+
+    "add-question":
+      "Formulir untuk menambahkan soal baru ke bank soal.",
+
+    import:
+      "Unggah file Excel untuk memasukkan banyak soal sekaligus.",
+
+    rounds:
+      "Atur jumlah soal, poin, waktu, dan aturan setiap babak.",
+
+    rooms:
+      "Pantau room pertandingan dan jumlah pemain di setiap room.",
+
+    history:
+      "Lihat riwayat pertandingan yang telah berlangsung.",
+
+    ranking:
+      "Lihat peringkat peserta berdasarkan hasil pertandingan."
+
   };
 
+
   pageContent.innerHTML = `
+
     <div class="module-page">
-      <h2>${pageNames[page] || "Halaman"}</h2>
-      <p class="sub">${descriptions[page] || ""}</p>
+
+      <h2>
+        ${escapeHTML(pageNames[page] || "Halaman")}
+      </h2>
+
+      <p class="sub">
+        ${escapeHTML(descriptions[page] || "")}
+      </p>
+
       <div class="notice">
-        Bagian ini akan kita bangun pada tahap berikutnya dan
-        dihubungkan dengan database Supabase.
+
+        Bagian ini belum memiliki fungsi pengelolaan
+        database. Modul tersebut perlu dikembangkan
+        sesuai struktur tabel Supabase.
+
       </div>
+
     </div>
+
   `;
+
 }
 
-// MEMERIKSA SESI YANG SUDAH ADA SAAT HALAMAN DIBUKA
-async function checkExistingSession() {
-  try {
-    const { data, error } = await client.auth.getSession();
 
-    if (error) {
-      console.error("Pemeriksaan sesi gagal:", error.message);
-      return;
-    }
-
-    if (data.session && data.session.user) {
-      await showApp(data.session.user);
-    }
-
-  } catch (error) {
-    console.error("Kesalahan pemeriksaan sesi:", error);
-  }
-}
+// ==================================================
+// 14. MENJALANKAN PEMERIKSAAN SESI
+// ==================================================
 
 checkExistingSession();
 
-// MEMANTAU PERUBAHAN STATUS LOGIN
-client.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    showLogin();
-  }
-});
 </script>
 
 </body>
