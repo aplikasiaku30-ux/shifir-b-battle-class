@@ -543,10 +543,31 @@ if (page === "students") {
       (s.student_code || "").toLowerCase().includes(keyword.toLowerCase())
     );
 
-    if (!filtered.length) {
-      tableArea.textContent = "Belum ada data murid.";
-      return;
-    }
+   if (!filtered.length) {
+  tableArea.innerHTML = `
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr>
+            <th>ID Murid</th>
+            <th>Nama</th>
+            <th>Tanggal Lahir</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" style="text-align:center;padding:20px">
+              Belum ada data murid.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  return;
+}
 
     tableArea.innerHTML = `
       <div style="overflow-x:auto">
