@@ -27,11 +27,19 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
       background: var(--ml-bg-deep);
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @media (min-width: 768px) {
+      html, body {
+        overflow: hidden;
+        height: 100%;
+      }
     }
 
     .font-epic {
@@ -124,68 +132,68 @@
       background: rgba(245, 201, 107, 0.35);
       border-radius: 999px;
     }
+
+    /* Force landscape layout on portrait mobile devices */
+    #app-landscape-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    html.force-landscape-mobile #app-landscape-stage {
+      width: 100vh;
+      height: 100vw;
+      top: 50%;
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
   </style>
 </head>
 <body class="relative w-screen h-screen overflow-hidden bg-[#040814] text-slate-100">
-  <!-- 3D WebGL Canvas Container -->
-  <div id="canvas-host" class="fixed inset-0 z-0"></div>
+  <div id="app-landscape-stage">
+    <!-- 3D WebGL Canvas Container -->
+    <div id="canvas-host" class="fixed inset-0 z-0"></div>
 
-  <!-- =========================================================
-       TOP BAR HUD (ALWAYS VISIBLE)
-  ========================================================== -->
-  <header id="top-hud" class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-3 sm:px-6 py-2.5 pointer-events-none">
-    <div class="flex items-center gap-2.5 pointer-events-auto">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-700 flex items-center justify-center text-slate-950 font-epic font-black text-base shadow-lg border border-amber-100">
-        SB
-      </div>
-      <div>
-        <div class="font-epic font-black tracking-wider text-sm sm:text-base text-[#ffe6a3] leading-none">
-          SHIFIR B · CERDAS CERMAT
+    <!-- =========================================================
+         TOP BAR HUD (ALWAYS VISIBLE)
+    ========================================================== -->
+    <header id="top-hud" class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-3 sm:px-6 py-2.5 pointer-events-none">
+      <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl ml-btn-gold flex items-center justify-center font-epic font-black text-xs sm:text-sm shrink-0">
+          SB
         </div>
-        <div id="hud-phase-label" class="text-[11px] font-semibold text-cyan-300 tracking-wide mt-0.5">
-          STEP 1/3 · LOGIN DATABASE MURID
+        <div class="min-w-0">
+          <div class="font-epic font-black text-xs sm:text-base tracking-wider text-[#ffe6a3] truncate">
+            SHIFIR B · CERDAS CERMAT
+          </div>
+          <div id="hud-phase-label" class="text-[10px] sm:text-[11px] font-bold text-cyan-200 tracking-wide truncate">
+            STEP 1/3 · LOGIN MURID
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="flex items-center gap-2 pointer-events-auto">
-      <div id="hud-logged-user" class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/85 border border-amber-400/40 text-xs font-semibold text-amber-200">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="hud-user-text">-</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
+        <div id="hud-logged-user" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-amber-400/50 text-xs font-bold text-amber-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="hud-user-text">-</span>
+        </div>
+        <button id="btn-bgm-toggle" type="button" class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-[11px] sm:text-xs font-bold text-cyan-200 cursor-pointer transition">
+          🔊 BGM & SFX
+        </button>
+        <button id="btn-reset-all" type="button" class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-slate-900/90 hover:bg-rose-950/70 border border-slate-600/60 text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer transition">
+          ↺ Reset
+        </button>
       </div>
-      <button id="btn-bgm-toggle" type="button" class="px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-xs font-bold text-amber-200 cursor-pointer transition">
-        🔊 BGM & SFX
-      </button>
-      <button id="btn-reset-all" type="button" class="px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-rose-950/70 border border-slate-600/60 text-xs font-bold text-slate-200 cursor-pointer transition">
-        ↺ Reset
-      </button>
-    </div>
-  </header>
-
-  <!-- =========================================================
-       ML-STYLE ANNOUNCER BANNER
-  ========================================================== -->
-  <div id="ml-announcer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 scale-90">
-    <div class="px-7 py-2.5 rounded-2xl bg-gradient-to-r from-[#09152e]/95 via-[#182d5c]/95 to-[#09152e]/95 border-2 border-[#f5c96b] shadow-[0_0_35px_rgba(245,201,107,0.55)] text-center">
-      <div id="announcer-title" class="font-epic font-black text-lg sm:text-2xl tracking-widest text-[#ffe8a3] drop-shadow">
-        WELCOME TO STUDIO
-      </div>
-      <div id="announcer-sub" class="text-xs font-bold text-cyan-200 tracking-wider uppercase mt-0.5">
-        SHIFIR B BATTLE ARENA
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       STEP 1: LOGIN MURID (ID MURID + TANGGAL LAHIR)
-  ========================================================== -->
-  <section id="screen-login" class="fixed inset-0 z-30 flex items-center justify-center p-4 pt-16 overflow-y-auto bg-gradient-to-b from-[#050b1c]/80 via-[#040814]/75 to-[#040814]/90">
-    <div class="ml-glass w-full max-w-md rounded-2xl p-5 sm:p-7 my-auto">
-      <div class="text-center mb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/45 text-[11px] font-extrabold tracking-widest text-amber-300 uppercase mb-2">
+    </header>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/45 text-[10px] sm:text-[11px] font-extrabold tracking-widest text-amber-300 uppercase mb-2">
           DATABASE KELAS SHIFIR B
         </span>
-        <h1 class="font-epic text-2xl sm:text-3xl font-black text-[#ffe6a3] tracking-wide">
+        <h1 class="font-epic text-xl sm:text-3xl font-black text-[#ffe6a3] tracking-wide">
           LOGIN PESERTA
         </h1>
         <p class="text-xs sm:text-sm text-slate-300 mt-1">
@@ -240,33 +248,33 @@
   <!-- =========================================================
        STEP 2 & 3: AVATAR PICK (PELAJAR COWOK & CEWEK) + 5-PLAYER ROOM LOBBY
   ========================================================== -->
-  <section id="screen-draft" class="fixed inset-0 z-30 hidden flex-col justify-between p-3 sm:p-5 pt-16 pb-3 overflow-y-auto bg-gradient-to-b from-[#050b1c]/65 via-transparent to-[#040814]/90">
+  <section id="screen-draft" class="relative md:fixed md:inset-0 z-30 hidden min-h-[100dvh] flex-col justify-between gap-3 p-2.5 sm:p-5 pt-16 sm:pt-20 pb-6 overflow-y-auto bg-gradient-to-b from-[#050b1c]/70 via-[#040814]/40 to-[#040814]/95">
     <!-- Top Draft Header -->
-    <div class="ml-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/50 text-[11px] font-extrabold text-amber-300">
-            DRAFT AVATAR & MATCHMAKING ROOM
+    <div class="ml-glass rounded-2xl px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/50 text-[10px] font-extrabold text-amber-300">
+            DRAFT AVATAR & ROOM
           </span>
-          <span id="draft-student-badge" class="text-xs font-bold text-cyan-200"></span>
+          <span id="draft-student-badge" class="text-[11px] sm:text-xs font-bold text-cyan-200 truncate"></span>
         </div>
-        <p class="text-xs text-slate-300 mt-1">
-          Pilih avatar pelajar (Cowok / Cewek) lalu isi room hingga <strong class="text-amber-300">5 murid</strong> sebelum masuk studio pertandingan.
+        <p class="text-[11px] sm:text-xs text-slate-300 mt-1">
+          Pilih avatar pelajar (Cowok / Cewek) lalu isi room hingga <strong class="text-amber-300">5 murid</strong> sebelum masuk studio.
         </p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btn-auto-fill-room" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/50 text-xs font-bold text-cyan-200 cursor-pointer transition">
-          + Isi Otomatis Lawan (5 Murid)
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+        <button id="btn-auto-fill-room" type="button" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-cyan-950/85 hover:bg-cyan-900 border border-cyan-400/50 text-[11px] sm:text-xs font-bold text-cyan-200 cursor-pointer transition">
+          + Isi 5 Murid
         </button>
-        <button id="btn-enter-studio" type="button" class="ml-btn-gold px-5 py-2 rounded-xl font-epic text-xs sm:text-sm tracking-wider uppercase cursor-pointer">
-          MULAI KE STUDIO 3D ⚔️
+        <button id="btn-enter-studio" type="button" class="flex-1 sm:flex-initial ml-btn-gold px-4 py-2 rounded-xl font-epic text-[11px] sm:text-sm tracking-wider uppercase cursor-pointer">
+          MULAI STUDIO ⚔️
         </button>
       </div>
     </div>
 
     <!-- Middle: Avatar Roster (Cowok & Cewek) -->
-    <div class="my-auto py-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
       <!-- Left: 6 Student Avatars (Boy & Girl) -->
       <div class="lg:col-span-7 ml-glass rounded-2xl p-3.5">
         <div class="flex items-center justify-between mb-2.5">
@@ -346,49 +354,49 @@
   <!-- =========================================================
        STEP 4: STUDIO CERDAS CERMAT 3D HUD & CAMERA CONTROLS
   ========================================================== -->
-  <div id="arena-hud" class="fixed inset-0 z-20 pointer-events-none hidden flex-col justify-between pt-14 pb-3 px-3 sm:px-5">
+  <div id="arena-hud" class="relative md:fixed md:inset-0 z-20 pointer-events-none hidden min-h-[100dvh] flex-col justify-between gap-2.5 pt-14 sm:pt-16 pb-4 px-2.5 sm:px-5 overflow-y-auto md:overflow-hidden">
     <!-- Top: 3D Camera Controls + Studio Videotron Projected Question Screen -->
     <div class="w-full max-w-4xl mx-auto space-y-2 pointer-events-auto">
       <!-- 3D Studio Camera Controls -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#081126]/85 border border-cyan-500/40 rounded-xl px-3 py-1.5 backdrop-blur-sm">
-        <div class="flex items-center gap-1.5 text-[11px] font-bold text-cyan-300">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 bg-[#081126]/90 border border-cyan-500/40 rounded-xl px-2.5 py-1.5 backdrop-blur-sm">
+        <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-cyan-300">
           <span>🎥 KAMERA 3D STUDIO:</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-cam="stage" class="cam-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1">
+          <button type="button" data-cam="stage" class="cam-btn active px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold truncate">
             🏛️ Panggung Utama
           </button>
-          <button type="button" data-cam="focus" class="cam-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">
-            🎯 Zoom Peserta Aktif
+          <button type="button" data-cam="focus" class="cam-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold truncate">
+            🎯 Zoom Peserta
           </button>
-          <button type="button" data-cam="orbit" class="cam-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">
-            🔄 Putar 3D Otomatis
+          <button type="button" data-cam="orbit" class="cam-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold truncate">
+            🔄 Putar 3D
           </button>
-          <button type="button" data-cam="top" class="cam-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">
+          <button type="button" data-cam="top" class="cam-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold truncate">
             🦅 Sudut Atas
           </button>
         </div>
       </div>
 
-      <!-- Studio Screen Projected Question & Choices (Anchored directly to the 3D Videotron Screen) -->
-      <div id="quiz-card-box" class="bg-[#040d21]/72 border border-amber-400/65 shadow-[0_0_28px_rgba(245,201,107,0.22)] backdrop-blur-[2px] rounded-xl px-4 py-2.5">
+      <!-- Studio Screen Projected Question & Choices -->
+      <div id="quiz-card-box" class="bg-[#040d21]/85 border border-amber-400/65 shadow-[0_0_24px_rgba(245,201,107,0.2)] backdrop-blur-sm rounded-xl px-3 sm:px-4 py-2.5">
         <div class="flex items-center justify-between gap-2 mb-1">
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-            <span id="q-category" class="px-2.5 py-0.5 rounded text-[11px] font-black tracking-wider bg-amber-400/20 border border-amber-400/60 text-amber-300">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="inline-block w-2 h-2 shrink-0 rounded-full bg-rose-500 animate-pulse"></span>
+            <span id="q-category" class="px-2 py-0.5 shrink-0 rounded text-[10px] sm:text-[11px] font-black tracking-wider bg-amber-400/20 border border-amber-400/60 text-amber-300">
               TAUHID
             </span>
-            <span id="q-turn-label" class="text-xs font-bold text-cyan-200">
+            <span id="q-turn-label" class="text-[11px] sm:text-xs font-bold text-cyan-200 truncate">
               Giliran: -
             </span>
           </div>
 
-          <div id="q-timer" class="px-3 py-0.5 rounded bg-[#07132b]/90 border border-cyan-400/70 text-cyan-200 font-epic font-black text-xs">
+          <div id="q-timer" class="px-2.5 py-0.5 shrink-0 rounded bg-[#07132b]/95 border border-cyan-400/70 text-cyan-200 font-epic font-black text-[11px] sm:text-xs">
             15s
           </div>
         </div>
 
-        <h3 id="q-text" class="text-sm sm:text-base font-bold text-white leading-snug mb-2 drop-shadow">
+        <h3 id="q-text" class="text-xs sm:text-base font-bold text-white leading-snug mb-2">
           Geser analog kanan atau tombol arah/WASD untuk menggerakkan avatar menuju podium!
         </h3>
 
@@ -396,39 +404,37 @@
       </div>
     </div>
 
-    <!-- Bottom: 5 Student Podium Scoreboard + Right-Side ML Joystick -->
-    <div class="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-stretch md:items-end justify-between gap-3">
-      <!-- 5 Student Scoreboard Cards -->
-      <div id="arena-scoreboard" class="flex-1 grid grid-cols-2 sm:grid-cols-5 gap-2 pointer-events-auto"></div>
+    <!-- Bottom: 5-Player Scoreboard & Right-Side Movement Pad -->
+    <div class="w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-2.5 pointer-events-auto">
+      <div id="arena-scoreboard" class="flex-1 grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2"></div>
 
-      <!-- Right-Side ML Movement Joystick & Directional Pad -->
-      <div class="pointer-events-auto ml-glass rounded-2xl p-2.5 flex flex-col items-center justify-center shrink-0 self-end">
-        <div class="flex items-center justify-between w-full gap-3 mb-1.5 px-1">
+      <div class="ml-glass self-end lg:self-auto shrink-0 rounded-2xl p-2.5 sm:p-3 w-full sm:w-auto min-w-[215px]">
+        <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-            GESER AVATAR
+            GERAK AVATAR
           </span>
-          <span id="move-target-badge" class="text-[10px] font-bold text-cyan-300">
+          <span id="move-target-badge" class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-bold text-cyan-200">
             Slot 1
           </span>
         </div>
 
-        <div class="flex items-center gap-3">
-          <!-- Analog Stick Pad -->
-          <div id="joystick-zone" class="relative w-24 h-24 rounded-full bg-slate-950/90 border-2 border-amber-400/55 shadow-inner flex items-center justify-center touch-none cursor-grab">
-            <div class="w-14 h-14 rounded-full border border-dashed border-cyan-400/35 pointer-events-none"></div>
-            <div id="joystick-knob" class="w-9 h-9 rounded-full bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 border-2 border-white shadow-[0_0_14px_rgba(245,201,107,0.75)] pointer-events-none transition-transform duration-75"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div id="joystick-zone" class="relative w-20 h-20 rounded-full bg-slate-950/90 border-2 border-amber-400/60 flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
+            <div class="w-3 h-3 rounded-full bg-cyan-400/30 pointer-events-none"></div>
+            <div id="joystick-knob" class="w-8 h-8 rounded-full ml-btn-gold pointer-events-none transition-transform duration-75"></div>
           </div>
 
-          <!-- Directional Buttons (Up / Left / Down / Right) -->
-          <div class="grid grid-cols-3 gap-1 w-24 h-24">
+          <div class="grid grid-cols-3 gap-1 w-28">
             <div></div>
-            <button type="button" data-dir="up" class="move-pad-btn rounded-lg flex items-center justify-center text-xs font-black" title="Maju / Menuju Podium">▲</button>
+            <button type="button" data-dir="up" class="move-pad-btn h-8 rounded-lg text-xs font-black">▲</button>
             <div></div>
-            <button type="button" data-dir="left" class="move-pad-btn rounded-lg flex items-center justify-center text-xs font-black" title="Geser Kiri">◀</button>
-            <button type="button" id="btn-snap-podium" type="button" class="rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/70 text-[9px] font-black text-amber-200 flex items-center justify-center cursor-pointer" title="Naik ke Podium">POD</button>
-            <button type="button" data-dir="right" class="move-pad-btn rounded-lg flex items-center justify-center text-xs font-black" title="Geser Kanan">▶</button>
+            <button type="button" data-dir="left" class="move-pad-btn h-8 rounded-lg text-xs font-black">◀</button>
+            <button type="button" id="btn-snap-podium" title="Kembali ke Podium" class="move-pad-btn h-8 rounded-lg text-[10px] font-extrabold text-cyan-200">
+              ⚓
+            </button>
+            <button type="button" data-dir="right" class="move-pad-btn h-8 rounded-lg text-xs font-black">▶</button>
             <div></div>
-            <button type="button" data-dir="down" class="move-pad-btn rounded-lg flex items-center justify-center text-xs font-black" title="Mundur">▼</button>
+            <button type="button" data-dir="down" class="move-pad-btn h-8 rounded-lg text-xs font-black">▼</button>
             <div></div>
           </div>
         </div>
@@ -439,6 +445,47 @@
       </div>
     </div>
   </div>
+
+  <!-- =========================================================
+       LANDSCAPE MODE HELPER (MOBILE PORTRAIT LOCK / ROTATE)
+  ========================================================== -->
+  <script>
+    (() => {
+      const rootEl = document.documentElement;
+
+      function isPortraitPhone() {
+        return window.innerWidth < window.innerHeight && window.innerWidth <= 900;
+      }
+
+      function syncLandscapeMode() {
+        if (isPortraitPhone()) {
+          rootEl.classList.add('force-landscape-mobile');
+        } else {
+          rootEl.classList.remove('force-landscape-mobile');
+        }
+        window.dispatchEvent(new Event('resize'));
+      }
+
+      async function tryNativeLandscapeLock() {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            await screen.orientation.lock('landscape');
+          }
+        } catch (_) {
+          // Fallback to rotated CSS landscape stage when native lock is restricted
+        }
+      }
+
+      syncLandscapeMode();
+      window.addEventListener('resize', syncLandscapeMode);
+      window.addEventListener('orientationchange', syncLandscapeMode);
+      window.addEventListener('pointerdown', () => {
+        if (isPortraitPhone()) {
+          tryNativeLandscapeLock();
+        }
+      }, { passive: true });
+    })();
+  </script>
 
   <!-- =========================================================
        AUDIO ENGINE (WEB AUDIO API BGM + ML SOUND EFFECTS)
@@ -854,14 +901,23 @@
       app.selectedSlotIndex = 0;
       app.phase = 'draft';
 
-      document.getElementById('screen-login').classList.add('hidden');
-      document.getElementById('screen-draft').classList.remove('hidden');
-      document.getElementById('screen-draft').classList.add('flex');
+      const loginScreen = document.getElementById('screen-login');
+      const draftScreen = document.getElementById('screen-draft');
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (draftScreen) {
+        draftScreen.classList.remove('hidden');
+        draftScreen.classList.add('flex');
+      }
 
-      document.getElementById('hud-phase-label').textContent = 'STEP 2/3 · PILIH AVATAR & ROOM 5 MURID';
-      document.getElementById('hud-logged-user').classList.remove('hidden');
-      document.getElementById('hud-user-text').textContent = `${studentRecord.name} (${studentRecord.id})`;
-      document.getElementById('draft-student-badge').textContent = `Login: ${studentRecord.name} · ${studentRecord.id}`;
+      const hudPhaseLabel = document.getElementById('hud-phase-label');
+      const hudLoggedUser = document.getElementById('hud-logged-user');
+      const hudUserText = document.getElementById('hud-user-text');
+      const draftStudentBadge = document.getElementById('draft-student-badge');
+
+      if (hudPhaseLabel) hudPhaseLabel.textContent = 'STEP 2/3 · PILIH AVATAR & ROOM 5 MURID';
+      if (hudLoggedUser) hudLoggedUser.classList.remove('hidden');
+      if (hudUserText) hudUserText.textContent = `${studentRecord.name} (${studentRecord.id})`;
+      if (draftStudentBadge) draftStudentBadge.textContent = `Login: ${studentRecord.name} · ${studentRecord.id}`;
 
       renderAvatarDraft();
       renderRoomSlots();
@@ -1331,6 +1387,7 @@
     (() => {
       const zone = document.getElementById('joystick-zone');
       const knob = document.getElementById('joystick-knob');
+      const snapBtn = document.getElementById('btn-snap-podium');
       const maxRadius = 28;
       let dragging = false;
       const padState = { up: false, down: false, left: false, right: false };
@@ -1353,6 +1410,7 @@
       }
 
       function updateKnobFromPointer(clientX, clientY) {
+        if (!zone || !knob) return;
         const rect = zone.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -1369,27 +1427,32 @@
 
       function resetKnob() {
         dragging = false;
-        knob.style.transform = 'translate(0px, 0px)';
+        if (knob) {
+          knob.style.transform = 'translate(0px, 0px)';
+        }
         syncMovementVector(0, 0);
       }
 
-      zone.addEventListener('pointerdown', e => {
-        SoundEngine.unlockAndStartBgm();
-        dragging = true;
-        zone.setPointerCapture(e.pointerId);
-        updateKnobFromPointer(e.clientX, e.clientY);
-      });
+      if (zone) {
+        zone.addEventListener('pointerdown', e => {
+          SoundEngine.unlockAndStartBgm();
+          dragging = true;
+          zone.setPointerCapture(e.pointerId);
+          updateKnobFromPointer(e.clientX, e.clientY);
+        });
 
-      zone.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        updateKnobFromPointer(e.clientX, e.clientY);
-      });
+        zone.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          updateKnobFromPointer(e.clientX, e.clientY);
+        });
 
-      zone.addEventListener('pointerup', resetKnob);
-      zone.addEventListener('pointercancel', resetKnob);
+        zone.addEventListener('pointerup', resetKnob);
+        zone.addEventListener('pointercancel', resetKnob);
+      }
 
       document.querySelectorAll('.move-pad-btn').forEach(btn => {
         const dir = btn.dataset.dir;
+        if (!dir) return;
         const press = e => {
           e.preventDefault();
           SoundEngine.unlockAndStartBgm();
@@ -1408,11 +1471,13 @@
         btn.addEventListener('pointercancel', release);
       });
 
-      document.getElementById('btn-snap-podium').addEventListener('click', () => {
-        SoundEngine.unlockAndStartBgm();
-        SoundEngine.sfxClick();
-        window.GameApp.snapPodiumRequested = true;
-      });
+      if (snapBtn) {
+        snapBtn.addEventListener('click', () => {
+          SoundEngine.unlockAndStartBgm();
+          SoundEngine.sfxClick();
+          window.GameApp.snapPodiumRequested = true;
+        });
+      }
 
       window.addEventListener('keydown', e => {
         const k = e.key.toLowerCase();
@@ -1434,16 +1499,22 @@
     })();
 
     // Top HUD Controls
-    document.getElementById('btn-bgm-toggle').addEventListener('click', () => {
-      const isMuted = SoundEngine.toggleMute();
-      document.getElementById('btn-bgm-toggle').textContent = isMuted ? '🔇 Muted' : '🔊 BGM & SFX';
-      if (!isMuted) SoundEngine.sfxClick();
-    });
+    const bgmToggleBtn = document.getElementById('btn-bgm-toggle');
+    if (bgmToggleBtn) {
+      bgmToggleBtn.addEventListener('click', () => {
+        const isMuted = SoundEngine.toggleMute();
+        bgmToggleBtn.textContent = isMuted ? '🔇 Muted' : '🔊 BGM & SFX';
+        if (!isMuted) SoundEngine.sfxClick();
+      });
+    }
 
-    document.getElementById('btn-reset-all').addEventListener('click', () => {
-      SoundEngine.sfxClick();
-      location.reload();
-    });
+    const resetAllBtn = document.getElementById('btn-reset-all');
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener('click', () => {
+        SoundEngine.sfxClick();
+        location.reload();
+      });
+    }
   </script>
 
   <!-- =========================================================
@@ -1457,11 +1528,20 @@
     scene.background = new THREE.Color(0x040814);
     scene.fog = new THREE.FogExp2(0x040814, 0.018);
 
-    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 140);
+    function getStageViewportSize() {
+      const rect = host.getBoundingClientRect();
+      return {
+        width: Math.max(1, Math.round(rect.width || window.innerWidth)),
+        height: Math.max(1, Math.round(rect.height || window.innerHeight))
+      };
+    }
+
+    const initialSize = getStageViewportSize();
+    const camera = new THREE.PerspectiveCamera(46, initialSize.width / initialSize.height, 0.1, 140);
     camera.position.set(0, 6.3, 20.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initialSize.width, initialSize.height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1566,6 +1646,7 @@
       ctx.lineWidth = 3;
       ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
+      // Header bar: LIVE indicator, Category & Turn on left, Timer on right
       ctx.fillStyle = 'rgba(11, 28, 64, 0.96)';
       ctx.fillRect(42, 42, canvas.width - 84, 76);
 
@@ -1591,42 +1672,12 @@
       ctx.textAlign = 'center';
       ctx.fillText(`⏱ ${payload.timer}`, canvas.width - 139, 81);
 
-      const hasOptions = Array.isArray(payload.options) && payload.options.length > 0;
-      const qBoxHeight = hasOptions ? 210 : 344;
-      ctx.fillStyle = 'rgba(6, 17, 40, 0.72)';
-      ctx.fillRect(42, 134, canvas.width - 84, qBoxHeight);
-      ctx.strokeStyle = 'rgba(245, 201, 107, 0.35)';
+      // Clean studio display frame so question & choices only render once in the interactive videotron overlay
+      ctx.fillStyle = 'rgba(6, 17, 40, 0.52)';
+      ctx.fillRect(42, 134, canvas.width - 84, 342);
+      ctx.strokeStyle = 'rgba(245, 201, 107, 0.32)';
       ctx.lineWidth = 2;
-      ctx.strokeRect(42, 134, canvas.width - 84, qBoxHeight);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 42px Arial';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      wrapCanvasText(ctx, payload.question, canvas.width / 2, 134 + qBoxHeight / 2, canvas.width - 150, 54, 3);
-
-      if (hasOptions) {
-        const colW = (canvas.width - 104) / 2;
-        const rowH = 58;
-        payload.options.forEach((optStr, i) => {
-          const col = i % 2;
-          const row = Math.floor(i / 2);
-          const ox = 42 + col * (colW + 20);
-          const oy = 356 + row * (rowH + 10);
-
-          ctx.fillStyle = 'rgba(13, 33, 74, 0.92)';
-          ctx.fillRect(ox, oy, colW, rowH);
-          ctx.strokeStyle = 'rgba(103, 232, 249, 0.65)';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(ox, oy, colW, rowH);
-
-          ctx.fillStyle = '#fef08a';
-          ctx.font = 'bold 28px Arial';
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(optStr, ox + 20, oy + rowH / 2 + 1);
-        });
-      }
+      ctx.strokeRect(42, 134, canvas.width - 84, 342);
 
       ctx.fillStyle = '#eab338';
       ctx.fillRect(42, 490, canvas.width - 84, 34);
@@ -2126,11 +2177,14 @@
 
     animate();
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+    function handleStageResize() {
+      const sz = getStageViewportSize();
+      camera.aspect = sz.width / sz.height;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      renderer.setSize(sz.width, sz.height);
+    }
+
+    window.addEventListener('resize', handleStageResize);
   </script>
 </body>
 </html>
