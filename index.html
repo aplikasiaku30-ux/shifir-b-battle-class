@@ -214,17 +214,40 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h
   }
 
   document.getElementById("loginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    loginButton.disabled = true;
-    loginButton.textContent = "Memeriksa akun...";
-    loginError.textContent = "";
+  event.preventDefault();
 
+  loginButton.disabled = true;
+  loginButton.textContent = "Memeriksa akun...";
+  loginError.textContent = "";
+
+  try {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
     const { data, error } = await client.auth.signInWithPassword({
-      email, password
+      email,
+      password
     });
+
+    if (error) {
+      throw new Error("Login Supabase: " + error.message);
+    }
+
+    if (!data.user) {
+      throw new Error("Data pengguna tidak ditemukan.");
+    }
+
+    await showApp(data.user);
+
+  } catch (error) {
+    loginError.textContent = "TERJADI KESALAHAN: " + error.message;
+    console.error(error);
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Masuk ke Panel Admin";
+  }
+});
 
     loginButton.disabled = false;
     loginButton.textContent = "Masuk ke Panel Admin";
