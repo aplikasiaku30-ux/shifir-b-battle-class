@@ -355,10 +355,16 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h
       </div>`;
   }
 
-  client.auth.getSession().then(async ({ data }) => {
-    if (data.session) await showApp(data.session.user);
-  });
+ client.auth.getSession().then(async ({ data, error }) => {
+  if (error) {
+    console.error("Pemeriksaan sesi gagal:", error.message);
+    return;
+  }
 
+  if (data.session) {
+    await showApp(data.session.user);
+  }
+});
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") showLogin();
   });
