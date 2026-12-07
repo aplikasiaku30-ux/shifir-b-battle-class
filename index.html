@@ -501,6 +501,80 @@ async function getCount(table) {
 
 // MEMBUKA HALAMAN
 async function openPage(page) {
+  
+  // HALAMAN DATA MURID
+  if (page === "students") {
+    pageContent.innerHTML = `
+      <div class="panel">
+        <h3>Data Murid Shifir B</h3>
+        <p>Daftar peserta Battle Class</p>
+        <input
+          type="text"
+          id="searchStudent"
+          placeholder="Cari ID atau nama murid..."
+          style="width:100%;padding:12px;margin:12px 0"
+        >
+        <div id="studentTable">Memuat data murid...</div>
+      </div>
+    `;
+
+    async function loadStudents(keyword = "") {
+      const { data, error } = await client
+        .from("students")
+        .select("*")
+        .order("full_name");
+
+      const target = document.getElementById("studentTable");
+
+      if (error) {
+        target.textContent = "Gagal memuat data: " + error.message;
+        return;
+      }
+
+      const filtered = (data || []).filter(student =>
+        (student.full_name || "").toLowerCase().includes(keyword.toLowerCase()) ||
+        (student.student_code || "").toLowerCase().includes(keyword.toLowerCase())
+      );
+
+      if (!filtered.length) {
+        target.textContent = "Belum ada data murid.";
+        return;
+      }
+
+      target.innerHTML = `
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr>
+                <th>ID Murid</th>
+                <th>Nama Murid</th>
+                <th>Tanggal Lahir</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(student => `
+                <tr>
+                  <td>${student.student_code || "-"}</td>
+                  <td>${student.full_name || "-"}</td>
+                  <td>${student.birth_date || "-"}</td>
+                  <td>${student.is_active ? "Aktif" : "Tidak Aktif"}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById("searchStudent").addEventListener("input", event => {
+      loadStudents(event.target.value);
+    });
+
+    await loadStudents();
+    return;
+  }
+
   document.getElementById("pageTitle").textContent =
     pageNames[page] || "Dashboard";
 
