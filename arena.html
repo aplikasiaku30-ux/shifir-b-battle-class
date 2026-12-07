@@ -3,15 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shifir B - Battle Arena</title>
+<title>Shifir B - Battle Arena (ML Style)</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+  --gold:#f4ce67;
+  --gold-dark:#b9831c;
+  --bg-dark:#050817;
+  --panel:#0c162cf2;
+  --panel-border:#d7ae5488;
+  --text-muted:#a9bad8;
+}
 body{
   margin:0;
   overflow:hidden;
-  background:#050817;
-  color:white;
+  background:var(--bg-dark);
+  color:#fff;
   font-family:'Segoe UI',Arial,sans-serif;
   user-select:none;
 }
@@ -20,169 +28,417 @@ body{
   inset:0;
   z-index:1;
 }
+
+/* TOP HUD */
 #hud{
   position:fixed;
   top:0;
   left:0;
   width:100%;
-  padding:16px 24px;
+  padding:14px 22px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  z-index:15;
+  z-index:30;
   pointer-events:none;
 }
+.brand-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  pointer-events:auto;
+}
 .brand{
-  font-size:24px;
+  font-size:22px;
   font-weight:900;
   letter-spacing:2px;
-  color:#f4ce67;
-  text-shadow:0 0 15px #e6ae32;
+  color:var(--gold);
+  text-shadow:0 0 16px #e6ae3288;
+}
+.player-pill{
+  display:none;
+  align-items:center;
+  gap:8px;
+  background:#112040ee;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  padding:5px 14px;
+  font-size:12px;
+  font-weight:700;
 }
 .hud-right{
   display:flex;
-  gap:10px;
+  gap:8px;
   align-items:center;
   pointer-events:auto;
 }
 .status{
-  background:#101c35dd;
-  border:1px solid #d7ae54;
-  border-radius:30px;
-  padding:8px 16px;
-  font-size:12px;
-  font-weight:bold;
+  background:#101c35e6;
+  border:1px solid var(--panel-border);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:0.6px;
+  color:#e2ebff;
 }
-.btn-sound{
-  background:#101c35dd;
-  border:1px solid #d7ae54;
-  color:#f4ce67;
+.icon-btn{
+  background:#101c35e6;
+  border:1px solid var(--panel-border);
+  color:var(--gold);
   border-radius:50%;
-  width:36px;
-  height:36px;
-  font-size:16px;
+  width:34px;
+  height:34px;
+  font-size:15px;
   cursor:pointer;
   display:grid;
   place-items:center;
-  transition:transform 0.2s;
+  transition:transform 0.15s, background 0.15s;
 }
-.btn-sound:hover{transform:scale(1.1)}
+.icon-btn:hover{transform:scale(1.08);background:#1b2e54}
 
-/* LAYAR INTRO ANTI-STUCK */
-#intro{
+/* OVERLAY SCREENS (LOGIN & AVATAR PICK) */
+.screen-overlay{
   position:fixed;
   inset:0;
+  z-index:25;
   display:flex;
   justify-content:center;
   align-items:center;
-  background:radial-gradient(circle at center, #0e1b38ee 0%, #050817fa 100%);
-  text-align:center;
-  z-index:999;
-  transition:opacity 0.4s ease, visibility 0.4s ease;
+  padding:20px;
+  background:radial-gradient(circle at 50% 25%, #12244acc 0%, #050817e8 75%);
+  backdrop-filter:blur(6px);
+  transition:opacity 0.35s ease, visibility 0.35s ease;
 }
-#intro.hidden{
+.screen-overlay.hidden{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
 }
-.intro-card{
-  background:#101a30;
-  border:2px solid #d8b45c;
-  padding:32px 28px;
-  border-radius:24px;
-  width:min(92%,450px);
-  box-shadow:0 0 60px #d5a83c44;
-  animation:popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+/* LOGIN CARD */
+.login-card{
+  width:min(96%, 460px);
+  background:linear-gradient(165deg, #111f3df5 0%, #091122f8 100%);
+  border:1.5px solid var(--gold);
+  border-radius:22px;
+  padding:26px 26px 22px;
+  box-shadow:0 0 55px #d5a83c33, inset 0 1px 0 #ffffff22;
+  animation:slideUp 0.35s ease;
 }
-@keyframes popIn{
-  from{transform:scale(0.85);opacity:0}
-  to{transform:scale(1);opacity:1}
+@keyframes slideUp{
+  from{transform:translateY(18px);opacity:0}
+  to{transform:translateY(0);opacity:1}
 }
-.intro-card h1{
-  color:#f4ce67;
-  font-size:34px;
-  margin:0 0 10px 0;
-  letter-spacing:1px;
-}
-.intro-card p{
-  color:#d4dbea;
-  line-height:1.6;
-  margin-bottom:18px;
-  font-size:15px;
-}
-.tag-topic{
+.ml-tag{
   display:inline-block;
-  background:#d8b45c22;
-  border:1px solid #d8b45c66;
-  color:#f4ce67;
-  padding:6px 16px;
-  border-radius:20px;
-  font-weight:bold;
-  font-size:13px;
-  letter-spacing:1.5px;
-}
-.btn-start{
-  display:block;
-  width:100%;
-  margin-top:24px;
-  background:linear-gradient(135deg,#ffe07d,#d49b27);
-  color:#050817;
-  border:none;
-  padding:14px 28px;
-  font-size:16px;
+  font-size:10px;
   font-weight:900;
-  border-radius:30px;
-  cursor:pointer;
+  letter-spacing:1.8px;
+  color:var(--gold);
+  background:#f4ce671c;
+  border:1px solid #f4ce6755;
+  padding:4px 10px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.login-card h1{
+  margin:0;
+  font-size:28px;
+  font-weight:900;
   letter-spacing:1px;
-  box-shadow:0 6px 20px #f4ce6766;
-  transition:transform 0.15s, box-shadow 0.15s;
+  color:#fff;
 }
-.btn-start:hover{
-  transform:translateY(-2px) scale(1.02);
-  box-shadow:0 8px 25px #f4ce6799;
+.login-card h1 span{color:var(--gold)}
+.sub-copy{
+  color:var(--text-muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:6px 0 18px;
 }
-.btn-start:active{
-  transform:scale(0.98);
+.form-group{
+  margin-bottom:14px;
+  text-align:left;
+}
+.form-group label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#d9e4f8;
+  margin-bottom:6px;
+  letter-spacing:0.4px;
+}
+.form-input{
+  width:100%;
+  padding:11px 14px;
+  border-radius:12px;
+  border:1.5px solid #2e487a;
+  background:#070e1d;
+  color:#fff;
+  font-size:14px;
+  outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #f4ce6726;
+}
+.error-msg{
+  color:#f87171;
+  font-size:12px;
+  font-weight:600;
+  min-height:18px;
+  margin-bottom:8px;
+}
+.btn-gold{
+  width:100%;
+  padding:13px 20px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg, #ffe38a 0%, #d79b24 100%);
+  color:#060a14;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:0 6px 20px #e6ae3255;
+  transition:transform 0.15s, filter 0.15s;
+}
+.btn-gold:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn-gold:active{transform:scale(0.98)}
+
+.demo-box{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid #233863;
+}
+.demo-title{
+  font-size:11px;
+  color:var(--text-muted);
+  margin-bottom:8px;
+  font-weight:700;
+}
+.demo-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.demo-chip{
+  background:#152546;
+  border:1px solid #32508a;
+  color:#dce7fc;
+  font-size:11px;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.demo-chip:hover{border-color:var(--gold);color:var(--gold)}
+
+/* AVATAR SELECTION (ML DRAFT PICK STYLE) */
+.draft-container{
+  width:min(96%, 980px);
+  background:linear-gradient(170deg, #0f1c38ee 0%, #070e1df5 100%);
+  border:1.5px solid var(--gold);
+  border-radius:24px;
+  padding:22px 24px;
+  box-shadow:0 0 60px #000000aa;
+}
+.draft-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  border-bottom:1px solid #243b69;
+  padding-bottom:12px;
+  margin-bottom:18px;
+}
+.draft-top h2{
+  margin:0;
+  font-size:22px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+.draft-grid{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:20px;
+  align-items:stretch;
+}
+@media(max-width:780px){
+  .draft-grid{grid-template-columns:1fr}
+}
+.avatar-roster{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:12px;
+}
+.hero-card{
+  position:relative;
+  background:#0b152b;
+  border:2px solid #273e6e;
+  border-radius:16px;
+  padding:14px 12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-align:left;
+}
+.hero-card:hover{
+  transform:translateY(-3px);
+  border-color:#688fd6;
+}
+.hero-card.selected{
+  border-color:var(--gold);
+  background:#15274d;
+  box-shadow:0 0 22px #f4ce6744;
+}
+.hero-badge{
+  font-size:10px;
+  font-weight:900;
+  padding:3px 8px;
+  border-radius:6px;
+  display:inline-block;
+  margin-bottom:8px;
+  letter-spacing:0.6px;
+}
+.hero-name{
+  font-size:15px;
+  font-weight:900;
+  color:#fff;
+  margin-bottom:2px;
+}
+.hero-role{
+  font-size:11px;
+  color:var(--text-muted);
+}
+.hero-dot{
+  position:absolute;
+  top:14px;
+  right:12px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  box-shadow:0 0 10px currentColor;
 }
 
-/* PANEL KUIS */
+.hero-showcase{
+  background:#081022;
+  border:1.5px solid #2b457a;
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.showcase-emblem{
+  width:64px;
+  height:64px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  font-weight:900;
+  color:#050817;
+  margin-bottom:12px;
+}
+.showcase-title{
+  font-size:22px;
+  font-weight:900;
+  margin:0;
+}
+.showcase-subtitle{
+  font-size:12px;
+  color:var(--gold);
+  font-weight:700;
+  margin:4px 0 12px;
+}
+.showcase-desc{
+  font-size:13px;
+  color:#cad7ef;
+  line-height:1.5;
+  margin-bottom:14px;
+}
+.stat-bars{
+  background:#0d1933;
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:16px;
+}
+.stat-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  font-weight:700;
+  color:#b9c9e8;
+  margin-bottom:8px;
+}
+.stat-row:last-child{margin-bottom:0}
+.stat-label{width:64px}
+.bar-track{
+  flex:1;
+  height:7px;
+  background:#192b52;
+  border-radius:999px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #e5ad34, #ffe38a);
+}
+
+/* ENTRANCE FLASH */
+#entrance-flash{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:radial-gradient(circle, #ffe599 0%, #f4ce67 45%, transparent 75%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.5s ease;
+}
+#entrance-flash.active{opacity:0.85}
+
+/* ARENA QUIZ & SCOREBOARD */
 #quiz-panel{
   position:fixed;
-  top:68px;
+  top:64px;
   left:50%;
   transform:translateX(-50%);
-  width:min(94%,680px);
-  background:#0d172ce6;
-  backdrop-filter:blur(6px);
-  border:1.5px solid #d7ae54;
+  width:min(94%, 700px);
+  background:#0c162ceb;
+  backdrop-filter:blur(8px);
+  border:1.5px solid var(--gold);
   border-radius:18px;
-  padding:16px 22px;
+  padding:15px 22px;
   display:none;
   z-index:20;
-  text-align:center;
-  box-shadow:0 12px 35px #00000099;
+  box-shadow:0 12px 35px #000000aa;
 }
 .quiz-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:8px;
+  margin-bottom:6px;
 }
 .quiz-badge{
-  background:#d7ae5433;
-  color:#f4ce67;
+  background:#f4ce6726;
+  color:var(--gold);
   padding:4px 12px;
-  border-radius:20px;
+  border-radius:999px;
   font-size:11px;
-  font-weight:bold;
-  letter-spacing:0.5px;
+  font-weight:800;
 }
 .timer-box{
-  background:#1c2e54;
-  border:1px solid #f4ce67;
-  color:#f4ce67;
+  background:#192b52;
+  border:1px solid var(--gold);
+  color:var(--gold);
   padding:3px 12px;
-  border-radius:20px;
+  border-radius:999px;
   font-size:12px;
   font-weight:900;
 }
@@ -190,86 +446,93 @@ body{
   background:#7f1d1d;
   border-color:#f87171;
   color:#fecaca;
-  animation:pulse 0.5s infinite alternate;
 }
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-
 #question-text{
-  font-size:17px;
+  font-size:16px;
   font-weight:600;
-  margin:8px 0 14px 0;
+  margin:8px 0 12px;
   line-height:1.45;
-  color:#ffffff;
 }
 .options{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
+  gap:9px;
 }
 @media(max-width:520px){
   .options{grid-template-columns:1fr}
 }
 .opt-btn{
-  background:#162647;
-  border:1.5px solid #355087;
-  color:white;
-  padding:11px 14px;
+  background:#152546;
+  border:1.5px solid #32508a;
+  color:#fff;
+  padding:10px 13px;
   border-radius:12px;
   cursor:pointer;
-  font-size:14px;
-  font-weight:500;
-  transition:all 0.2s;
+  font-size:13px;
+  font-weight:600;
   text-align:left;
+  transition:all 0.18s;
 }
 .opt-btn:hover:not(:disabled){
-  background:#233b6b;
-  border-color:#f4ce67;
-  transform:translateY(-2px);
+  background:#223a6b;
+  border-color:var(--gold);
+  transform:translateY(-1px);
 }
 .opt-btn.correct{
   background:#15803d !important;
   border-color:#4ade80 !important;
-  box-shadow:0 0 15px #22c55e88;
 }
 .opt-btn.wrong{
   background:#991b1b !important;
   border-color:#f87171 !important;
 }
 
-/* SCOREBOARD */
 #scoreboard{
   position:fixed;
-  bottom:36px;
+  bottom:32px;
   left:50%;
   transform:translateX(-50%);
   display:none;
-  gap:10px;
+  gap:9px;
   z-index:20;
-  width:min(95%,800px);
-  justify-content:center;
+  width:min(96%, 860px);
 }
 .player-card{
   flex:1;
-  background:#0d172ceb;
-  border:2px solid #2b3f6b;
+  background:#0c162cee;
+  border:2px solid #293f6e;
   border-radius:14px;
   padding:8px 6px;
   text-align:center;
-  transition:all 0.25s;
   cursor:pointer;
+  transition:all 0.2s;
 }
 .player-card.active{
-  border-color:#f4ce67;
-  background:#18294d;
-  box-shadow:0 0 20px #f4ce6777;
+  border-color:var(--gold);
+  background:#17294f;
   transform:translateY(-6px);
+  box-shadow:0 0 20px #f4ce6755;
 }
-.player-name{font-size:11px;font-weight:800;letter-spacing:0.5px}
-.player-score{font-size:20px;font-weight:900;color:#fff;margin-top:2px}
+.player-name{
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.player-hero{
+  font-size:10px;
+  color:var(--text-muted);
+}
+.player-score{
+  font-size:18px;
+  font-weight:900;
+  margin-top:2px;
+}
 
 #loading{
   position:fixed;
-  bottom:10px;
+  bottom:8px;
   left:0;
   width:100%;
   text-align:center;
@@ -283,29 +546,110 @@ body{
 
 <body>
 <div id="game"></div>
+<div id="entrance-flash"></div>
 
+<!-- TOP HUD -->
 <div id="hud">
-  <div class="brand">SHIFIR B</div>
+  <div class="brand-wrap">
+    <div class="brand">SHIFIR B</div>
+    <div class="player-pill" id="active-student-pill">
+      <span id="pill-avatar-dot" style="width:10px;height:10px;border-radius:50%;background:#f4ce67"></span>
+      <span id="pill-student-info">-</span>
+    </div>
+  </div>
   <div class="hud-right">
-    <div class="status" id="status-badge">BATTLE CLASS · ARENA 3D</div>
-    <button class="btn-sound" id="sound-toggle" title="Suara On/Off">🔊</button>
+    <div class="status" id="status-badge">STEP 1/3 · LOGIN MURID</div>
+    <button class="icon-btn" id="sound-toggle" title="Suara On/Off">🔊</button>
+    <button class="icon-btn" id="reset-btn" title="Ganti Murid / Ulang">↺</button>
   </div>
 </div>
 
-<!-- LAYAR SELAMAT DATANG -->
-<div id="intro">
-  <div class="intro-card">
-    <h1>BATTLE CLASS</h1>
-    <p>
-      Selamat datang di arena kompetisi Shifir B.<br>
-      Lima peserta akan bertanding memperebutkan kemenangan!
+<!-- STEP 1: LOGIN MURID (ID MURID + TANGGAL LAHIR) -->
+<section id="login-screen" class="screen-overlay">
+  <form class="login-card" id="login-form">
+    <div class="ml-tag">BATTLE STUDIO · SHIFIR B</div>
+    <h1>LOGIN <span>MURID</span></h1>
+    <p class="sub-copy">
+      Masukkan <b>ID Murid</b> dan <b>Tanggal Lahir</b> untuk masuk ke ruang pemilihan avatar dan arena pertandingan.
     </p>
-    <div class="tag-topic">FIQIH · TAUHID</div>
-    <button class="btn-start" id="start-btn" onclick="startGame()">MULAI PERTANDINGAN</button>
-  </div>
-</div>
 
-<!-- PANEL PERTANYAAN -->
+    <div class="form-group">
+      <label for="student-id">ID Murid</label>
+      <input type="text" id="student-id" class="form-input" placeholder="Contoh: SB-001 atau Ahmad01" autocomplete="off" required>
+    </div>
+
+    <div class="form-group">
+      <label for="student-dob">Tanggal Lahir</label>
+      <input type="date" id="student-dob" class="form-input" required>
+    </div>
+
+    <div class="error-msg" id="login-error"></div>
+
+    <button type="submit" class="btn-gold">MASUK KE PEMILIHAN AVATAR →</button>
+
+    <div class="demo-box">
+      <div class="demo-title">Isi Cepat Akun Contoh Kelas Shifir B:</div>
+      <div class="demo-chips">
+        <button type="button" class="demo-chip" data-id="SB01" data-dob="2014-05-12">SB01 · Ahmad</button>
+        <button type="button" class="demo-chip" data-id="SB02" data-dob="2014-08-21">SB02 · Aisyah</button>
+        <button type="button" class="demo-chip" data-id="SB03" data-dob="2014-02-10">SB03 · Bilal</button>
+        <button type="button" class="demo-chip" data-id="SB04" data-dob="2014-11-03">SB04 · Fatimah</button>
+        <button type="button" class="demo-chip" data-id="SB05" data-dob="2014-07-19">SB05 · Umar</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- STEP 2: PEMILIHAN AVATAR (GAYA DRAFT PICK ML) -->
+<section id="avatar-screen" class="screen-overlay hidden">
+  <div class="draft-container">
+    <div class="draft-top">
+      <div>
+        <h2>PILIH AVATAR PERTANDINGAN</h2>
+        <div style="font-size:12px;color:#b8c8e8;margin-top:2px" id="draft-student-greeting">
+          Peserta siap memilih karakter
+        </div>
+      </div>
+      <div class="status">STEP 2/3 · AVATAR DRAFT</div>
+    </div>
+
+    <div class="draft-grid">
+      <div class="avatar-roster" id="avatar-roster"></div>
+
+      <div class="hero-showcase" id="hero-showcase">
+        <div>
+          <div class="showcase-emblem" id="showcase-emblem">A1</div>
+          <h3 class="showcase-title" id="showcase-name">Al-Hafidz</h3>
+          <div class="showcase-subtitle" id="showcase-role">Spesialis Tauhid & Sifat Wajib</div>
+          <p class="showcase-desc" id="showcase-desc">
+            Menguasai dalil dan sifat-sifat Allah dengan ketenangan tinggi di tengah tekanan waktu.
+          </p>
+
+          <div class="stat-bars">
+            <div class="stat-row">
+              <span class="stat-label">FIQIH</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-fiqih" style="width:80%"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">TAUHID</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-tauhid" style="width:95%"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">FOKUS</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-fokus" style="width:88%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-gold" id="lock-avatar-btn">
+          KUNCI AVATAR & MASUK ARENA STUDIO ⚔️
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: ARENA STUDIO QUIZ & SCOREBOARD -->
 <div id="quiz-panel">
   <div class="quiz-header">
     <span class="quiz-badge" id="quiz-category">FIQIH</span>
@@ -315,12 +659,11 @@ body{
   <div class="options" id="options-container"></div>
 </div>
 
-<!-- PAPAN SKOR 5 PESERTA -->
 <div id="scoreboard"></div>
 
-<div id="loading">Menyiapkan arena 3D...</div>
+<div id="loading">Menyiapkan Arena Studio 3D...</div>
 
-<!-- ENGINE AUDIO (BACKSOUND & SFX TANPA FILE EKSTERNAL) -->
+<!-- AUDIO ENGINE (WEB AUDIO API) -->
 <script>
 const SoundEngine = {
   ctx: null,
@@ -333,9 +676,7 @@ const SoundEngine = {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
     }
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume();
-    }
+    if (this.ctx.state === "suspended") this.ctx.resume();
   },
 
   playTone(freq, type, duration, vol = 0.12, delay = 0) {
@@ -344,10 +685,8 @@ const SoundEngine = {
     const gain = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-
     gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
     gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
-
     osc.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(this.ctx.currentTime + delay);
@@ -357,45 +696,46 @@ const SoundEngine = {
   startBGM() {
     this.init();
     if (this.bgmInterval) clearInterval(this.bgmInterval);
-    // Pola nada arpeggio kompetisi kuis (D Minor / Timur Tengah nuansa modern)
-    const bassNotes = [146.83, 146.83, 174.61, 164.81, 146.83, 220.00, 196.00, 174.61];
-    const leadNotes = [293.66, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66, 440.00];
-
+    const bass = [146.83, 146.83, 174.61, 164.81, 146.83, 220.00, 196.00, 174.61];
+    const lead = [293.66, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66, 440.00];
     this.bgmInterval = setInterval(() => {
       if (this.isMuted) return;
-      const idx = this.step % bassNotes.length;
-      this.playTone(bassNotes[idx], "triangle", 0.28, 0.06);
-      if (this.step % 2 === 0) {
-        this.playTone(leadNotes[idx], "sine", 0.22, 0.04);
-      }
+      const i = this.step % bass.length;
+      this.playTone(bass[i], "triangle", 0.26, 0.055);
+      if (this.step % 2 === 0) this.playTone(lead[i], "sine", 0.2, 0.038);
       this.step++;
-    }, 320);
+    }, 310);
   },
 
   sfxClick() {
     this.init();
-    this.playTone(600, "sine", 0.08, 0.12);
+    this.playTone(620, "sine", 0.08, 0.11);
+  },
+
+  sfxLock() {
+    this.init();
+    this.playTone(440, "triangle", 0.12, 0.16, 0);
+    this.playTone(659.25, "triangle", 0.14, 0.16, 0.09);
+    this.playTone(880, "triangle", 0.3, 0.18, 0.18);
   },
 
   sfxCorrect() {
     this.init();
-    this.playTone(523.25, "triangle", 0.15, 0.18, 0);     // C5
-    this.playTone(659.25, "triangle", 0.15, 0.18, 0.1);   // E5
-    this.playTone(783.99, "triangle", 0.18, 0.18, 0.2);   // G5
-    this.playTone(1046.50, "triangle", 0.4, 0.2, 0.3);    // C6
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      this.playTone(f, "triangle", 0.18, 0.18, idx * 0.09);
+    });
   },
 
   sfxWrong() {
     this.init();
-    this.playTone(220, "sawtooth", 0.22, 0.14, 0);
-    this.playTone(185, "sawtooth", 0.35, 0.14, 0.18);
+    this.playTone(210, "sawtooth", 0.2, 0.13, 0);
+    this.playTone(165, "sawtooth", 0.32, 0.13, 0.16);
   },
 
   sfxWin() {
     this.init();
-    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-    notes.forEach((n, i) => {
-      this.playTone(n, "triangle", 0.25, 0.18, i * 0.16);
+    [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, idx) => {
+      this.playTone(f, "triangle", 0.24, 0.17, idx * 0.15);
     });
   }
 };
@@ -404,11 +744,77 @@ document.getElementById("sound-toggle").addEventListener("click", () => {
   SoundEngine.isMuted = !SoundEngine.isMuted;
   document.getElementById("sound-toggle").textContent = SoundEngine.isMuted ? "🔇" : "🔊";
 });
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+  SoundEngine.sfxClick();
+  location.reload();
+});
 </script>
 
-<!-- LOGIKA KUIS & KONTROL UTAMA (TERPISAH AGAR TIDAK PERNAH STUCK) -->
+<!-- DATA MURID, AVATAR & LOGIKA KUIS -->
 <script>
-const questions = [
+const STUDENT_DIRECTORY = {
+  "SB01": { name: "Ahmad", dob: "2014-05-12" },
+  "SB02": { name: "Aisyah", dob: "2014-08-21" },
+  "SB03": { name: "Bilal", dob: "2014-02-10" },
+  "SB04": { name: "Fatimah", dob: "2014-11-03" },
+  "SB05": { name: "Umar", dob: "2014-07-19" }
+};
+
+const AVATARS = [
+  {
+    id: "guard-biru",
+    code: "01",
+    name: "Ksatria Fiqih",
+    role: "Spesialis Ibadah & Hukum Syariat",
+    desc: "Tajam dalam membedakan rukun, syarat, dan sunnah dengan ketepatan tinggi.",
+    colorHex: "#2778ff",
+    colorNum: 0x2778ff,
+    stats: { fiqih: 95, tauhid: 78, fokus: 86 }
+  },
+  {
+    id: "penjaga-emas",
+    code: "02",
+    name: "Cahaya Tauhid",
+    role: "Spesialis Sifat Allah & Iman",
+    desc: "Kokoh memegang prinsip tauhid dan keimanan dengan aura keemasan di arena.",
+    colorHex: "#ffb52e",
+    colorNum: 0xffb52e,
+    stats: { fiqih: 80, tauhid: 96, fokus: 90 }
+  },
+  {
+    id: "penjelajah-hijau",
+    code: "03",
+    name: "Pelita Sunnah",
+    role: "All-Rounder Fiqih & Tauhid",
+    desc: "Seimbang di semua kategori soal dengan refleks cepat saat timer mendekati akhir.",
+    colorHex: "#19bd91",
+    colorNum: 0x19bd91,
+    stats: { fiqih: 88, tauhid: 88, fokus: 92 }
+  },
+  {
+    id: "cendekia-ungu",
+    code: "04",
+    name: "Mutiara Ilmu",
+    role: "Analis Dalil & Kitab",
+    desc: "Teliti membaca setiap opsi jawaban sebelum mengunci pilihan terbaik.",
+    colorHex: "#b36aff",
+    colorNum: 0xb36aff,
+    stats: { fiqih: 85, tauhid: 90, fokus: 94 }
+  },
+  {
+    id: "pelopor-merah",
+    code: "05",
+    name: "Bintang Arena",
+    role: "Striker Kecepatan Menjawab",
+    desc: "Agresif mengejar bonus poin kecepatan dengan semangat kompetitif tinggi.",
+    colorHex: "#ff526b",
+    colorNum: 0xff526b,
+    stats: { fiqih: 90, tauhid: 82, fokus: 89 }
+  }
+];
+
+const QUESTIONS = [
   {
     cat: "TAUHID",
     q: "Sifat wajib bagi Allah yang berarti 'Berdiri Sendiri' adalah...",
@@ -456,94 +862,201 @@ const questions = [
     q: "Duduk di antara dua sujud dalam shalat hukumnya adalah...",
     opts: ["Sunnah Ab'ad", "Rukun Shalat", "Syarat Sah Shalat", "Sunnah Hai'at"],
     ans: 1
-  },
-  {
-    cat: "TAUHID",
-    q: "Jumlah nabi dan rasul yang wajib diketahui dan diimani ada...",
-    opts: ["10", "25", "99", "313"],
-    ans: 1
-  },
-  {
-    cat: "FIQIH",
-    q: "Zakat yang wajib dikeluarkan setiap bulan Ramadhan menjelang Idul Fitri adalah...",
-    opts: ["Zakat Mal", "Zakat Rikaz", "Zakat Fitrah", "Zakat Tijarah"],
-    ans: 2
   }
 ];
 
-window.GameState = {
-  started: false,
+window.StudioState = {
+  stage: "login", // login | draft | arena
+  student: null,
+  selectedAvatarIdx: 0,
+  slotNames: ["Peserta 1", "Peserta 2", "Peserta 3", "Peserta 4", "Peserta 5"],
+  slotHeroNames: AVATARS.map(a => a.name),
+  slotColors: AVATARS.map(a => a.colorNum),
   currentQ: 0,
   activePlayer: 0,
   scores: [0, 0, 0, 0, 0],
-  animState: ["idle", "idle", "idle", "idle", "idle"], // idle, jump, shake
+  animState: ["idle", "idle", "idle", "idle", "idle"],
   animTimer: [0, 0, 0, 0, 0],
   confettiTrigger: false,
-  ledText: "SHIFIR B · ARENA"
+  ledText: "SHIFIR B · STUDIO"
 };
 
-const colorHex = ["#3b82f6", "#fbbf24", "#10b981", "#a855f7", "#f43f5e"];
-let questionTimer = null;
-let timeLeft = 15;
+// --- STEP 1: LOGIN HANDLER ---
+const loginForm = document.getElementById("login-form");
+const studentIdInput = document.getElementById("student-id");
+const studentDobInput = document.getElementById("student-dob");
+const loginErrorEl = document.getElementById("login-error");
 
-window.startGame = function() {
-  if (window.GameState.started) return;
-  window.GameState.started = true;
+document.querySelectorAll(".demo-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    SoundEngine.sfxClick();
+    studentIdInput.value = chip.dataset.id;
+    studentDobInput.value = chip.dataset.dob;
+    loginErrorEl.textContent = "";
+  });
+});
 
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
   SoundEngine.sfxClick();
-  SoundEngine.startBGM();
 
-  // Langsung sembunyikan layar intro tanpa delay blocking
-  const intro = document.getElementById("intro");
-  intro.classList.add("hidden");
-  setTimeout(() => { intro.style.display = "none"; }, 450);
+  const rawId = studentIdInput.value.trim().toUpperCase();
+  const dob = studentDobInput.value;
 
-  document.getElementById("scoreboard").style.display = "flex";
-  document.getElementById("quiz-panel").style.display = "block";
+  if (!rawId || !dob) {
+    loginErrorEl.textContent = "Harap isi ID Murid dan Tanggal Lahir.";
+    return;
+  }
 
-  renderScoreboard();
-  loadQuestion();
-};
+  // Jika ID terdaftar di direktori, cocokkan tanggal lahir; jika ID baru/custom, tetap izinkan masuk sebagai murid baru
+  const known = STUDENT_DIRECTORY[rawId];
+  if (known && known.dob !== dob) {
+    loginErrorEl.textContent = `Tanggal lahir tidak sesuai untuk ID ${rawId} (Contoh: ${known.dob}).`;
+    return;
+  }
 
-function renderScoreboard() {
-  const sb = document.getElementById("scoreboard");
-  sb.innerHTML = "";
-  for (let i = 0; i < 5; i++) {
+  const displayName = known ? known.name : `Murid ${rawId}`;
+  window.StudioState.student = { id: rawId, name: displayName, dob };
+  window.StudioState.stage = "draft";
+
+  document.getElementById("status-badge").textContent = "STEP 2/3 · PILIH AVATAR";
+  document.getElementById("draft-student-greeting").textContent =
+    `Login berhasil: ${displayName} (ID: ${rawId}) · Lahir: ${dob}`;
+
+  document.getElementById("login-screen").classList.add("hidden");
+  setTimeout(() => {
+    document.getElementById("login-screen").style.display = "none";
+    renderAvatarRoster();
+    updateShowcase(0);
+    document.getElementById("avatar-screen").classList.remove("hidden");
+  }, 260);
+});
+
+// --- STEP 2: AVATAR DRAFT PICK ---
+function renderAvatarRoster() {
+  const roster = document.getElementById("avatar-roster");
+  roster.innerHTML = "";
+  AVATARS.forEach((av, idx) => {
     const card = document.createElement("div");
-    card.className = "player-card" + (i === window.GameState.activePlayer ? " active" : "");
+    card.className = "hero-card" + (idx === window.StudioState.selectedAvatarIdx ? " selected" : "");
     card.innerHTML = `
-      <div class="player-name" style="color:${colorHex[i]}">PESERTA ${i + 1}</div>
-      <div class="player-score">${window.GameState.scores[i]}</div>
+      <span class="hero-badge" style="background:${av.colorHex}26;color:${av.colorHex};border:1px solid ${av.colorHex}66">
+        AVATAR #${av.code}
+      </span>
+      <span class="hero-dot" style="background:${av.colorHex};color:${av.colorHex}"></span>
+      <div class="hero-name">${av.name}</div>
+      <div class="hero-role">${av.role}</div>
     `;
     card.onclick = () => {
       SoundEngine.sfxClick();
-      window.GameState.activePlayer = i;
+      window.StudioState.selectedAvatarIdx = idx;
+      renderAvatarRoster();
+      updateShowcase(idx);
+    };
+    roster.appendChild(card);
+  });
+}
+
+function updateShowcase(idx) {
+  const av = AVATARS[idx];
+  document.getElementById("showcase-emblem").textContent = av.code;
+  document.getElementById("showcase-emblem").style.background = av.colorHex;
+  document.getElementById("showcase-name").textContent = av.name;
+  document.getElementById("showcase-subtitle").textContent = av.role;
+  document.getElementById("showcase-desc").textContent = av.desc;
+  document.getElementById("bar-fiqih").style.width = `${av.stats.fiqih}%`;
+  document.getElementById("bar-tauhid").style.width = `${av.stats.tauhid}%`;
+  document.getElementById("bar-fokus").style.width = `${av.stats.fokus}%`;
+}
+
+document.getElementById("lock-avatar-btn").addEventListener("click", () => {
+  SoundEngine.sfxLock();
+  SoundEngine.startBGM();
+
+  const st = window.StudioState;
+  const chosen = AVATARS[st.selectedAvatarIdx];
+
+  // Tempatkan murid yang login di Slot 1 (index 0) dengan avatar & warna pilihan
+  st.slotNames[0] = st.student.name;
+  st.slotHeroNames[0] = chosen.name;
+  st.slotColors[0] = chosen.colorNum;
+  st.activePlayer = 0;
+  st.stage = "arena";
+
+  // Efek kilatan masuk arena studio gaya game kompetitif
+  const flash = document.getElementById("entrance-flash");
+  flash.classList.add("active");
+  setTimeout(() => flash.classList.remove("active"), 450);
+
+  document.getElementById("avatar-screen").classList.add("hidden");
+  setTimeout(() => {
+    document.getElementById("avatar-screen").style.display = "none";
+
+    const pill = document.getElementById("active-student-pill");
+    pill.style.display = "flex";
+    document.getElementById("pill-avatar-dot").style.background = chosen.colorHex;
+    document.getElementById("pill-student-info").textContent =
+      `${st.student.name} · ${chosen.name}`;
+
+    document.getElementById("status-badge").textContent = "STEP 3/3 · ARENA STUDIO";
+    document.getElementById("quiz-panel").style.display = "block";
+    document.getElementById("scoreboard").style.display = "flex";
+
+    st.animState[0] = "jump";
+    st.animTimer[0] = 1.3;
+    st.confettiTrigger = true;
+
+    renderScoreboard();
+    loadQuestion();
+  }, 280);
+});
+
+// --- STEP 3: QUIZ & SCOREBOARD ---
+let questionTimer = null;
+let timeLeft = 15;
+
+function renderScoreboard() {
+  const sb = document.getElementById("scoreboard");
+  const st = window.StudioState;
+  sb.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const hex = "#" + st.slotColors[i].toString(16).padStart(6, "0");
+    const card = document.createElement("div");
+    card.className = "player-card" + (i === st.activePlayer ? " active" : "");
+    card.innerHTML = `
+      <div class="player-name" style="color:${hex}">${i + 1}. ${st.slotNames[i]}</div>
+      <div class="player-hero">${st.slotHeroNames[i]}</div>
+      <div class="player-score">${st.scores[i]}</div>
+    `;
+    card.onclick = () => {
+      SoundEngine.sfxClick();
+      st.activePlayer = i;
       renderScoreboard();
-      updateCategoryBadge();
+      updateTurnBadge();
     };
     sb.appendChild(card);
   }
 }
 
-function updateCategoryBadge() {
-  const qData = questions[window.GameState.currentQ];
-  if (qData) {
-    document.getElementById("quiz-category").textContent =
-      `${qData.cat} · GILIRAN PESERTA ${window.GameState.activePlayer + 1}`;
-  }
+function updateTurnBadge() {
+  const st = window.StudioState;
+  const qData = QUESTIONS[st.currentQ];
+  if (!qData) return;
+  document.getElementById("quiz-category").textContent =
+    `${qData.cat} · GILIRAN ${st.slotNames[st.activePlayer].toUpperCase()}`;
 }
 
 function startTimer() {
   clearInterval(questionTimer);
   timeLeft = 15;
-  const timerEl = document.getElementById("timer-display");
-  timerEl.classList.remove("danger");
-  timerEl.textContent = `⏱ ${timeLeft}d`;
+  const el = document.getElementById("timer-display");
+  el.classList.remove("danger");
+  el.textContent = `⏱ ${timeLeft}d`;
 
   questionTimer = setInterval(() => {
     timeLeft--;
-    timerEl.textContent = `⏱ ${timeLeft}d`;
-    if (timeLeft <= 5) timerEl.classList.add("danger");
+    el.textContent = `⏱ ${timeLeft}d`;
+    if (timeLeft <= 5) el.classList.add("danger");
     if (timeLeft <= 0) {
       clearInterval(questionTimer);
       handleTimeOut();
@@ -552,49 +1065,51 @@ function startTimer() {
 }
 
 function handleTimeOut() {
-  const pIdx = window.GameState.activePlayer;
+  const st = window.StudioState;
+  const p = st.activePlayer;
   SoundEngine.sfxWrong();
-  window.GameState.animState[pIdx] = "shake";
-  window.GameState.animTimer[pIdx] = 1.0;
-  window.GameState.ledText = "WAKTU HABIS!";
+  st.animState[p] = "shake";
+  st.animTimer[p] = 1.0;
+  st.ledText = "WAKTU HABIS!";
 
-  const allBtns = document.querySelectorAll(".opt-btn");
-  const correctIdx = questions[window.GameState.currentQ].ans;
-  allBtns.forEach((b, i) => {
+  const btns = document.querySelectorAll(".opt-btn");
+  const ans = QUESTIONS[st.currentQ].ans;
+  btns.forEach((b, i) => {
     b.disabled = true;
-    if (i === correctIdx) b.classList.add("correct");
+    if (i === ans) b.classList.add("correct");
   });
-
-  nextTurn();
+  queueNext();
 }
 
 function loadQuestion() {
-  const gs = window.GameState;
-  if (gs.currentQ >= questions.length) {
+  const st = window.StudioState;
+  if (st.currentQ >= QUESTIONS.length) {
     clearInterval(questionTimer);
     SoundEngine.sfxWin();
-    const maxScore = Math.max(...gs.scores);
-    const winner = gs.scores.indexOf(maxScore);
-    gs.activePlayer = winner;
-    gs.animState[winner] = "jump";
-    gs.animTimer[winner] = 5.0;
-    gs.confettiTrigger = true;
-    gs.ledText = `JUARA: PESERTA ${winner + 1}!`;
+    const maxScore = Math.max(...st.scores);
+    const winIdx = st.scores.indexOf(maxScore);
+    st.activePlayer = winIdx;
+    st.animState[winIdx] = "jump";
+    st.animTimer[winIdx] = 5.0;
+    st.confettiTrigger = true;
+    st.ledText = `JUARA: ${st.slotNames[winIdx].toUpperCase()}!`;
 
     document.getElementById("quiz-panel").innerHTML = `
       <div class="quiz-badge">PERTANDINGAN SELESAI</div>
-      <h2 style="color:#f4ce67;margin:8px 0;font-size:24px">🏆 Selamat Peserta ${winner + 1}!</h2>
-      <p style="font-size:15px;color:#d4dbea;margin-bottom:16px">Skor Akhir Tertinggi: <b>${maxScore} Poin</b></p>
-      <button class="btn-start" style="margin-top:0" onclick="location.reload()">MAIN LAGI</button>
+      <h2 style="color:#f4ce67;margin:8px 0 4px">🏆 Juara Studio: ${st.slotNames[winIdx]}</h2>
+      <p style="font-size:13px;color:#d4dbea;margin:0 0 14px">
+        Avatar ${st.slotHeroNames[winIdx]} · Skor Tertinggi: <b>${maxScore} Poin</b>
+      </p>
+      <button class="btn-gold" onclick="location.reload()">MAIN LAGI / GANTI MURID</button>
     `;
     renderScoreboard();
     return;
   }
 
-  const qData = questions[gs.currentQ];
-  updateCategoryBadge();
-  document.getElementById("question-text").textContent = `${gs.currentQ + 1}. ${qData.q}`;
-  gs.ledText = `SOAL ${gs.currentQ + 1}: ${qData.cat}`;
+  const qData = QUESTIONS[st.currentQ];
+  updateTurnBadge();
+  document.getElementById("question-text").textContent = `${st.currentQ + 1}. ${qData.q}`;
+  st.ledText = `SOAL ${st.currentQ + 1}: ${qData.cat}`;
 
   const optContainer = document.getElementById("options-container");
   optContainer.innerHTML = "";
@@ -613,54 +1128,55 @@ function loadQuestion() {
 
 function handleAnswer(selected, btnEl, correctIdx) {
   clearInterval(questionTimer);
-  const gs = window.GameState;
-  const pIdx = gs.activePlayer;
-  const allBtns = document.querySelectorAll(".opt-btn");
-  allBtns.forEach(b => (b.disabled = true));
+  const st = window.StudioState;
+  const p = st.activePlayer;
+  const btns = document.querySelectorAll(".opt-btn");
+  btns.forEach(b => (b.disabled = true));
 
   if (selected === correctIdx) {
     btnEl.classList.add("correct");
     SoundEngine.sfxCorrect();
-    const bonus = timeLeft >= 10 ? 120 : 100;
-    gs.scores[pIdx] += bonus;
-    gs.animState[pIdx] = "jump";
-    gs.animTimer[pIdx] = 1.4;
-    gs.confettiTrigger = true;
-    gs.ledText = `BENAR! +${bonus} POIN`;
+    const pts = timeLeft >= 10 ? 120 : 100;
+    st.scores[p] += pts;
+    st.animState[p] = "jump";
+    st.animTimer[p] = 1.4;
+    st.confettiTrigger = true;
+    st.ledText = `BENAR! +${pts} POIN`;
   } else {
     btnEl.classList.add("wrong");
-    allBtns[correctIdx].classList.add("correct");
+    btns[correctIdx].classList.add("correct");
     SoundEngine.sfxWrong();
-    gs.animState[pIdx] = "shake";
-    gs.animTimer[pIdx] = 1.0;
-    gs.ledText = "JAWABAN KURANG TEPAT";
+    st.animState[p] = "shake";
+    st.animTimer[p] = 1.0;
+    st.ledText = "KURANG TEPAT!";
   }
 
   renderScoreboard();
-  nextTurn();
+  queueNext();
 }
 
-function nextTurn() {
+function queueNext() {
   setTimeout(() => {
-    window.GameState.currentQ++;
-    window.GameState.activePlayer = (window.GameState.activePlayer + 1) % 5;
+    const st = window.StudioState;
+    st.currentQ++;
+    st.activePlayer = (st.activePlayer + 1) % 5;
     renderScoreboard();
     loadQuestion();
-  }, 1800);
+  }, 1700);
 }
 </script>
 
-<!-- RENDERER 3D THREE.JS (ARENA, GERAKAN AVATAR, KONFETI & KAMERA DINAMIS) -->
+<!-- THREE.JS ARENA STUDIO 3D -->
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
 const container = document.getElementById("game");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x050817);
-scene.fog = new THREE.Fog(0x050817, 24, 65);
+scene.fog = new THREE.Fog(0x050817, 25, 68);
 
 const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 8.5, 21);
+camera.position.set(0, 8.8, 21.5);
 camera.lookAt(0, 2.2, 0);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -670,25 +1186,24 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 container.appendChild(renderer.domElement);
 
-// PENCAHAYAAN
-scene.add(new THREE.AmbientLight(0x9aaddd, 1.4));
+scene.add(new THREE.AmbientLight(0x9aaddd, 1.45));
 
 const mainLight = new THREE.DirectionalLight(0xffffff, 2.8);
 mainLight.position.set(0, 15, 8);
 mainLight.castShadow = true;
 scene.add(mainLight);
 
-const blueLight = new THREE.PointLight(0x176dff, 38, 30);
+const blueLight = new THREE.PointLight(0x176dff, 36, 32);
 blueLight.position.set(-10, 7, 2);
 scene.add(blueLight);
 
-const goldLight = new THREE.PointLight(0xffbd45, 38, 30);
+const goldLight = new THREE.PointLight(0xffbd45, 36, 32);
 goldLight.position.set(10, 7, 2);
 scene.add(goldLight);
 
-// LANTAI & PANGGUNG
+// LANTAI ARENA & CINCIN EMAS
 const floor = new THREE.Mesh(
-  new THREE.CylinderGeometry(14, 14, 0.6, 64),
+  new THREE.CylinderGeometry(14.5, 14.5, 0.6, 64),
   new THREE.MeshStandardMaterial({ color: 0x111b32, metalness: 0.65, roughness: 0.3 })
 );
 floor.position.y = -0.4;
@@ -696,21 +1211,22 @@ floor.receiveShadow = true;
 scene.add(floor);
 
 const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(11.2, 0.14, 12, 100),
+  new THREE.TorusGeometry(11.4, 0.14, 12, 100),
   new THREE.MeshStandardMaterial({ color: 0xd8ad49, metalness: 0.8, roughness: 0.2 })
 );
 ring.rotation.x = Math.PI / 2;
 ring.position.y = -0.05;
 scene.add(ring);
 
+// DINDING STUDIO BELAKANG
 const stage = new THREE.Mesh(
-  new THREE.BoxGeometry(18, 7.2, 0.5),
+  new THREE.BoxGeometry(18.5, 7.4, 0.5),
   new THREE.MeshStandardMaterial({ color: 0x172d53, metalness: 0.5, roughness: 0.3 })
 );
-stage.position.set(0, 3.1, -8);
+stage.position.set(0, 3.2, -8);
 scene.add(stage);
 
-// LAYAR LED DINAMIS
+// LAYAR LED STUDIO
 let lastLedText = "";
 function createLedTexture(text) {
   const canvas = document.createElement("canvas");
@@ -723,77 +1239,72 @@ function createLedTexture(text) {
   ctx.lineWidth = 10;
   ctx.strokeRect(12, 12, 1000, 276);
   ctx.fillStyle = "#f4ce67";
-  ctx.font = "bold 58px Arial";
+  ctx.font = "bold 56px Arial";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, 512, 150);
   return new THREE.CanvasTexture(canvas);
 }
 
-const screenMat = new THREE.MeshBasicMaterial({ map: createLedTexture("SHIFIR B · ARENA") });
-const screen = new THREE.Mesh(new THREE.BoxGeometry(11.5, 3.3, 0.15), screenMat);
+const screenMat = new THREE.MeshBasicMaterial({ map: createLedTexture("SHIFIR B · STUDIO") });
+const screen = new THREE.Mesh(new THREE.BoxGeometry(11.8, 3.3, 0.15), screenMat);
 screen.position.set(0, 4.9, -7.65);
 scene.add(screen);
 
-// LAMPU DEKORASI BERKEDIP
+// LAMPU DEKORASI
 const decoLights = [];
 for (let i = 0; i < 14; i++) {
-  const mat = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x39aaff : 0xffc95c });
-  const light = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), mat);
-  light.position.set(-7.8 + i * 1.2, 6.8, -7.6);
+  const light = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.18, 0.18),
+    new THREE.MeshBasicMaterial({ color: i % 2 ? 0x39aaff : 0xffc95c })
+  );
+  light.position.set(-7.8 + i * 1.2, 6.9, -7.6);
   scene.add(light);
   decoLights.push(light);
 }
 
-function createNumberTexture(num) {
+function createPlateTexture(num, label) {
   const canvas = document.createElement("canvas");
-  canvas.width = 128;
+  canvas.width = 256;
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#f4ce67";
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 256, 128);
   ctx.fillStyle = "#050817";
-  ctx.font = "bold 84px Arial";
+  ctx.font = "bold 44px Arial";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(num, 64, 68);
+  ctx.fillText(`#${num} ${label}`, 128, 66);
   return new THREE.CanvasTexture(canvas);
 }
 
-// LIMA PODIUM & AVATAR LENGKAP (KEPALA, MATA, BADAN, TANGAN)
-const colors = [0x2778ff, 0xffb52e, 0x19bd91, 0xb36aff, 0xff526b];
+// 5 PODIUM & AVATAR
 const avatars = [];
 const spots = [];
 
 for (let i = 0; i < 5; i++) {
   const x = (i - 2) * 4;
+  const initColor = window.StudioState.slotColors[i];
 
-  // Podium
-  const podium = new THREE.Mesh(
-    new THREE.BoxGeometry(2.5, 1.4, 2),
-    new THREE.MeshStandardMaterial({ color: colors[i], metalness: 0.5, roughness: 0.3 })
-  );
+  const podiumMat = new THREE.MeshStandardMaterial({ color: initColor, metalness: 0.5, roughness: 0.3 });
+  const podium = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.4, 2), podiumMat);
   podium.position.set(x, 0.35, 2);
   podium.castShadow = true;
   podium.receiveShadow = true;
   scene.add(podium);
 
-  // Nomor Peserta di Depan Podium
-  const numberPlate = new THREE.Mesh(
-    new THREE.BoxGeometry(0.8, 0.6, 0.1),
-    new THREE.MeshBasicMaterial({ map: createNumberTexture(i + 1) })
-  );
-  numberPlate.position.set(x, 0.4, 3.03);
-  scene.add(numberPlate);
+  const plateMat = new THREE.MeshBasicMaterial({
+    map: createPlateTexture(i + 1, window.StudioState.slotNames[i])
+  });
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.55, 0.1), plateMat);
+  plate.position.set(x, 0.4, 3.03);
+  scene.add(plate);
 
-  // Grup Avatar (agar bisa lompat & berputar utuh)
   const avatarGroup = new THREE.Group();
   avatarGroup.position.set(x, 1.05, 2);
 
-  const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.46, 0.9, 8, 16),
-    new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.5 })
-  );
+  const bodyMat = new THREE.MeshStandardMaterial({ color: initColor, roughness: 0.5 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.46, 0.9, 8, 16), bodyMat);
   body.position.y = 0.55;
   body.castShadow = true;
   avatarGroup.add(body);
@@ -806,7 +1317,6 @@ for (let i = 0; i < 5; i++) {
   head.castShadow = true;
   avatarGroup.add(head);
 
-  // Mata Avatar
   const eyeGeo = new THREE.SphereGeometry(0.07, 12, 12);
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
   const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
@@ -815,14 +1325,12 @@ for (let i = 0; i < 5; i++) {
   rightEye.position.set(0.18, 1.72, 0.46);
   avatarGroup.add(leftEye, rightEye);
 
-  // Tangan Kiri & Kanan
   const armGeo = new THREE.CapsuleGeometry(0.13, 0.55, 6, 12);
-  const armMat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.5 });
-  const leftArm = new THREE.Mesh(armGeo, armMat);
+  const leftArm = new THREE.Mesh(armGeo, bodyMat);
   leftArm.position.set(-0.62, 0.7, 0);
   leftArm.rotation.z = 0.25;
 
-  const rightArm = new THREE.Mesh(armGeo, armMat);
+  const rightArm = new THREE.Mesh(armGeo, bodyMat);
   rightArm.position.set(0.62, 0.7, 0);
   rightArm.rotation.z = -0.25;
 
@@ -834,12 +1342,16 @@ for (let i = 0; i < 5; i++) {
     head,
     leftArm,
     rightArm,
+    podiumMat,
+    bodyMat,
+    plateMat,
+    appliedColor: initColor,
+    appliedName: window.StudioState.slotNames[i],
     baseX: x,
     baseY: 1.05,
     phase: i * 1.1
   });
 
-  // Lampu Sorot Peserta
   const spot = new THREE.SpotLight(0x8bbcff, 50, 35, Math.PI / 5, 0.5, 1);
   spot.position.set((i - 2) * 4.5, 12, -1);
   spot.target.position.set(x, 0, 2);
@@ -848,7 +1360,7 @@ for (let i = 0; i < 5; i++) {
   spots.push(spot);
 }
 
-// SISTEM PARTIKEL KONFETI 3D
+// KONFETI 3D
 const confettiCount = 120;
 const confettiGeo = new THREE.BufferGeometry();
 const confettiPos = new Float32Array(confettiCount * 3);
@@ -860,8 +1372,7 @@ for (let i = 0; i < confettiCount; i++) {
   confettiVel.push({ y: 0, vx: 0, vz: 0 });
 }
 confettiGeo.setAttribute("position", new THREE.BufferAttribute(confettiPos, 3));
-const confettiMat = new THREE.PointsMaterial({ color: 0xf4ce67, size: 0.28 });
-const confettiPoints = new THREE.Points(confettiGeo, confettiMat);
+const confettiPoints = new THREE.Points(confettiGeo, new THREE.PointsMaterial({ color: 0xf4ce67, size: 0.28 }));
 scene.add(confettiPoints);
 
 function spawnConfetti() {
@@ -879,31 +1390,27 @@ function spawnConfetti() {
   confettiGeo.attributes.position.needsUpdate = true;
 }
 
-// LOOP ANIMASI UTAMA
 const clock = new THREE.Clock();
-const camTargetPos = new THREE.Vector3(0, 8.5, 21);
+const camTargetPos = new THREE.Vector3(0, 8.8, 21.5);
 const camLookAt = new THREE.Vector3(0, 2.2, 0);
 
 function animate() {
   requestAnimationFrame(animate);
   const dt = clock.getDelta();
   const t = clock.getElapsedTime();
-  const gs = window.GameState;
+  const st = window.StudioState;
 
-  // Update Layar LED jika teks berubah
-  if (gs.ledText !== lastLedText) {
-    lastLedText = gs.ledText;
+  if (st.ledText !== lastLedText) {
+    lastLedText = st.ledText;
     screenMat.map = createLedTexture(lastLedText);
     screenMat.needsUpdate = true;
   }
 
-  // Trigger Konfeti
-  if (gs.confettiTrigger) {
-    gs.confettiTrigger = false;
+  if (st.confettiTrigger) {
+    st.confettiTrigger = false;
     spawnConfetti();
   }
 
-  // Update Gerakan Konfeti
   const cPos = confettiGeo.attributes.position.array;
   for (let i = 0; i < confettiCount; i++) {
     if (cPos[i * 3 + 1] > -1) {
@@ -914,56 +1421,67 @@ function animate() {
   }
   confettiGeo.attributes.position.needsUpdate = true;
 
-  // Gerakan Kamera Sinematik ke Peserta Aktif
-  if (gs.started) {
-    const activeX = (gs.activePlayer - 2) * 3.2;
+  // Kamera menyesuaikan tahap alur (Login / Draft / Arena)
+  if (st.stage === "arena") {
+    const activeX = (st.activePlayer - 2) * 3.2;
     camTargetPos.set(activeX * 0.65, 7.6, 18.5);
     camLookAt.lerp(new THREE.Vector3(activeX * 0.5, 2.3, 1.5), 0.06);
+  } else if (st.stage === "draft") {
+    const pickX = (st.selectedAvatarIdx - 2) * 3.5;
+    camTargetPos.set(pickX * 0.45, 7.2, 16.5);
+    camLookAt.lerp(new THREE.Vector3(pickX * 0.6, 2.2, 2), 0.07);
   } else {
-    camTargetPos.set(Math.sin(t * 0.4) * 3, 8.5, 21);
+    camTargetPos.set(Math.sin(t * 0.35) * 2.5, 8.8, 21.5);
   }
   camera.position.lerp(camTargetPos, 0.05);
   camera.lookAt(camLookAt);
 
-  // Animasi Setiap Avatar
   avatars.forEach((av, idx) => {
-    const isTurn = gs.started && gs.activePlayer === idx;
-    const state = gs.animState[idx];
+    // Sinkronkan warna & papan nama murid jika berubah setelah pemilihan avatar
+    if (av.appliedColor !== st.slotColors[idx]) {
+      av.appliedColor = st.slotColors[idx];
+      av.podiumMat.color.setHex(av.appliedColor);
+      av.bodyMat.color.setHex(av.appliedColor);
+    }
+    if (av.appliedName !== st.slotNames[idx]) {
+      av.appliedName = st.slotNames[idx];
+      av.plateMat.map = createPlateTexture(idx + 1, av.appliedName);
+      av.plateMat.needsUpdate = true;
+    }
 
-    // Lampu sorot peserta aktif
-    spots[idx].color.setHex(isTurn ? 0xffe07d : 0x8bbcff);
-    spots[idx].intensity = isTurn ? 150 : 40;
+    const isFocus =
+      (st.stage === "arena" && st.activePlayer === idx) ||
+      (st.stage === "draft" && st.selectedAvatarIdx === idx);
 
-    if (gs.animTimer[idx] > 0) {
-      gs.animTimer[idx] -= dt;
-      if (state === "jump") {
-        // Lompat selebrasi + putar 360 derajat + angkat tangan
+    spots[idx].color.setHex(isFocus ? 0xffe07d : 0x8bbcff);
+    spots[idx].intensity = isFocus ? 150 : 40;
+
+    if (st.animTimer[idx] > 0) {
+      st.animTimer[idx] -= dt;
+      if (st.animState[idx] === "jump") {
         av.group.position.y = av.baseY + Math.abs(Math.sin(t * 9)) * 1.1;
         av.group.rotation.y += dt * 8;
         av.leftArm.rotation.z = 2.6;
         av.rightArm.rotation.z = -2.6;
-      } else if (state === "shake") {
-        // Geleng kecewa
+      } else if (st.animState[idx] === "shake") {
         av.group.position.x = av.baseX + Math.sin(t * 35) * 0.18;
         av.head.rotation.y = Math.sin(t * 25) * 0.4;
       }
-      if (gs.animTimer[idx] <= 0) {
-        gs.animState[idx] = "idle";
+      if (st.animTimer[idx] <= 0) {
+        st.animState[idx] = "idle";
         av.group.rotation.y = 0;
         av.group.position.x = av.baseX;
         av.head.rotation.y = 0;
       }
     } else {
-      // Gerakan idle & bersemangat saat gilirannya
-      const speed = isTurn ? 5 : 2.2;
-      const amp = isTurn ? 0.14 : 0.05;
+      const speed = isFocus ? 5 : 2.2;
+      const amp = isFocus ? 0.14 : 0.05;
       av.group.position.y = av.baseY + Math.abs(Math.sin(t * speed + av.phase)) * amp;
-      av.leftArm.rotation.z = 0.25 + Math.sin(t * speed + av.phase) * (isTurn ? 0.45 : 0.1);
-      av.rightArm.rotation.z = -0.25 - Math.sin(t * speed + av.phase) * (isTurn ? 0.45 : 0.1);
+      av.leftArm.rotation.z = 0.25 + Math.sin(t * speed + av.phase) * (isFocus ? 0.45 : 0.1);
+      av.rightArm.rotation.z = -0.25 - Math.sin(t * speed + av.phase) * (isFocus ? 0.45 : 0.1);
     }
   });
 
-  // Kedip lampu panggung
   decoLights.forEach((l, i) => {
     l.scale.setScalar(0.8 + Math.sin(t * 6 + i) * 0.3);
   });
@@ -975,7 +1493,7 @@ function animate() {
 }
 
 animate();
-document.getElementById("loading").textContent = "ARENA 3D SIAP · KLIK MULAI PERTANDINGAN";
+document.getElementById("loading").textContent = "ARENA STUDIO 3D SIAP · SILAKAN LOGIN MURID";
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
