@@ -133,25 +133,85 @@
       border-radius: 999px;
     }
 
-    /* Force landscape layout on portrait mobile devices */
+    /* LANDSCAPE GAME STAGE: all screens use one consistent 16:9-style workspace */
+    html, body {
+      width: 100%; height: 100%; min-height: 100%; margin: 0; padding: 0;
+      overflow: hidden; overscroll-behavior: none; background: var(--ml-bg-deep);
+      touch-action: manipulation;
+    }
     #app-landscape-stage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      transform-origin: center center;
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      overflow: hidden; transform-origin: center center; isolation: isolate;
     }
+    #canvas-host { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+    #canvas-host canvas { display: block; width: 100% !important; height: 100% !important; }
+    #top-hud { height: clamp(42px, 8.5vh, 66px); padding-top: max(5px, env(safe-area-inset-top)); }
+    #screen-login {
+      position: absolute; inset: 58px 3vw 12px; overflow: auto;
+      padding: 8px; scrollbar-width: thin;
+    }
+    #login-panel { max-height: 100%; overflow: auto; margin: auto; }
+    #screen-draft {
+      position: absolute !important; inset: 54px 1.2vw 8px !important;
+      min-height: 0 !important; height: auto; overflow: auto !important;
+      display: none; grid-template-rows: auto minmax(0,1fr) auto; gap: 8px;
+      padding: 7px !important;
+    }
+    #screen-draft.flex { display: grid !important; }
+    #screen-draft > .grid { grid-template-columns: minmax(0, 1.35fr) minmax(250px, .9fr); min-height: 0; }
+    #screen-draft > .grid > div { min-height: 0; overflow: auto; }
+    #avatar-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    #room-slots-grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+    #arena-hud {
+      position: absolute !important; inset: 52px 1vw 7px !important;
+      min-height: 0 !important; height: auto; overflow: hidden !important;
+      display: none; grid-template-rows: minmax(0, 1fr) auto; gap: 8px;
+      padding: 4px !important;
+    }
+    #arena-hud.flex { display: grid !important; }
+    #arena-hud > .w-full.max-w-4xl { max-width: none; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr); gap: 6px; }
+    #quiz-card-box { min-height: 0; overflow: auto; }
+    #arena-hud > .w-full.max-w-6xl { max-width: none; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 8px; }
+    #arena-scoreboard { grid-template-columns: repeat(5, minmax(0,1fr)); min-width: 0; }
+    #arena-hud > .w-full.max-w-6xl > .ml-glass { width: auto; min-width: 205px; }
+    .opt-choice { min-width: 0; overflow-wrap: anywhere; }
+    button, input { touch-action: manipulation; }
 
-    html.force-landscape-mobile #app-landscape-stage {
-      width: 100vh;
-      height: 100vw;
-      top: 50%;
-      left: 50%;
-      right: auto;
-      bottom: auto;
-      transform: translate(-50%, -50%) rotate(90deg);
+    /* Portrait phones: rotate the complete application into a true landscape workspace. */
+    @media (orientation: portrait) and (max-width: 900px) {
+      #app-landscape-stage {
+        width: 100dvh; height: 100vw; max-width: none; max-height: none;
+        top: 50%; left: 50%; right: auto; bottom: auto;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
     }
+    @media (max-height: 430px) {
+      #top-hud { height: 39px; padding-left: 8px; padding-right: 8px; }
+      #screen-login { inset: 43px 2vw 4px; }
+      #login-panel { padding: 10px !important; max-width: 760px; }
+      #login-panel form { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; }
+      #login-panel form > div:nth-last-child(2), #login-panel form > button { grid-column: 1 / -1; }
+      #login-panel .mt-5 { margin-top: 8px; padding-top: 7px; }
+      #screen-draft { inset: 42px 6px 4px !important; gap: 5px; }
+      #screen-draft > .ml-glass { padding: 8px !important; }
+      #screen-draft > .grid > div { padding: 8px !important; }
+      #arena-hud { inset: 42px 6px 4px !important; gap: 5px; }
+      #arena-hud > .w-full.max-w-4xl { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); grid-template-rows: 1fr; align-items: stretch; }
+      #arena-hud > .w-full.max-w-4xl > div:first-child { align-self: start; }
+      #quiz-card-box { padding: 7px 9px; }
+      #q-text { font-size: clamp(11px, 2.2vh, 15px); margin-bottom: 5px; }
+      #q-options { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      #arena-hud > .w-full.max-w-6xl > .ml-glass { min-width: 185px; padding: 7px; }
+      #joystick-zone { width: 62px; height: 62px; }
+      #arena-scoreboard > * { padding: 5px !important; }
+    }
+    @media (orientation: landscape) and (max-width: 900px) {
+      #screen-draft { inset: 45px 7px 5px !important; }
+      #arena-hud { inset: 44px 7px 5px !important; }
+      #arena-hud > .w-full.max-w-4xl { grid-template-columns: minmax(0,.8fr) minmax(0,1.6fr); grid-template-rows: 1fr; }
+      #q-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body class="relative w-screen h-screen overflow-hidden bg-[#040814] text-slate-100">
@@ -190,6 +250,11 @@
         </button>
       </div>
     </header>
+
+    <!-- STEP 1: LOGIN SCREEN -->
+    <section id="screen-login" class="relative z-30 flex items-center justify-center">
+      <div id="login-panel" class="ml-glass rounded-2xl p-4 sm:p-6 w-full max-w-2xl">
+        <div class="mb-4">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/45 text-[10px] sm:text-[11px] font-extrabold tracking-widest text-amber-300 uppercase mb-2">
           DATABASE KELAS SHIFIR B
         </span>
@@ -451,39 +516,18 @@
   ========================================================== -->
   <script>
     (() => {
-      const rootEl = document.documentElement;
-
-      function isPortraitPhone() {
-        return window.innerWidth < window.innerHeight && window.innerWidth <= 900;
+      let lockAttempted = false;
+      async function requestLandscape() {
+        if (lockAttempted) return;
+        lockAttempted = true;
+        try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }
+        catch (_) { /* CSS rotation below is the fallback for browsers that reject orientation lock. */ }
       }
-
-      function syncLandscapeMode() {
-        if (isPortraitPhone()) {
-          rootEl.classList.add('force-landscape-mobile');
-        } else {
-          rootEl.classList.remove('force-landscape-mobile');
-        }
-        window.dispatchEvent(new Event('resize'));
-      }
-
-      async function tryNativeLandscapeLock() {
-        try {
-          if (screen.orientation && typeof screen.orientation.lock === 'function') {
-            await screen.orientation.lock('landscape');
-          }
-        } catch (_) {
-          // Fallback to rotated CSS landscape stage when native lock is restricted
-        }
-      }
-
-      syncLandscapeMode();
-      window.addEventListener('resize', syncLandscapeMode);
-      window.addEventListener('orientationchange', syncLandscapeMode);
-      window.addEventListener('pointerdown', () => {
-        if (isPortraitPhone()) {
-          tryNativeLandscapeLock();
-        }
-      }, { passive: true });
+      window.addEventListener('pointerdown', requestLandscape, { once: true, passive: true });
+      window.addEventListener('resize', () => {
+        const host = document.getElementById('canvas-host');
+        if (host) window.dispatchEvent(new CustomEvent('game-viewport-change'));
+      });
     })();
   </script>
 
@@ -498,12 +542,12 @@
       let bgmTimer = null;
       let step = 0;
 
+      // Original fantasy-arena motif (not copied from Mobile Legends soundtrack).
       const bgmNotes = [
-        293.66, 349.23, 440.00, 523.25,
-        440.00, 392.00, 349.23, 329.63,
-        293.66, 369.99, 440.00, 587.33,
-        523.25, 440.00, 392.00, 349.23
+        293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 392.00, 349.23,
+        293.66, 392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00
       ];
+      const bassNotes = [73.42, 73.42, 87.31, 98.00, 65.41, 65.41, 87.31, 98.00];
 
       function ensureCtx() {
         if (!ctx) {
@@ -511,7 +555,7 @@
           if (!AudioCtx) return null;
           ctx = new AudioCtx();
           masterGain = ctx.createGain();
-          masterGain.gain.value = muted ? 0 : 0.22;
+          masterGain.gain.value = muted ? 0 : 0.16;
           masterGain.connect(ctx.destination);
         }
         if (ctx.state === 'suspended') {
@@ -551,13 +595,18 @@
         ensureCtx();
         bgmTimer = setInterval(() => {
           if (muted) return;
-          const note = bgmNotes[step % bgmNotes.length];
-          playTone(note, 0.22, 'triangle', 0.09, 0);
-          if (step % 4 === 0) {
-            playTone(note * 0.5, 0.36, 'sine', 0.12, 0);
+          const i = step % bgmNotes.length;
+          const note = bgmNotes[i];
+          // Wide, restrained lead + low cinematic pulse + fifth harmony.
+          playTone(note, 0.42, 'triangle', 0.045, 0);
+          if (i % 2 === 0) playTone(note * 1.5, 0.34, 'sine', 0.018, 0.025);
+          if (i % 2 === 0) playTone(bassNotes[(step >> 1) % bassNotes.length], 0.62, 'sine', 0.075, 0);
+          if (i % 4 === 0) {
+            playTone(note * 0.5, 0.72, 'triangle', 0.035, 0.02);
+            playTone(note * 2, 0.18, 'sine', 0.012, 0.08);
           }
           step++;
-        }, 290);
+        }, 360);
       }
 
       function stopBgm() {
@@ -1529,10 +1578,10 @@
     scene.fog = new THREE.FogExp2(0x040814, 0.018);
 
     function getStageViewportSize() {
-      const rect = host.getBoundingClientRect();
+      // clientWidth/clientHeight are the unrotated logical dimensions of the landscape stage.
       return {
-        width: Math.max(1, Math.round(rect.width || window.innerWidth)),
-        height: Math.max(1, Math.round(rect.height || window.innerHeight))
+        width: Math.max(1, Math.round(host.clientWidth || window.innerWidth)),
+        height: Math.max(1, Math.round(host.clientHeight || window.innerHeight))
       };
     }
 
@@ -1542,7 +1591,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(initialSize.width, initialSize.height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.appendChild(renderer.domElement);
@@ -2185,6 +2234,8 @@
     }
 
     window.addEventListener('resize', handleStageResize);
+    window.addEventListener('orientationchange', () => setTimeout(handleStageResize, 120));
+    window.addEventListener('game-viewport-change', handleStageResize);
   </script>
 </body>
 </html>
