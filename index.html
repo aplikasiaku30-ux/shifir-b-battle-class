@@ -502,34 +502,197 @@ async function getCount(table) {
 // MEMBUKA HALAMAN
 async function openPage(page) {
   
-  // HALAMAN DATA MURID
-  if (page === "students") {
-    pageContent.innerHTML = `
-      <div class="panel">
-        <h3>Data Murid Shifir B</h3>
-        <p>Daftar peserta Battle Class</p>
-        <input
-          type="text"
-          id="searchStudent"
-          placeholder="Cari ID atau nama murid..."
-          style="width:100%;padding:12px;margin:12px 0"
-        >
-        <div id="studentTable">Memuat data murid...</div>
+ 
+// HALAMAN DATA MURID
+if (page === "students") {
+  pageContent.innerHTML = `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h3>Data Murid Shifir B</h3>
+          <p>Kelola peserta Battle Class</p>
+        </div>
+        <button id="addStudentBtn" class="primary-btn">+ Tambah Murid</button>
+      </div>
+
+      <input id="searchStudent" type="text"
+        placeholder="Cari ID atau nama murid..."
+        style="width:100%;padding:12px;margin:15px 0">
+
+      <div id="studentFormArea"></div>
+      <div id="studentTable">Memuat data murid...</div>
+    </div>
+  `;
+
+  const formArea = document.getElementById("studentFormArea");
+  const tableArea = document.getElementById("studentTable");
+
+  async function loadStudents(keyword = "") {
+    const { data, error } = await client
+      .from("students")
+      .select("*")
+      .order("full_name");
+
+    if (error) {
+      tableArea.textContent = "Gagal memuat data: " + error.message;
+      return;
+    }
+
+    const filtered = (data || []).filter(s =>
+      (s.full_name || "").toLowerCase().includes(keyword.toLowerCase()) ||
+      (s.student_code || "").toLowerCase().includes(keyword.toLowerCase())
+    );
+
+    if (!filtered.length) {
+      tableArea.textContent = "Belum ada data murid.";
+      return;
+    }
+
+    tableArea.innerHTML = `
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr>
+              <th>ID Murid</th>
+              <th>Nama</th>
+              <th>Tanggal Lahir</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(s => `
+              <tr>
+                <td>${s.student_code || "-"}</td>
+                <td>${s.full_name || "-"}</td>
+                <td>${s.birth_date || "-"}</td>
+                <td>${s.is_active ? "Aktif" : "Nonaktif"}</td>
+                <td>
+                  <button data-edit="${s.id}">Edit</button>
+                  <button data-toggle="${s.id}" data-active="${s.is_active}">
+                    ${s.is_active ? "Nonaktifkan" : "Aktifkan"}
+                  </button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function showStudentForm(student = null) {
+    formArea.innerHTML = `
+      <div class="panel" style="margin:15px 0">
+        <h3>${student ? "Edit Murid" : "Tambah Murid"}</h3>
+        <form id="studentForm">
+          <label>ID Murid</label>
+          <input id="studentCode" required
+            value="${student?.student_code || ""}"
+            ${student ? "readonly" : ""}
+            style="width:100%;padding:11px;margin:7px 0 12px">
+
+          <label>Nama Lengkap</label>
+          <input id="studentName" required
+            value="${student?.full_name || ""}"
+            style="width:100%;padding:11px;margin:7px 0 12px">
+
+          <label>Tanggal Lahir</label>
+          <input id="studentBirth" type="date" required
+            value="${student?.birth_date || ""}"
+            style="width:100%;padding:11px;margin:7px 0 12px">
+
+          <button type="submit" class="primary-btn">
+            Simpan
+          </button>
+          <button type="button" id="cancelStudent">Batal</button>
+          <p id="studentFormMessage"></p>
+        </form>
       </div>
     `;
 
-    async function loadStudents(keyword = "") {
-      const { data, error } = await client
-        .from("students")
-        .select("*")
-        .order("full_name");
+    document.getElementById("cancelStudent").onclick = () => {
+      formArea.innerHTML = "";
+    };
 
-      const target = document.getElementById("studentTable");
+    document.getElementById("studentForm").onsubmit = async event => {
+      event.preventDefault();
 
-      if (error) {
-        target.textContent = "Gagal memuat data: " + error.message;
+      const message = document.getElementById("studentFormMessage");
+      const payload = {
+        full_name: document.getElementById("studentName").value.trim(),
+        birth_date: document.getElementById("studentBirth").value
+      };
+
+      let result;
+
+      if (student) {
+        result = await client.from("students")
+          .update(payload).eq("id", student.id);
+      } else {
+        payload.student_code =
+          document.getElementById("studentCode").value.trim();
+
+        payload.is_active = true;
+
+        result = await client.from("students").insert(payload);
+      }
+
+      if (result.error) {
+        message.textContent = "Gagal menyimpan: " + result.error.message;
         return;
       }
+
+      formArea.innerHTML = "";
+      await loadStudents(document.getElementById("searchStudent").value);
+    };
+  }
+
+  document.getElementById("addStudentBtn").onclick = () => {
+    showStudentForm();
+  };
+
+  document.getElementById("searchStudent").oninput = event => {
+    loadStudents(event.target.value);
+  };
+
+  tableArea.onclick = async event => {
+    const editId = event.target.dataset.edit;
+    const toggleId = event.target.dataset.toggle;
+
+    if (editId) {
+      const { data, error } = await client.from("students")
+        .select("*").eq("id", editId).single();
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+
+      showStudentForm(data);
+    }
+
+    if (toggleId) {
+      const current = event.target.dataset.active === "true";
+
+      const { error } = await client.from("students")
+        .update({ is_active: !current }).eq("id", toggleId);
+
+      if (error) {
+        alert("Gagal mengubah status: " + error.message);
+        return;
+      }
+
+      await loadStudents(
+        document.getElementById("searchStudent").value
+      );
+    }
+  };
+
+  await loadStudents();
+  return;
+}
+
 
       const filtered = (data || []).filter(student =>
         (student.full_name || "").toLowerCase().includes(keyword.toLowerCase()) ||
