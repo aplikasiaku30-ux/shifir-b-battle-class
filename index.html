@@ -71,17 +71,25 @@ input {
   outline:none;
 }
 input:focus {border-color:#5876a5}
-.primary {
+.primary, .primary-btn {
   border:0;
   background:var(--navy);
   color:white;
-  padding:14px 18px;
+  padding:12px 18px;
   border-radius:10px;
   font-weight:bold;
   cursor:pointer;
 }
-.primary:disabled {opacity:.6;cursor:wait}
-.login-card .primary {width:100%;margin-top:22px}
+.primary:disabled, .primary-btn:disabled {opacity:.6;cursor:wait}
+.login-card .primary {width:100%;margin-top:22px;padding:14px 18px}
+.secondary-btn {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--text);
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+}
 .error {
   color:#c0392b;
   font-size:13px;
@@ -257,6 +265,28 @@ header strong {font-size:15px}
   padding:25px;
 }
 .module-page h2 {margin-top:0}
+th, td {
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:13px;
+}
+th {
+  color:var(--muted);
+  font-size:12px;
+  background:#f8faff;
+}
+.action-btn {
+  border:1px solid var(--border);
+  background:#f8faff;
+  color:var(--text);
+  padding:6px 10px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:12px;
+  margin-right:6px;
+}
+.action-btn:hover {border-color:#9aaac2}
 
 @media(max-width:900px) {
   aside {width:205px}
@@ -501,248 +531,101 @@ async function getCount(table) {
 
 // MEMBUKA HALAMAN
 async function openPage(page) {
-  
- 
-// HALAMAN DATA MURID
-if (page === "students") {
-  pageContent.innerHTML = `
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <h3>Data Murid Shifir B</h3>
-          <p>Kelola peserta Battle Class</p>
+  document.getElementById("pageTitle").textContent =
+    pageNames[page] || "Dashboard";
+
+  // HALAMAN DATA MURID
+  if (page === "students") {
+    pageContent.innerHTML = `
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3>Data Murid Shifir B</h3>
+            <p class="sub" style="margin:4px 0 0">Kelola peserta Battle Class</p>
+          </div>
+          <button id="addStudentBtn" class="primary-btn">+ Tambah Murid</button>
         </div>
-        <button id="addStudentBtn" class="primary-btn">+ Tambah Murid</button>
-      </div>
 
-      <input id="searchStudent" type="text"
-        placeholder="Cari ID atau nama murid..."
-        style="width:100%;padding:12px;margin:15px 0">
+        <input id="searchStudent" type="text"
+          placeholder="Cari ID atau nama murid..."
+          style="width:100%;padding:12px;margin:16px 0">
 
-      <div id="studentFormArea"></div>
-      <div id="studentTable">Memuat data murid...</div>
-    </div>
-  `;
-
-  const formArea = document.getElementById("studentFormArea");
-  const tableArea = document.getElementById("studentTable");
-
-  async function loadStudents(keyword = "") {
-    const { data, error } = await client
-      .from("students")
-      .select("*")
-      .order("full_name");
-
-    if (error) {
-      tableArea.textContent = "Gagal memuat data: " + error.message;
-      return;
-    }
-
-    const filtered = (data || []).filter(s =>
-      (s.full_name || "").toLowerCase().includes(keyword.toLowerCase()) ||
-      (s.student_code || "").toLowerCase().includes(keyword.toLowerCase())
-    );
-
-   if (!filtered.length) {
-  tableArea.innerHTML = `
-    <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse">
-        <thead>
-          <tr>
-            <th>ID Murid</th>
-            <th>Nama</th>
-            <th>Tanggal Lahir</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td colspan="5" style="text-align:center;padding:20px">
-              Belum ada data murid.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-  return;
-}
-
-    tableArea.innerHTML = `
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse">
-          <thead>
-            <tr>
-              <th>ID Murid</th>
-              <th>Nama</th>
-              <th>Tanggal Lahir</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered.map(s => `
-              <tr>
-                <td>${s.student_code || "-"}</td>
-                <td>${s.full_name || "-"}</td>
-                <td>${s.birth_date || "-"}</td>
-                <td>${s.is_active ? "Aktif" : "Nonaktif"}</td>
-                <td>
-                  <button data-edit="${s.id}">Edit</button>
-                  <button data-toggle="${s.id}" data-active="${s.is_active}">
-                    ${s.is_active ? "Nonaktifkan" : "Aktifkan"}
-                  </button>
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  function showStudentForm(student = null) {
-    formArea.innerHTML = `
-      <div class="panel" style="margin:15px 0">
-        <h3>${student ? "Edit Murid" : "Tambah Murid"}</h3>
-        <form id="studentForm">
-          <label>ID Murid</label>
-          <input id="studentCode" required
-            value="${student?.student_code || ""}"
-            ${student ? "readonly" : ""}
-            style="width:100%;padding:11px;margin:7px 0 12px">
-
-          <label>Nama Lengkap</label>
-          <input id="studentName" required
-            value="${student?.full_name || ""}"
-            style="width:100%;padding:11px;margin:7px 0 12px">
-
-          <label>Tanggal Lahir</label>
-          <input id="studentBirth" type="date" required
-            value="${student?.birth_date || ""}"
-            style="width:100%;padding:11px;margin:7px 0 12px">
-
-          <button type="submit" class="primary-btn">
-            Simpan
-          </button>
-          <button type="button" id="cancelStudent">Batal</button>
-          <p id="studentFormMessage"></p>
-        </form>
+        <div id="studentFormArea"></div>
+        <div id="studentTable">Memuat data murid...</div>
       </div>
     `;
 
-    document.getElementById("cancelStudent").onclick = () => {
-      formArea.innerHTML = "";
-    };
+    const formArea = document.getElementById("studentFormArea");
+    const tableArea = document.getElementById("studentTable");
 
-    document.getElementById("studentForm").onsubmit = async event => {
-      event.preventDefault();
-
-      const message = document.getElementById("studentFormMessage");
-      const payload = {
-        full_name: document.getElementById("studentName").value.trim(),
-        birth_date: document.getElementById("studentBirth").value
-      };
-
-      let result;
-
-      if (student) {
-        result = await client.from("students")
-          .update(payload).eq("id", student.id);
-      } else {
-        payload.student_code =
-          document.getElementById("studentCode").value.trim();
-
-        payload.is_active = true;
-
-        result = await client.from("students").insert(payload);
-      }
-
-      if (result.error) {
-        message.textContent = "Gagal menyimpan: " + result.error.message;
-        return;
-      }
-
-      formArea.innerHTML = "";
-      await loadStudents(document.getElementById("searchStudent").value);
-    };
-  }
-
-  document.getElementById("addStudentBtn").onclick = () => {
-    showStudentForm();
-  };
-
-  document.getElementById("searchStudent").oninput = event => {
-    loadStudents(event.target.value);
-  };
-
-  tableArea.onclick = async event => {
-    const editId = event.target.dataset.edit;
-    const toggleId = event.target.dataset.toggle;
-
-    if (editId) {
-      const { data, error } = await client.from("students")
-        .select("*").eq("id", editId).single();
+    async function loadStudents(keyword = "") {
+      const { data, error } = await client
+        .from("students")
+        .select("*")
+        .order("full_name");
 
       if (error) {
-        alert(error.message);
+        tableArea.textContent = "Gagal memuat data: " + error.message;
         return;
       }
 
-      showStudentForm(data);
-    }
-
-    if (toggleId) {
-      const current = event.target.dataset.active === "true";
-
-      const { error } = await client.from("students")
-        .update({ is_active: !current }).eq("id", toggleId);
-
-      if (error) {
-        alert("Gagal mengubah status: " + error.message);
-        return;
-      }
-
-      await loadStudents(
-        document.getElementById("searchStudent").value
-      );
-    }
-  };
-
-  await loadStudents();
-  return;
-}
-
-
-      const filtered = (data || []).filter(student =>
-        (student.full_name || "").toLowerCase().includes(keyword.toLowerCase()) ||
-        (student.student_code || "").toLowerCase().includes(keyword.toLowerCase())
+      const q = keyword.trim().toLowerCase();
+      const filtered = (data || []).filter(s =>
+        (s.full_name || "").toLowerCase().includes(q) ||
+        (s.student_code || "").toLowerCase().includes(q)
       );
 
       if (!filtered.length) {
-        target.textContent = "Belum ada data murid.";
+        tableArea.innerHTML = `
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse">
+              <thead>
+                <tr>
+                  <th>ID Murid</th>
+                  <th>Nama</th>
+                  <th>Tanggal Lahir</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">
+                    Belum ada data murid.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
         return;
       }
 
-      target.innerHTML = `
+      tableArea.innerHTML = `
         <div style="overflow-x:auto">
           <table style="width:100%;border-collapse:collapse">
             <thead>
               <tr>
                 <th>ID Murid</th>
-                <th>Nama Murid</th>
+                <th>Nama</th>
                 <th>Tanggal Lahir</th>
                 <th>Status</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
-              ${filtered.map(student => `
+              ${filtered.map(s => `
                 <tr>
-                  <td>${student.student_code || "-"}</td>
-                  <td>${student.full_name || "-"}</td>
-                  <td>${student.birth_date || "-"}</td>
-                  <td>${student.is_active ? "Aktif" : "Tidak Aktif"}</td>
+                  <td>${s.student_code || "-"}</td>
+                  <td>${s.full_name || "-"}</td>
+                  <td>${s.birth_date || "-"}</td>
+                  <td>${s.is_active ? "Aktif" : "Nonaktif"}</td>
+                  <td>
+                    <button class="action-btn" data-edit="${s.id}">Edit</button>
+                    <button class="action-btn" data-toggle="${s.id}" data-active="${s.is_active}">
+                      ${s.is_active ? "Nonaktifkan" : "Aktifkan"}
+                    </button>
+                  </td>
                 </tr>
               `).join("")}
             </tbody>
@@ -751,16 +634,116 @@ if (page === "students") {
       `;
     }
 
-    document.getElementById("searchStudent").addEventListener("input", event => {
+    function showStudentForm(student = null) {
+      formArea.innerHTML = `
+        <div class="panel" style="margin:15px 0;background:#fafbfe">
+          <h3>${student ? "Edit Murid" : "Tambah Murid"}</h3>
+          <form id="studentForm">
+            <label for="studentCode">ID Murid</label>
+            <input id="studentCode" required
+              value="${student?.student_code || ""}"
+              ${student ? "readonly" : ""}
+              style="width:100%;padding:11px;margin:7px 0 12px">
+
+            <label for="studentName">Nama Lengkap</label>
+            <input id="studentName" required
+              value="${student?.full_name || ""}"
+              style="width:100%;padding:11px;margin:7px 0 12px">
+
+            <label for="studentBirth">Tanggal Lahir</label>
+            <input id="studentBirth" type="date" required
+              value="${student?.birth_date || ""}"
+              style="width:100%;padding:11px;margin:7px 0 16px">
+
+            <button type="submit" class="primary-btn">Simpan</button>
+            <button type="button" id="cancelStudent" class="secondary-btn">Batal</button>
+            <p id="studentFormMessage" class="error"></p>
+          </form>
+        </div>
+      `;
+
+      document.getElementById("cancelStudent").onclick = () => {
+        formArea.innerHTML = "";
+      };
+
+      document.getElementById("studentForm").onsubmit = async event => {
+        event.preventDefault();
+
+        const message = document.getElementById("studentFormMessage");
+        message.textContent = "";
+
+        const payload = {
+          full_name: document.getElementById("studentName").value.trim(),
+          birth_date: document.getElementById("studentBirth").value
+        };
+
+        let result;
+
+        if (student) {
+          result = await client.from("students")
+            .update(payload).eq("id", student.id);
+        } else {
+          payload.student_code =
+            document.getElementById("studentCode").value.trim();
+          payload.is_active = true;
+
+          result = await client.from("students").insert(payload);
+        }
+
+        if (result.error) {
+          message.textContent = "Gagal menyimpan: " + result.error.message;
+          return;
+        }
+
+        formArea.innerHTML = "";
+        await loadStudents(document.getElementById("searchStudent").value);
+      };
+    }
+
+    document.getElementById("addStudentBtn").onclick = () => {
+      showStudentForm();
+    };
+
+    document.getElementById("searchStudent").oninput = event => {
       loadStudents(event.target.value);
-    });
+    };
+
+    tableArea.onclick = async event => {
+      const editId = event.target.dataset.edit;
+      const toggleId = event.target.dataset.toggle;
+
+      if (editId) {
+        const { data, error } = await client.from("students")
+          .select("*").eq("id", editId).single();
+
+        if (error) {
+          alert(error.message);
+          return;
+        }
+
+        showStudentForm(data);
+      }
+
+      if (toggleId) {
+        const current = event.target.dataset.active === "true";
+
+        const { error } = await client.from("students")
+          .update({ is_active: !current }).eq("id", toggleId);
+
+        if (error) {
+          alert("Gagal mengubah status: " + error.message);
+          return;
+        }
+
+        await loadStudents(
+          document.getElementById("searchStudent").value
+        );
+      }
+    };
 
     await loadStudents();
     return;
   }
-
-  document.getElementById("pageTitle").textContent =
-    pageNames[page] || "Dashboard";
 
   if (page === "dashboard") {
     pageContent.innerHTML = `
