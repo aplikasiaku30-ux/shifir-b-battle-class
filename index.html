@@ -1,2004 +1,1027 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101b32">
-<title>Shifir B - Battle Class | Admin</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-:root {
-  --bg:#f3f5fa;
-  --navy:#101b32;
-  --navy2:#1b2b49;
-  --gold:#f2bd55;
-  --text:#17233a;
-  --muted:#7b879b;
-  --white:#fff;
-  --border:#e8ecf3;
-}
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
-button,input {font:inherit}
-.hidden {display:none!important}
-
-.login-wrap {
-  min-height:100vh;
-  min-height:100dvh;
-  display:grid;
-  place-items:center;
-  padding:22px;
-  background:radial-gradient(circle at top right,#304c70,var(--navy) 65%);
-}
-
-.login-card {
-  background:white;
-  width:100%;
-  max-width:410px;
-  padding:34px;
-  border-radius:22px;
-  box-shadow:0 20px 70px #0004;
-}
-
-.logo {
-  width:58px;
-  height:58px;
-  border-radius:18px;
-  background:var(--navy);
-  color:var(--gold);
-  display:grid;
-  place-items:center;
-  font-size:24px;
-  font-weight:900;
-  margin-bottom:20px;
-}
-
-h1 {font-size:24px;margin:0 0 8px}
-
-.sub {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-}
-
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:20px 0 8px;
-}
-
-input {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-  background:white;
-  color:var(--text);
-}
-
-input:focus {
-  border-color:#5876a5;
-  box-shadow:0 0 0 3px #5876a51a;
-}
-
-.primary,.primary-btn {
-  border:0;
-  background:var(--navy);
-  color:white;
-  padding:12px 18px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.primary:disabled,.primary-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-
-.login-card .primary {
-  width:100%;
-  margin-top:22px;
-  padding:14px 18px;
-}
-
-.secondary-btn {
-  border:1px solid var(--border);
-  background:white;
-  color:var(--text);
-  padding:12px 16px;
-  border-radius:10px;
-  cursor:pointer;
-}
-
-.error {
-  color:#c0392b;
-  font-size:13px;
-  margin-top:14px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.success {
-  color:#16834a;
-  font-size:13px;
-  margin-top:12px;
-}
-
-.shell {
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-}
-
-aside {
-  width:245px;
-  background:var(--navy);
-  color:white;
-  padding:24px 15px;
-  flex-shrink:0;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:0 10px 26px;
-  border-bottom:1px solid #ffffff20;
-}
-
-.brand-icon {
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:#ffffff12;
-  color:var(--gold);
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:19px;
-}
-
-.brand strong {display:block;font-size:15px}
-.brand small {color:#aab7cc;font-size:11px}
-
-.nav-title {
-  color:#8797b1;
-  font-size:10px;
-  letter-spacing:1.5px;
-  margin:26px 10px 12px;
-}
-
-.nav button {
-  width:100%;
-  text-align:left;
-  padding:12px;
-  border:0;
-  border-radius:9px;
-  background:transparent;
-  color:#c5cee0;
-  cursor:pointer;
-  margin:3px 0;
-  font-size:13px;
-}
-
-.nav button.active,.nav button:hover {
-  background:#ffffff15;
-  color:white;
-}
-
-.nav button span {
-  display:inline-block;
-  width:27px;
-  color:var(--gold);
-}
-
-main {flex:1;min-width:0}
-
-header {
-  height:75px;
-  background:white;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 30px;
-  gap:12px;
-}
-
-header strong {font-size:15px}
-
-.admin-info {
-  color:var(--muted);
-  font-size:13px;
-  text-align:right;
-}
-
-.content {
-  padding:30px;
-  max-width:1300px;
-  margin:auto;
-}
-
-.welcome {
-  background:linear-gradient(115deg,#172845,#304e73);
-  color:white;
-  padding:28px;
-  border-radius:18px;
-  position:relative;
-  overflow:hidden;
-}
-
-.welcome h1 {font-size:23px;margin-bottom:9px}
-.welcome p {color:#d0d9e8;margin:0;font-size:14px}
-
-.welcome:after {
-  content:"SB";
-  position:absolute;
-  right:28px;
-  top:8px;
-  font-size:100px;
-  font-weight:900;
-  color:#ffffff0b;
-  pointer-events:none;
-}
-
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:28px 0 15px;
-}
-
-.section-head h2 {font-size:17px;margin:0}
-
-.cards {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-}
-
-.stat {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  min-width:0;
-}
-
-.stat-label {color:var(--muted);font-size:12px}
-
-.stat-value {
-  font-size:28px;
-  font-weight:800;
-  margin:13px 0 5px;
-  overflow-wrap:anywhere;
-}
-
-.stat-note {color:var(--muted);font-size:11px}
-
-.stat-icon {
-  width:36px;
-  height:36px;
-  border-radius:11px;
-  background:#f0f3f9;
-  display:grid;
-  place-items:center;
-  color:#304e73;
-  font-weight:bold;
-}
-
-.lower {
-  display:grid;
-  grid-template-columns:1.4fr 1fr;
-  gap:16px;
-  margin-top:20px;
-}
-
-.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:21px;
-  min-width:0;
-}
-
-.panel h3 {margin:0 0 15px;font-size:15px}
-
-.quick {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.quick button {
-  border:1px solid var(--border);
-  background:white;
-  border-radius:10px;
-  padding:14px;
-  text-align:left;
-  cursor:pointer;
-  color:var(--text);
-}
-
-.quick button:hover {
-  border-color:#9aaac2;
-  background:#f8faff;
-}
-
-.quick small {
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:11px;
-}
-
-.notice {
-  background:#f7f8fb;
-  border-radius:10px;
-  padding:14px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-.logout {
-  background:#ffffff12!important;
-  color:#ffcece!important;
-  margin-top:20px!important;
-}
-
-.module-page {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:25px;
-}
-
-.module-page h2 {margin-top:0}
-
-.table-wrap {
-  width:100%;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:580px;
-}
-
-th,td {
-  padding:12px 10px;
-  border-bottom:1px solid var(--border);
-  text-align:left;
-  font-size:13px;
-}
-
-th {
-  color:var(--muted);
-  font-size:12px;
-  background:#f8faff;
-}
-
-.action-btn {
-  border:1px solid var(--border);
-  background:#f8faff;
-  color:var(--text);
-  padding:6px 10px;
-  border-radius:7px;
-  cursor:pointer;
-  font-size:12px;
-  margin-right:6px;
-  margin-bottom:4px;
-}
-
-.action-btn:hover {border-color:#9aaac2}
-
-button:focus-visible {
-  outline:3px solid #f2bd5580;
-  outline-offset:2px;
-}
-
-.loading {
-  color:var(--muted);
-  padding:20px;
-  text-align:center;
-}
-
-@media(max-width:900px) {
-  aside {width:205px}
-  .cards {grid-template-columns:repeat(2,1fr)}
-  .lower {grid-template-columns:1fr}
-}
-
-@media(max-width:620px) {
-  .shell {display:block}
-
-  aside {
-    width:100%;
-    padding:13px;
-  }
-
-  .brand {padding:0 8px 12px}
-
-  .nav-title {margin:13px 8px 6px}
-
-  .nav {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:2px;
-  }
-
-  .nav button {
-    margin:0;
-    padding:10px;
-    font-size:12px;
-  }
-
-  header {
-    height:58px;
-    padding:0 16px;
-  }
-
-  .content {padding:16px}
-
-  .cards {gap:9px}
-
-  .stat {padding:14px}
-
-  .stat-value {font-size:23px}
-
-  .welcome {padding:22px}
-
-  .welcome:after {
-    font-size:65px;
-    right:10px;
-  }
-
-  .quick {grid-template-columns:1fr}
-
-  .panel,.module-page {padding:16px}
-
-  .login-card {padding:25px 21px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerdas Cermat 3D - Madrasah Miftahul Ulum</title>
+    <!-- Tailwind CSS untuk antarmuka pengguna modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js untuk simulasi panggung studio 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Tone.js untuk efek suara bel & interaksi tanpa file audio eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Font Inter & Amiri (untuk teks Arab) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100dvh;
+            background-color: #061326;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            z-index: 0;
+            touch-action: none;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+        }
+        /* Efek kaca (Glassmorphism) untuk panel UI di atas panggung 3D */
+        .glass-panel {
+            background: rgba(10, 25, 47, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .gold-border {
+            border: 1px solid rgba(250, 204, 21, 0.45);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(239, 68, 68, 1); }
+        }
+        .buzzer-btn {
+            animation: pulseGlow 1.5s infinite;
+        }
+        /* Gaya Epik Ala Mobile Legends (ML) untuk Layar Login */
+        @keyframes mlShine {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .ml-btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .ml-btn-shine::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            animation: mlShine 2.4s infinite;
+        }
+        .ml-frame {
+            background: linear-gradient(180deg, rgba(11, 22, 48, 0.88) 0%, rgba(6, 13, 31, 0.95) 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            box-shadow: 0 0 35px rgba(14, 165, 233, 0.35), inset 0 0 20px rgba(250, 204, 21, 0.12);
+        }
+    </style>
 </head>
+<body class="text-white">
 
-<body>
+    <!-- Area Render Studio 3D (Three.js) -->
+    <div id="canvas-container"></div>
 
-<!-- =====================================
-     HALAMAN LOGIN
-===================================== -->
-
-<div id="loginScreen" class="login-wrap">
-
-  <div class="login-card">
-
-    <div class="logo">SB</div>
-
-    <h1>Shifir B</h1>
-
-    <div class="sub">
-      Battle Class · Administrator Panel<br>
-      Silakan masuk menggunakan akun admin.
+    <!-- Kotak Pesan Notifikasi Pengganti alert() -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div id="toast-content" class="px-5 py-3 rounded-xl font-semibold text-sm shadow-2xl border flex items-center gap-2"></div>
     </div>
 
-    <form id="loginForm">
-
-      <label for="email">Email Admin</label>
-
-      <input
-        id="email"
-        type="email"
-        placeholder="Email admin"
-        required
-        autocomplete="username"
-      >
-
-      <label for="password">Password</label>
-
-      <input
-        id="password"
-        type="password"
-        placeholder="Password admin"
-        required
-        autocomplete="current-password"
-      >
-
-      <button
-        class="primary"
-        id="loginButton"
-        type="submit"
-      >
-        Masuk ke Panel Admin
-      </button>
-
-      <div
-        id="loginError"
-        class="error"
-        role="alert"
-      ></div>
-
-    </form>
-
-  </div>
-</div>
-
-
-<!-- =====================================
-     APLIKASI ADMIN
-===================================== -->
-
-<div id="appScreen" class="shell hidden">
-
-  <aside>
-
-    <div class="brand">
-
-      <div class="brand-icon">SB</div>
-
-      <div>
-        <strong>SHIFIR B</strong>
-        <small>BATTLE CLASS ADMIN</small>
-      </div>
-
-    </div>
-
-    <div class="nav-title">MENU UTAMA</div>
-
-    <nav class="nav" id="navigation">
-
-      <button class="active" data-page="dashboard">
-        <span>⌂</span>Dashboard
-      </button>
-
-      <button data-page="students">
-        <span>♙</span>Data Murid
-      </button>
-
-      <button data-page="questions">
-        <span>▤</span>Bank Soal
-      </button>
-
-      <button data-page="add-question">
-        <span>＋</span>Tambah Soal
-      </button>
-
-      <button data-page="import">
-        <span>⇧</span>Import Excel
-      </button>
-
-      <button data-page="rounds">
-        <span>◷</span>Pengaturan Babak
-      </button>
-
-      <button data-page="rooms">
-        <span>▦</span>Room Pertandingan
-      </button>
-
-      <button data-page="history">
-        <span>◴</span>Riwayat Battle
-      </button>
-
-      <button data-page="ranking">
-        <span>♛</span>Peringkat Murid
-      </button>
-
-    </nav>
-
-    <button class="nav logout" id="logoutButton">
-      ↪ Keluar dari akun
-    </button>
-
-  </aside>
-
-
-  <main>
-
-    <header>
-
-      <strong id="pageTitle">Dashboard</strong>
-
-      <div class="admin-info" id="adminName">
-        Administrator
-      </div>
-
-    </header>
-
-    <div class="content" id="pageContent"></div>
-
-  </main>
-
-</div>
-
-
-<script>
-
-// ==================================================
-// 1. KONFIGURASI SUPABASE
-// ==================================================
-
-const SUPABASE_URL =
-  "https://zsxhyphbkawkzitdszld.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_oFLNlSnVY5ZfiWb0IzW7Bg_aHnq8d8h";
-
-if (!window.supabase) {
-  document.getElementById("loginError").textContent =
-    "Library Supabase gagal dimuat. Periksa koneksi internet.";
-  throw new Error("Supabase library tidak tersedia.");
-}
-
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
-  }
-);
-
-
-// ==================================================
-// 2. ELEMEN HALAMAN
-// ==================================================
-
-const loginScreen =
-  document.getElementById("loginScreen");
-
-const appScreen =
-  document.getElementById("appScreen");
-
-const loginError =
-  document.getElementById("loginError");
-
-const loginButton =
-  document.getElementById("loginButton");
-
-const pageContent =
-  document.getElementById("pageContent");
-
-const pageTitle =
-  document.getElementById("pageTitle");
-
-const adminName =
-  document.getElementById("adminName");
-
-
-const pageNames = {
-  dashboard: "Dashboard",
-  students: "Data Murid",
-  questions: "Bank Soal",
-  "add-question": "Tambah Soal",
-  import: "Import Soal Excel",
-  rounds: "Pengaturan Babak",
-  rooms: "Room Pertandingan",
-  history: "Riwayat Battle",
-  ranking: "Peringkat Murid"
-};
-
-
-// ==================================================
-// 3. STATUS AUTENTIKASI
-// ==================================================
-
-let currentUserId = null;
-let authProcessing = false;
-let authGeneration = 0;
-let currentPage = "dashboard";
-
-
-// ==================================================
-// 4. FUNGSI TAMPILAN LOGIN
-// ==================================================
-
-function showLogin(message = "") {
-
-  appScreen.classList.add("hidden");
-
-  loginScreen.classList.remove("hidden");
-
-  loginError.textContent = message;
-
-  currentUserId = null;
-  authProcessing = false;
-
-}
-
-
-// ==================================================
-// 5. FUNGSI MENAMPILKAN DASHBOARD ADMIN
-// ==================================================
-
-async function showApp(user) {
-
-  if (!user || !user.id) {
-
-    showLogin(
-      "Sesi tidak valid. Silakan masuk kembali."
-    );
-
-    return false;
-  }
-
-  if (authProcessing) {
-
-    if (currentUserId === user.id) {
-      return false;
-    }
-
-    return false;
-  }
-
-  authProcessing = true;
-  currentUserId = user.id;
-
-  const generation = ++authGeneration;
-
-  try {
-
-    loginError.textContent = "";
-
-    // Memeriksa UID administrator
-    const { data, error } = await client
-      .from("admins")
-      .select("user_id,display_name")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (generation !== authGeneration) {
-      return false;
-    }
-
-    if (error) {
-
-      console.error(
-        "Kesalahan membaca admins:",
-        error
-      );
-
-      showLogin(
-        "Autentikasi berhasil, tetapi data admin gagal dibaca. " +
-        "Periksa kebijakan RLS tabel admins. " +
-        "Detail: " + error.message
-      );
-
-      return false;
-    }
-
-    if (!data) {
-
-      showLogin(
-        "Akun berhasil login, tetapi UID belum terdaftar " +
-        "sebagai administrator di tabel admins."
-      );
-
-      return false;
-    }
-
-    // Menampilkan nama admin
-    adminName.textContent =
-      data.display_name ||
-      user.email ||
-      "Administrator";
-
-    // Membuka aplikasi
-    loginScreen.classList.add("hidden");
-    appScreen.classList.remove("hidden");
-
-    await openPage("dashboard");
-
-    return true;
-
-  } catch (error) {
-
-    console.error(
-      "Kesalahan membuka aplikasi:",
-      error
-    );
-
-    if (generation === authGeneration) {
-
-      showLogin(
-        "Gagal membuka aplikasi: " + error.message
-      );
-
-    }
-
-    return false;
-
-  } finally {
-
-    if (generation === authGeneration) {
-      authProcessing = false;
-    }
-
-  }
-
-}
-
-
-// ==================================================
-// 6. PROSES LOGIN ADMIN
-// ==================================================
-
-document
-  .getElementById("loginForm")
-  .addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    if (loginButton.disabled) return;
-
-    const email = document
-      .getElementById("email")
-      .value
-      .trim()
-      .toLowerCase();
-
-    const password = document
-      .getElementById("password")
-      .value;
-
-    if (!email || !password) {
-
-      loginError.textContent =
-        "Email dan password wajib diisi.";
-
-      return;
-    }
-
-    loginButton.disabled = true;
-
-    loginButton.textContent =
-      "Memverifikasi akun...";
-
-    loginError.textContent = "";
-
-    try {
-
-      const { data, error } =
-        await client.auth.signInWithPassword({
-
-          email: email,
-          password: password
-
-        });
-
-      if (error) {
-
-        const message =
-          error.message.toLowerCase();
-
-        if (
-          message.includes("invalid login credentials") ||
-          message.includes("invalid credentials")
-        ) {
-
-          throw new Error(
-            "Email atau password salah."
-          );
-
-        }
-
-        if (
-          message.includes("email not confirmed")
-        ) {
-
-          throw new Error(
-            "Email belum dikonfirmasi di Supabase."
-          );
-
-        }
-
-        throw new Error(error.message);
-
-      }
-
-      if (!data || !data.user) {
-
-        throw new Error(
-          "Data pengguna tidak ditemukan."
-        );
-
-      }
-
-      // Membuka dashboard setelah autentikasi berhasil.
-      // Tidak menunggu event SIGNED_IN agar tidak terjadi
-      // proses pembukaan halaman secara ganda.
-
-      await showApp(data.user);
-
-    } catch (error) {
-
-      console.error("Login error:", error);
-
-      loginError.textContent =
-        "Login gagal: " + error.message;
-
-    } finally {
-
-      loginButton.disabled = false;
-
-      loginButton.textContent =
-        "Masuk ke Panel Admin";
-
-    }
-
-  });
-
-
-// ==================================================
-// 7. LOGOUT ADMIN
-// ==================================================
-
-document
-  .getElementById("logoutButton")
-  .addEventListener("click", async function() {
-
-    const button = this;
-
-    button.disabled = true;
-
-    try {
-
-      // Membatalkan proses autentikasi sebelumnya
-      authGeneration++;
-
-      authProcessing = false;
-      currentUserId = null;
-
-      const { error } =
-        await client.auth.signOut();
-
-      if (error) throw error;
-
-      showLogin(
-        "Anda berhasil keluar dari akun."
-      );
-
-    } catch (error) {
-
-      alert(
-        "Gagal keluar: " + error.message
-      );
-
-    } finally {
-
-      button.disabled = false;
-
-    }
-
-  });
-
-
-// ==================================================
-// 8. PEMANTAUAN STATUS LOGIN
-// ==================================================
-
-client.auth.onAuthStateChange(
-  (event, session) => {
-
-    // Hanya menangani logout di sini.
-    // SIGNED_IN ditangani langsung oleh fungsi login.
-
-    if (event === "SIGNED_OUT") {
-
-      authGeneration++;
-
-      authProcessing = false;
-      currentUserId = null;
-
-      showLogin();
-
-    }
-
-  }
-);
-
-
-// ==================================================
-// 9. PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
-// ==================================================
-
-async function checkExistingSession() {
-
-  try {
-
-    const { data, error } =
-      await client.auth.getSession();
-
-    if (error) {
-
-      console.error(
-        "Pemeriksaan sesi gagal:",
-        error
-      );
-
-      showLogin(
-        "Tidak dapat memeriksa sesi: " +
-        error.message
-      );
-
-      return;
-    }
-
-    if (
-      data.session &&
-      data.session.user
-    ) {
-
-      await showApp(data.session.user);
-
-    } else {
-
-      showLogin();
-
-    }
-
-  } catch (error) {
-
-    console.error(
-      "Kesalahan pemeriksaan sesi:",
-      error
-    );
-
-    showLogin(
-      "Kesalahan sesi: " + error.message
-    );
-
-  }
-
-}
-
-
-// ==================================================
-// 10. NAVIGASI MENU
-// ==================================================
-
-document
-  .getElementById("navigation")
-  .addEventListener("click", async function(event) {
-
-    const button =
-      event.target.closest("button[data-page]");
-
-    if (!button) return;
-
-    document
-      .querySelectorAll("#navigation button")
-      .forEach(item => {
-
-        item.classList.remove("active");
-
-      });
-
-    button.classList.add("active");
-
-    await openPage(button.dataset.page);
-
-  });
-
-
-// ==================================================
-// 11. FUNGSI HITUNG DATABASE
-// ==================================================
-
-async function getCount(table) {
-
-  try {
-
-    const { count, error } = await client
-      .from(table)
-      .select("*", {
-        count: "exact",
-        head: true
-      });
-
-    if (error) {
-
-      console.error(
-        "Gagal menghitung " + table,
-        error
-      );
-
-      return "—";
-
-    }
-
-    return count ?? 0;
-
-  } catch (error) {
-
-    console.error(error);
-
-    return "—";
-
-  }
-
-}
-
-
-// ==================================================
-// 12. FUNGSI KEAMANAN TAMPILAN TEKS
-// ==================================================
-
-function escapeHTML(value) {
-
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]
-  );
-
-}
-
-
-// ==================================================
-// 13. MEMBUKA HALAMAN
-// ==================================================
-
-async function openPage(page) {
-
-  currentPage = page;
-
-  pageTitle.textContent =
-    pageNames[page] || "Dashboard";
-
-
-  // ================================================
-  // HALAMAN DATA MURID
-  // ================================================
-
-  if (page === "students") {
-
-    pageContent.innerHTML = `
-
-      <div class="panel">
-
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:12px;
-          flex-wrap:wrap
-        ">
-
-          <div>
-
-            <h3>Data Murid Shifir B</h3>
-
-            <p class="sub" style="margin:4px 0 0">
-              Kelola peserta Battle Class
+    <!-- =====================================================================
+         LAYAR 1: LOGIN ALA MOBILE LEGENDS (SPLASH ARENA + INPUT AKUN MURID)
+         ===================================================================== -->
+    <div id="screen-login" class="fixed inset-0 z-20 flex flex-col justify-between p-4 sm:p-8 bg-gradient-to-b from-slate-950/60 via-blue-950/35 to-slate-950/90">
+        <!-- Bar Atas Ala ML: Info Server, Versi & Status Jaringan -->
+        <div class="flex items-center justify-between max-w-4xl mx-auto w-full">
+            <div class="flex items-center gap-2 bg-slate-950/80 border border-amber-400/50 px-3 py-1.5 rounded-full backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-[11px] font-bold tracking-wider text-amber-300">SERVER: MADRASAH-01 (SHIFIR B)</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 bg-slate-950/80 border border-sky-400/40 px-3 py-1.5 rounded-full text-[11px] font-semibold text-sky-300">
+                <span>📡 PING 18ms</span>
+                <span>•</span>
+                <span>v2.6 TV-EDITION</span>
+            </div>
+        </div>
+
+        <!-- Tengah: Emblem Utama Epik Ala ML -->
+        <div class="text-center my-auto pointer-events-none select-none px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-yellow-400/30 to-amber-500/20 border border-yellow-300/60 mb-2">
+                <span class="text-xs font-black tracking-[0.22em] text-yellow-200 uppercase">MADRASAH MIFTAHUL ULUM</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-500 drop-shadow-[0_4px_18px_rgba(245,158,11,0.55)]">
+                CERDAS CERMAT
+            </h1>
+            <div class="text-lg sm:text-2xl font-extrabold tracking-[0.3em] text-sky-300 uppercase mt-0.5 drop-shadow">
+                ARENA SHIFIR B
+            </div>
+        </div>
+
+        <!-- Bawah: Panel Login & Tombol Enter Ala ML -->
+        <div class="ml-frame w-full max-w-md mx-auto rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
+            <form id="login-form" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                            ID Murid / Nickname
+                        </label>
+                        <input type="text" id="input-student-id" value="Ahmad Fauzi (SHF-01)" required
+                            placeholder="Contoh: SHF-202601"
+                            class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border border-sky-500/40 text-white focus:outline-none focus:border-yellow-400 text-xs sm:text-sm font-semibold">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                            Tanggal Lahir (Sandi)
+                        </label>
+                        <input type="date" id="input-dob" value="2011-10-12" required
+                            class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border border-sky-500/40 text-white focus:outline-none focus:border-yellow-400 text-xs sm:text-sm font-semibold">
+                    </div>
+                </div>
+
+                <!-- Bar Loading Epik Ala ML (Muncul saat tombol diklik) -->
+                <div id="ml-loading-wrap" class="hidden space-y-1.5 pt-1">
+                    <div class="flex justify-between text-[11px] font-bold text-sky-300">
+                        <span id="ml-loading-text">Memuat Arena Studio TV...</span>
+                        <span id="ml-loading-pct">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-amber-400/50 p-0.5">
+                        <div id="ml-loading-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-yellow-300 to-amber-500 transition-all duration-150"></div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-ml-enter"
+                    class="ml-btn-shine w-full py-3.5 rounded-xl font-black tracking-widest uppercase text-sm sm:text-base text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-yellow-300 hover:to-amber-400 border-2 border-yellow-100 shadow-[0_0_25px_rgba(250,204,21,0.5)] transition transform active:scale-95 cursor-pointer">
+                    ⚔️ MASUK KE ARENA
+                </button>
+            </form>
+            <p class="text-[10px] text-center text-sky-200/75 mt-2.5">
+                Tap "Masuk ke Arena" untuk memilih Hero Pelajar & masuk studio TV
             </p>
+        </div>
+    </div>
 
-          </div>
-
-          <button
-            id="addStudentBtn"
-            class="primary-btn"
-          >
-            + Tambah Murid
-          </button>
-
+    <!-- =====================================================================
+         LAYAR 2: PILIH HERO / KOSTUM PELAJAR MADRASAH
+         ===================================================================== -->
+    <div id="screen-avatar" class="fixed inset-0 z-20 hidden flex flex-col justify-between p-2.5 sm:p-6 pointer-events-none">
+        <!-- Header Atas -->
+        <div class="glass-panel rounded-2xl p-2.5 sm:p-4 max-w-xl mx-auto w-full text-center pointer-events-auto">
+            <h2 class="text-sm sm:text-xl font-bold text-yellow-300">2. Pilih Hero / Kostum Pelajar</h2>
+            <p class="text-[11px] sm:text-xs text-slate-300">Geser layar untuk memutar tampilan studio 3D di belakang</p>
         </div>
 
-        <input
-          id="searchStudent"
-          type="text"
-          placeholder="Cari ID atau nama murid..."
-          style="width:100%;padding:12px;margin:16px 0"
-        >
-
-        <div id="studentFormArea"></div>
-
-        <div id="studentTable">
-          Memuat data murid...
-        </div>
-
-      </div>
-
-    `;
-
-    const formArea =
-      document.getElementById("studentFormArea");
-
-    const tableArea =
-      document.getElementById("studentTable");
-
-
-    // ==============================================
-    // MEMUAT DATA MURID
-    // ==============================================
-
-    async function loadStudents(keyword = "") {
-
-      tableArea.innerHTML =
-        '<div class="loading">Memuat data murid...</div>';
-
-      const { data, error } = await client
-        .from("students")
-        .select("*")
-        .order("full_name");
-
-      if (error) {
-
-        tableArea.textContent =
-          "Gagal memuat data: " + error.message;
-
-        return;
-
-      }
-
-      const q = keyword
-        .trim()
-        .toLowerCase();
-
-      const filtered = (data || []).filter(s => {
-
-        return (
-          (s.full_name || "")
-            .toLowerCase()
-            .includes(q) ||
-
-          (s.student_code || "")
-            .toLowerCase()
-            .includes(q)
-
-        );
-
-      });
-
-
-      if (!filtered.length) {
-
-        tableArea.innerHTML = `
-
-          <div class="table-wrap">
-
-            <table>
-
-              <thead>
-                <tr>
-                  <th>ID Murid</th>
-                  <th>Nama</th>
-                  <th>Tanggal Lahir</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                <tr>
-
-                  <td
-                    colspan="5"
-                    style="
-                      text-align:center;
-                      padding:20px;
-                      color:var(--muted)
-                    "
-                  >
-                    Belum ada data murid.
-                  </td>
-
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-        `;
-
-        return;
-
-      }
-
-
-      tableArea.innerHTML = `
-
-        <div class="table-wrap">
-
-          <table>
-
-            <thead>
-
-              <tr>
-                <th>ID Murid</th>
-                <th>Nama</th>
-                <th>Tanggal Lahir</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-
-            </thead>
-
-            <tbody>
-
-              ${filtered.map(s => `
-
-                <tr>
-
-                  <td>
-                    ${escapeHTML(s.student_code || "-")}
-                  </td>
-
-                  <td>
-                    ${escapeHTML(s.full_name || "-")}
-                  </td>
-
-                  <td>
-                    ${escapeHTML(s.birth_date || "-")}
-                  </td>
-
-                  <td>
-                    ${s.is_active ? "Aktif" : "Nonaktif"}
-                  </td>
-
-                  <td>
-
-                    <button
-                      class="action-btn"
-                      data-edit="${escapeHTML(s.id)}"
-                    >
-                      Edit
+        <!-- Panel Kontrol Bawah -->
+        <div class="glass-panel gold-border rounded-2xl sm:rounded-3xl p-3 sm:p-5 max-w-xl mx-auto w-full pointer-events-auto shadow-2xl space-y-2.5 sm:space-y-3.5">
+            <!-- Pilihan Karakter (Peci / Hijab) -->
+            <div>
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">1. Pilih Karakter Pelajar</span>
+                <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                    <button type="button" onclick="selectGender('putra')" id="btn-putra"
+                        class="py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                        <span>👦</span> Putra (Berpeci)
                     </button>
-
-                    <button
-                      class="action-btn"
-                      data-toggle="${escapeHTML(s.id)}"
-                      data-active="${s.is_active}"
-                    >
-                      ${s.is_active
-                        ? "Nonaktifkan"
-                        : "Aktifkan"}
+                    <button type="button" onclick="selectGender('putri')" id="btn-putri"
+                        class="py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl border border-slate-600 bg-slate-800/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                        <span>👧</span> Putri (Berhijab)
                     </button>
+                </div>
+            </div>
 
-                  </td>
+            <!-- Pilihan Kostum / Seragam Khas -->
+            <div>
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">2. Pilih Kostum Seragam</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+                    <button type="button" onclick="selectUniform('hijau')" id="uni-hijau"
+                        class="py-1.5 sm:py-2 px-2 rounded-xl border-2 border-yellow-400 bg-emerald-800/80 text-[11px] sm:text-xs font-bold cursor-pointer">
+                        Putih-Hijau
+                    </button>
+                    <button type="button" onclick="selectUniform('pramuka')" id="uni-pramuka"
+                        class="py-1.5 sm:py-2 px-2 rounded-xl border border-slate-600 bg-amber-900/70 text-[11px] sm:text-xs font-bold cursor-pointer">
+                        Pramuka
+                    </button>
+                    <button type="button" onclick="selectUniform('batik')" id="uni-batik"
+                        class="py-1.5 sm:py-2 px-2 rounded-xl border border-slate-600 bg-indigo-900/70 text-[11px] sm:text-xs font-bold cursor-pointer">
+                        Batik
+                    </button>
+                    <button type="button" onclick="selectUniform('olahraga')" id="uni-olahraga"
+                        class="py-1.5 sm:py-2 px-2 rounded-xl border border-slate-600 bg-orange-900/70 text-[11px] sm:text-xs font-bold cursor-pointer">
+                        Olahraga
+                    </button>
+                </div>
+            </div>
 
-                </tr>
+            <button type="button" onclick="enterLobby()"
+                class="w-full py-2.5 sm:py-3 rounded-xl font-black text-xs sm:text-base text-slate-950 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 shadow-lg transition transform active:scale-95 cursor-pointer">
+                OK ✓ • Masuk Ruang Tunggu
+            </button>
+        </div>
+    </div>
 
-              `).join("")}
+    <!-- =====================================================================
+         LAYAR 3: RUANG TUNGGU (MENUNGGU 4 PESERTA LAIN)
+         ===================================================================== -->
+    <div id="screen-lobby" class="fixed inset-0 z-20 hidden flex items-center justify-center p-4 bg-slate-950/65">
+        <div class="glass-panel gold-border w-full max-w-lg rounded-3xl p-6 text-center shadow-2xl space-y-5">
+            <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                    3. MENUNGGU LAWAN MASUK
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-2 text-white">Menunggu 4 Peserta Lain...</h2>
+                <p id="lobby-status" class="text-xs sm:text-sm text-slate-300 mt-1">
+                    ⏳ Mohon bersabar... Arena akan dimulai otomatis setelah semua peserta siap.
+                </p>
+            </div>
 
-            </tbody>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Nama / ID Murid
+                    </label>
+                    <input type="text" id="input-student-id" value="Ahmad Fauzan (SHF-01)" required
+                        placeholder="Contoh: SHF-202601"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:outline-none focus:border-emerald-400 text-sm">
+                </div>
 
-          </table>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Tanggal Lahir (Sandi)
+                    </label>
+                    <input type="date" id="input-dob" value="2014-05-12" required
+                        class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:outline-none focus:border-emerald-400 text-sm">
+                </div>
 
+                <button type="submit"
+                    class="w-full py-3.5 mt-2 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition transform active:scale-95 cursor-pointer">
+                    Masuk ke Ruang Ganti →
+                </button>
+            </form>
+            <p class="text-[11px] text-center text-slate-400 mt-4">
+                *Data contoh sudah terisi otomatis, langsung klik Masuk untuk mencoba!
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LAYAR 2: PILIH KARAKTER & KOSTUM MADRASAH
+         ===================================================================== -->
+    <div id="screen-avatar" class="fixed inset-0 z-20 hidden flex flex-col justify-between p-4 sm:p-6 pointer-events-none">
+        <!-- Header Atas -->
+        <div class="glass-panel rounded-2xl p-4 max-w-xl mx-auto w-full text-center pointer-events-auto">
+            <h2 class="text-lg sm:text-xl font-bold text-yellow-300">Pilih Avatar & Seragam Madrasah</h2>
+            <p class="text-xs text-slate-300">Geser layar untuk memutar tampilan studio 3D di belakang</p>
         </div>
 
-      `;
+        <!-- Panel Kontrol Bawah -->
+        <div class="glass-panel gold-border rounded-3xl p-5 max-w-xl mx-auto w-full pointer-events-auto shadow-2xl space-y-4">
+            <!-- Pilihan Karakter (Peci / Hijab) -->
+            <div>
+                <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-2">1. Pilih Karakter Pelajar</span>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="selectGender('putra')" id="btn-putra"
+                        class="py-2.5 px-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <span>👦</span> Putra (Berpeci)
+                    </button>
+                    <button type="button" onclick="selectGender('putri')" id="btn-putri"
+                        class="py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-800/60 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <span>👧</span> Putri (Berhijab)
+                    </button>
+                </div>
+            </div>
 
-    }
+            <!-- Pilihan Warna Seragam -->
+            <div>
+                <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-2">2. Pilih Seragam Khas</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectUniform('hijau')" id="uni-hijau"
+                        class="py-2 px-2 rounded-xl border-2 border-yellow-400 bg-emerald-800/80 text-xs font-bold cursor-pointer">
+                        Putih-Hijau
+                    </button>
+                    <button type="button" onclick="selectUniform('pramuka')" id="uni-pramuka"
+                        class="py-2 px-2 rounded-xl border border-slate-600 bg-amber-900/70 text-xs font-bold cursor-pointer">
+                        Pramuka
+                    </button>
+                    <button type="button" onclick="selectUniform('batik')" id="uni-batik"
+                        class="py-2 px-2 rounded-xl border border-slate-600 bg-indigo-900/70 text-xs font-bold cursor-pointer">
+                        Batik Ma'arif
+                    </button>
+                </div>
+            </div>
 
-
-    // ==============================================
-    // FORM TAMBAH DAN EDIT MURID
-    // ==============================================
-
-    function showStudentForm(student = null) {
-
-      formArea.innerHTML = `
-
-        <div
-          class="panel"
-          style="
-            margin:15px 0;
-            background:#fafbfe
-          "
-        >
-
-          <h3>
-            ${student ? "Edit Murid" : "Tambah Murid"}
-          </h3>
-
-          <form id="studentForm">
-
-            <label for="studentCode">
-              ID Murid
-            </label>
-
-            <input
-              id="studentCode"
-              required
-              value="${escapeHTML(student?.student_code || "")}"
-              ${student ? "readonly" : ""}
-              style="width:100%;padding:11px;margin:7px 0 12px"
-            >
-
-            <label for="studentName">
-              Nama Lengkap
-            </label>
-
-            <input
-              id="studentName"
-              required
-              value="${escapeHTML(student?.full_name || "")}"
-              style="width:100%;padding:11px;margin:7px 0 12px"
-            >
-
-            <label for="studentBirth">
-              Tanggal Lahir
-            </label>
-
-            <input
-              id="studentBirth"
-              type="date"
-              required
-              value="${escapeHTML(student?.birth_date || "")}"
-              style="width:100%;padding:11px;margin:7px 0 16px"
-            >
-
-            <button
-              type="submit"
-              class="primary-btn"
-            >
-              Simpan
+            <button type="button" onclick="enterLobby()"
+                class="w-full py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 shadow-lg transition transform active:scale-95 cursor-pointer">
+                Siap! Cari Lawan ke Ruang Tunggu →
             </button>
+        </div>
+    </div>
 
-            <button
-              type="button"
-              id="cancelStudent"
-              class="secondary-btn"
-            >
-              Batal
+    <!-- =====================================================================
+         LAYAR 3: RUANG TUNGGU (MATCHMAKING 5 PESERTA + BOT AI)
+         ===================================================================== -->
+    <div id="screen-lobby" class="fixed inset-0 z-20 hidden flex items-center justify-center p-4 bg-slate-950/65">
+        <div class="glass-panel gold-border w-full max-w-lg rounded-3xl p-6 text-center shadow-2xl space-y-5">
+            <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    RUANG LOMBA #SHIFIR-B
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-2 text-white">Menunggu Peserta Masuk...</h2>
+                <p id="lobby-status" class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Mengisi 5 podium studio secara otomatis...
+                </p>
+            </div>
+
+            <!-- 5 Slot Podium -->
+            <div id="lobby-slots" class="grid grid-cols-5 gap-2 pt-2">
+                <!-- Diisi dinamis lewat JS -->
+            </div>
+
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div id="lobby-progress" class="bg-gradient-to-r from-emerald-400 to-yellow-400 h-full w-1/5 transition-all duration-500"></div>
+            </div>
+
+            <button type="button" onclick="startArenaMatch()" id="btn-start-now"
+                class="w-full py-3 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 shadow-lg cursor-pointer">
+                Mulai Sekarang di Studio 3D! 🎬
             </button>
+        </div>
+    </div>
 
-            <p
-              id="studentFormMessage"
-              class="error"
-            ></p>
+    <!-- =====================================================================
+         LAYAR 4: ARENA STUDIO 3D & VIDEOTRON SOAL (CORE GAMEPLAY)
+         ===================================================================== -->
+    <div id="screen-arena" class="fixed inset-0 z-10 hidden flex flex-col justify-between p-2 sm:p-5 pointer-events-none">
+        
+        <!-- Baris Atas: Papan Skor 5 Podium & Timer -->
+        <div class="max-w-5xl mx-auto w-full space-y-1.5 sm:space-y-2 pointer-events-auto">
+            <div class="flex items-center justify-between gap-1.5 glass-panel rounded-xl sm:rounded-2xl px-2.5 sm:px-4 py-1.5 sm:py-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span class="text-sm sm:text-lg shrink-0">🎙️</span>
+                    <div class="truncate">
+                        <div class="hidden sm:block text-[11px] text-emerald-300 font-bold uppercase tracking-wider">Babak Cerdas Cermat</div>
+                        <div id="question-counter" class="text-xs sm:text-sm font-extrabold truncate">Soal 1 / 5</div>
+                    </div>
+                </div>
 
-          </form>
+                <!-- Timer Hitung Mundur -->
+                <div class="flex items-center gap-1 sm:gap-2 bg-slate-900/90 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl border border-yellow-400/40 shrink-0">
+                    <span class="text-xs sm:text-sm">⏱️</span>
+                    <span id="timer-display" class="text-sm sm:text-xl font-black text-yellow-400 tabular-nums">30</span>
+                    <span class="text-[10px] sm:text-xs text-slate-400">dtk</span>
+                </div>
 
+                <button type="button" onclick="toggleCameraView()"
+                    class="px-2 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] sm:text-xs font-bold cursor-pointer shrink-0">
+                    📷 <span class="hidden sm:inline">Kamera</span>
+                </button>
+                <button type="button" onclick="toggleVoiceOver()" id="btn-vo-toggle"
+                    class="px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-400/50 text-[11px] sm:text-xs font-bold cursor-pointer shrink-0">
+                    🎙️ <span id="vo-label" class="hidden sm:inline">VO MC: ON</span>
+                </button>
+            </div>
+
+            <!-- Baris Aksi Gerak Avatar (Jalan, Loncat, Putar) -->
+            <div class="flex items-center justify-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="triggerAvatarAction('walk')"
+                    class="px-2.5 sm:px-3 py-1 rounded-xl glass-panel hover:bg-sky-900/70 border border-sky-400/40 text-[10px] sm:text-xs font-bold text-sky-200 cursor-pointer transition active:scale-95">
+                    🚶 Jalan
+                </button>
+                <button type="button" onclick="triggerAvatarAction('jump')"
+                    class="px-2.5 sm:px-3 py-1 rounded-xl glass-panel hover:bg-amber-900/70 border border-amber-400/40 text-[10px] sm:text-xs font-bold text-amber-200 cursor-pointer transition active:scale-95">
+                    🦘 Loncat
+                </button>
+                <button type="button" onclick="triggerAvatarAction('spin')"
+                    class="px-2.5 sm:px-3 py-1 rounded-xl glass-panel hover:bg-purple-900/70 border border-purple-400/40 text-[10px] sm:text-xs font-bold text-purple-200 cursor-pointer transition active:scale-95">
+                    🌀 Putar
+                </button>
+            </div>
+
+            <!-- Baris Papan Skor 5 Peserta -->
+            <div id="scoreboard-bar" class="grid grid-cols-5 gap-1 sm:gap-2">
+                <!-- Diisi dinamis lewat JS -->
+            </div>
         </div>
 
-      `;
+        <!-- Baris Status MC Ringkas di Bawah (Tidak Menghalangi Panggung 3D) -->
+        <div class="max-w-md mr-auto pointer-events-auto pr-20">
+            <div class="glass-panel rounded-xl px-2.5 py-1.5 border border-sky-400/30 flex items-center gap-2">
+                <span id="question-category" class="px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold bg-sky-500/25 text-sky-300 border border-sky-400/30 shrink-0">
+                    VIDEOTRON 3D
+                </span>
+                <span id="mc-speech" class="text-[10px] sm:text-xs text-amber-200 italic truncate">
+                    MC: "Lihat soal di layar Videotron!"
+                </span>
+            </div>
+        </div>
 
+        <!-- Pojok Kanan Bawah: Tombol Lonceng Kecil -->
+        <div id="buzzer-container" class="fixed bottom-4 right-3 z-20 pointer-events-auto flex flex-col items-center">
+            <button type="button" onclick="pressBuzzer()" aria-label="Tekan Lonceng Rebutan"
+                class="buzzer-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-red-500 via-red-600 to-rose-700 hover:from-red-400 hover:to-rose-600 text-white font-black text-2xl flex items-center justify-center border-2 border-yellow-300 shadow-2xl transform active:scale-90 cursor-pointer">
+                🔔
+            </button>
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/85 border border-red-400/50 text-[9px] font-extrabold tracking-wider text-yellow-200">
+                BEL
+            </span>
+        </div>
 
-      document
-        .getElementById("cancelStudent")
-        .onclick = () => {
+        <!-- Sisi Kanan Layar HP: Pilihan Jawaban A, B, C, D Jejer ke Bawah (Hanya Huruf) -->
+        <div id="options-grid" class="hidden fixed right-3 top-1/2 -translate-y-1/2 z-20 pointer-events-auto flex-col gap-2.5">
+            <!-- Tombol A, B, C, D diisi dinamis -->
+        </div>
+    </div>
 
-          formArea.innerHTML = "";
+    <!-- =====================================================================
+         LAYAR 5: HASIL & PERINGKAT SEMENTARA
+         ===================================================================== -->
+    <div id="screen-result" class="fixed inset-0 z-30 hidden flex items-center justify-center p-4 bg-slate-950/80">
+        <div class="glass-panel gold-border w-full max-w-md rounded-3xl p-6 sm:p-8 text-center shadow-2xl space-y-5">
+            <div>
+                <div class="text-4xl mb-2">🏆</div>
+                <h2 class="text-2xl font-extrabold text-yellow-300">6. Hasil & Peringkat</h2>
+                <p class="text-xs text-slate-300">Madrasah Miftahul Ulum • Kelas Shifir B</p>
+            </div>
 
+            <!-- Kartu Nilai Anda -->
+            <div id="player-score-highlight" class="p-3 rounded-2xl bg-amber-500/15 border border-yellow-400/50 flex items-center justify-between px-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-yellow-200">Nilai Anda</span>
+                <span id="final-player-score" class="text-2xl font-black text-yellow-300">0</span>
+            </div>
+
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-300 text-left">Peringkat Sementara</div>
+            <div id="final-rankings" class="space-y-2 text-left">
+                <!-- Peringkat 1 - 5 -->
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="backToHome()"
+                    class="py-3 rounded-xl font-bold text-white bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 shadow-lg cursor-pointer text-sm">
+                    🏠 Beranda
+                </button>
+                <button type="button" onclick="restartGame()"
+                    class="py-3 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 shadow-lg cursor-pointer text-sm">
+                    Lanjut &gt;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ====================================================================
+         * 1. BANK SOAL KHAS MADRASAH (SHIFIR B / MI)
+         * ====================================================================
+         */
+        const QUESTION_BANK = [
+            {
+                category: "FIKIH & AKIDAH",
+                question: "Berapa jumlah rukun Islam yang wajib diketahui dan diamalkan umat Muslim?",
+                options: ["3", "4", "5", "6"],
+                answer: 2
+            },
+            {
+                category: "AL-QUR'AN HADIS",
+                question: "Surah pertama dalam mushaf Al-Qur'an yang dibaca pada setiap rakaat salat adalah...",
+                options: ["Al-Ikhlas", "Al-Fatihah", "An-Nas", "Al-Falaq"],
+                answer: 1
+            },
+            {
+                category: "BAHASA ARAB",
+                question: "Apa arti dari kata bahasa Arab 'كِتَابٌ' (Kitaabun) dalam bahasa Indonesia?",
+                options: ["Pena", "Buku / Kitab", "Meja", "Papan Tulis"],
+                answer: 1
+            },
+            {
+                category: "AKIDAH AKHLAK",
+                question: "Jumlah malaikat yang wajib kita imani dan ketahui namanya dalam Islam ada...",
+                options: ["5 Malaikat", "10 Malaikat", "25 Malaikat", "99 Malaikat"],
+                answer: 1
+            },
+            {
+                category: "SKI (SEJARAH ISLAM)",
+                question: "Kota tempat kelahiran Nabi Muhammad SAW sekaligus berdirinya Ka'bah adalah...",
+                options: ["Madinah", "Makkah", "Palestina", "Mesir"],
+                answer: 1
+            }
+        ];
+
+        /**
+         * ====================================================================
+         * 2. STATE PERMAINAN & PESERTA (5 PODIUM)
+         * ====================================================================
+         */
+        let gameState = {
+            playerName: "Ahmad Fauzi",
+            gender: "putra",
+            uniform: "hijau",
+            currentQ: 0,
+            timeLeft: 30,
+            timerInterval: null,
+            botTimer: null,
+            mcFlowTimer: null,
+            activeResponder: null, // Index peserta yang berhasil menekan bel
+            cameraMode: 0, // 0: Wide Studio, 1: Fokus Videotron, 2: Sudut Podium Pemain
+            voEnabled: true, // Status Voice Over MC membacakan soal
+            avatarAction: 'walk', // 'walk', 'jump', 'spin'
+            avatarActionUntil: 0, // Timestamp berakhirnya aksi khusus pemain
+            contestants: [
+                { name: "Anda", isPlayer: true, score: 0, gender: "putra", color: 0x10b981 },
+                { name: "Siti Aisyah", isPlayer: false, score: 0, gender: "putri", color: 0x0ea5e9 },
+                { name: "Nurul Hidayah", isPlayer: false, score: 0, gender: "putri", color: 0x10b981 },
+                { name: "Rizky Pratama", isPlayer: false, score: 0, gender: "putra", color: 0x0ea5e9 },
+                { name: "Dwi Anggraini", isPlayer: false, score: 0, gender: "putri", color: 0x8b5cf6 }
+            ]
         };
+// ... existing code ... -->
+        /**
+         * ====================================================================
+         * 3B. VOICE OVER (VO) MC - PEMBAWAAN ALAMI, TENANG & TIDAK TERGESA-GESA
+         * ====================================================================
+         */
+        let availableVoices = [];
+        let isMCSpeaking = false;
+        let mcSpeechSession = 0;
 
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
 
-      document
-        .getElementById("studentForm")
-        .onsubmit = async function(event) {
+        function stopMCSpeech() {
+            mcSpeechSession++;
+            isMCSpeaking = false;
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+        }
 
-          event.preventDefault();
+        function pickBestIndonesianVoice() {
+            if (!availableVoices || availableVoices.length === 0) return null;
+            const idVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+            if (idVoices.length === 0) return null;
+            // Prioritaskan suara alami (Google / Microsoft / Neural) bila tersedia
+            return idVoices.find(v => /google|ardi|gadis|natural|online/i.test(v.name)) || idVoices[0];
+        }
 
-          const message =
-            document.getElementById("studentFormMessage");
+        /**
+         * Membacakan rangkaian kalimat MC secara bertahap dengan jeda napas alami
+         * items: Array of { text: string, subtitle?: string, pauseAfter?: number, rate?: number }
+         */
+        function speakMCSequence(items, onComplete = null) {
+            stopMCSpeech();
+            const currentSession = mcSpeechSession;
+            let idx = 0;
 
-          const submitButton =
-            this.querySelector('[type="submit"]');
+            function nextStep() {
+                if (currentSession !== mcSpeechSession) return;
+                if (idx >= items.length) {
+                    isMCSpeaking = false;
+                    if (typeof onComplete === 'function') onComplete();
+                    return;
+                }
 
-          message.textContent = "";
+                const step = items[idx++];
+                const pauseMs = step.pauseAfter !== undefined ? step.pauseAfter : 380;
 
-          submitButton.disabled = true;
-          submitButton.textContent = "Menyimpan...";
+                // Perbarui teks dialog MC di layar secara sinkron dengan kalimat yang diucapkan
+                if (step.subtitle) {
+                    const speechEl = document.getElementById('mc-speech');
+                    if (speechEl) speechEl.textContent = `MC: "${step.subtitle}"`;
+                }
 
-          const payload = {
+                const cleanText = (step.text || "")
+                    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+                    .replace(/كِتَابٌ/g, 'Kitaabun')
+                    .trim();
 
-            full_name:
-              document.getElementById("studentName")
-                .value.trim(),
+                if (!gameState.voEnabled || !('speechSynthesis' in window) || !cleanText) {
+                    // Jika VO dimatikan, tetap beri jeda baca yang alami agar tidak tergesa-gesa
+                    isMCSpeaking = true;
+                    const readDelay = Math.min(2200, Math.max(750, cleanText.length * 38)) + pauseMs;
+                    setTimeout(() => {
+                        if (currentSession === mcSpeechSession) nextStep();
+                    }, readDelay);
+                    return;
+                }
 
-            birth_date:
-              document.getElementById("studentBirth")
-                .value
+                try {
+                    const utter = new SpeechSynthesisUtterance(cleanText);
+                    utter.lang = 'id-ID';
+                    // Tempo pembawa acara TV yang tenang, ramah, dan tidak terburu-buru
+                    utter.rate = step.rate || 0.89;
+                    utter.pitch = 0.98;
 
-          };
+                    const indoVoice = pickBestIndonesianVoice();
+                    if (indoVoice) utter.voice = indoVoice;
 
-          try {
+                    let finished = false;
+                    const finishUtterance = () => {
+                        if (finished || currentSession !== mcSpeechSession) return;
+                        finished = true;
+                        isMCSpeaking = false;
+                        setTimeout(() => {
+                            if (currentSession === mcSpeechSession) nextStep();
+                        }, pauseMs);
+                    };
 
-            let result;
+                    utter.onstart = () => {
+                        if (currentSession === mcSpeechSession) isMCSpeaking = true;
+                    };
+                    utter.onend = finishUtterance;
+                    utter.onerror = finishUtterance;
 
-            if (student) {
+                    // Pengaman jika browser tidak memicu onend pada utterance panjang
+                    const safetyMs = Math.max(3000, cleanText.length * 95 + 1500);
+                    setTimeout(finishUtterance, safetyMs);
 
-              result = await client
-                .from("students")
-                .update(payload)
-                .eq("id", student.id);
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {
+                    isMCSpeaking = false;
+                    setTimeout(() => {
+                        if (currentSession === mcSpeechSession) nextStep();
+                    }, pauseMs + 600);
+                }
+            }
 
+            nextStep();
+        }
+
+        function speakMC(text, interrupt = true) {
+            if (interrupt) {
+                speakMCSequence([{ text, subtitle: text, pauseAfter: 250 }]);
             } else {
-
-              payload.student_code =
-                document.getElementById("studentCode")
-                  .value.trim();
-
-              payload.is_active = true;
-
-              result = await client
-                .from("students")
-                .insert(payload);
-
+                speakMCSequence([{ text, subtitle: text, pauseAfter: 250 }]);
             }
+        }
 
-            if (result.error) {
-
-              throw result.error;
-
+        function toggleVoiceOver() {
+            playSound('click');
+            gameState.voEnabled = !gameState.voEnabled;
+            const label = document.getElementById('vo-label');
+            const btn = document.getElementById('btn-vo-toggle');
+            if (gameState.voEnabled) {
+                if (label) label.textContent = "VO MC: ON";
+                if (btn) btn.className = "px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-400/50 text-[11px] sm:text-xs font-bold cursor-pointer shrink-0";
+                showToast("Voice Over MC aktif", "success");
+                speakMC("Baik, suara pembawa acara sudah aktif kembali.");
+            } else {
+                if (label) label.textContent = "VO MC: OFF";
+                if (btn) btn.className = "px-2 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] sm:text-xs font-bold cursor-pointer shrink-0";
+                stopMCSpeech();
+                showToast("Voice Over MC dimatikan", "info");
             }
+        }
 
-            formArea.innerHTML = "";
+        /**
+         * ====================================================================
+         * 4. PEMBANGUNAN PANGGUNG STUDIO 3D (THREE.JS)
+         * ====================================================================
+         */
+        let scene, camera, renderer;
+        let videotronCanvas, videotronTexture, videotronCtx;
+        let podiumMeshes = [];
+        let avatarGroups = [];
+        let mcAvatarGroup = null;
+        let isDragging = false, prevMouseX = 0, cameraAngleOffset = 0;
+// ... existing code ... -->
+        function createMCPodium() {
+            const mcGroup = new THREE.Group();
+            mcGroup.position.set(0, 0.15, -2.5);
 
-            await loadStudents(
-              document.getElementById("searchStudent").value
+            // Meja/Podium MC bergaya panggung megah di depan Videotron
+            const deskBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.78, 0.88, 0.16, 28),
+                new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.32 })
             );
+            deskBase.position.y = 0.08;
+            mcGroup.add(deskBase);
 
-          } catch (error) {
+            const deskBody = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.8, 0.68, 0.68, 28),
+                new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.38 })
+            );
+            deskBody.position.y = 0.5;
+            deskBody.castShadow = true;
+            mcGroup.add(deskBody);
 
-            message.textContent =
-              "Gagal menyimpan: " + error.message;
+            const deskTop = new THREE.Mesh(
+                new THREE.TorusGeometry(0.76, 0.05, 12, 28),
+                new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.28 })
+            );
+            deskTop.rotation.x = Math.PI / 2;
+            deskTop.position.y = 0.84;
+            mcGroup.add(deskTop);
 
-            submitButton.disabled = false;
-            submitButton.textContent = "Simpan";
+            // Avatar MC (Pembawa Acara) berdiri di belakang meja MC menghadap penonton
+            const mcAvatar = buildStudentMesh("putra", 0x1e293b);
+            mcAvatar.scale.set(1.05, 1.07, 1.05);
+            mcAvatar.position.set(0, 0, -0.45);
 
-          }
+            // Tambahkan Mikrofon siaran di tangan kanan MC & Kartu Soal di tangan kiri MC
+            if (mcAvatar.userData && mcAvatar.userData.rightArm) {
+                const micGroup = new THREE.Group();
+                micGroup.position.set(0, -0.54, 0.05);
+                micGroup.rotation.x = -0.5;
 
-        };
+                const micHandle = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.015, 0.012, 0.14, 12),
+                    new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 })
+                );
+                const micHead = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.026, 14, 14),
+                    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.8, roughness: 0.25 })
+                );
+                micHead.position.y = 0.08;
+                micGroup.add(micHandle, micHead);
+                mcAvatar.userData.rightArm.add(micGroup);
+            }
 
-    }
+            if (mcAvatar.userData && mcAvatar.userData.leftArm) {
+                const cueCard = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.14, 0.012, 0.19),
+                    new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.5 })
+                );
+                cueCard.position.set(0, -0.55, 0.07);
+                cueCard.rotation.x = 0.25;
+                mcAvatar.userData.leftArm.add(cueCard);
+            }
 
+            mcAvatarGroup = mcAvatar;
+            mcGroup.add(mcAvatar);
 
-    // ==============================================
-    // TOMBOL TAMBAH MURID
-    // ==============================================
-
-    document
-      .getElementById("addStudentBtn")
-      .onclick = () => {
-
-        showStudentForm();
-
-      };
-
-
-    // ==============================================
-    // PENCARIAN MURID
-    // ==============================================
-
-    let searchTimer;
-
-    document
-      .getElementById("searchStudent")
-      .oninput = event => {
-
-        clearTimeout(searchTimer);
-
-        const keyword = event.target.value;
-
-        searchTimer = setTimeout(() => {
-
-          loadStudents(keyword);
-
-        }, 250);
-
-      };
-
-
-    // ==============================================
-    // EDIT DAN UBAH STATUS MURID
-    // ==============================================
-
-    tableArea.onclick = async event => {
-
-      const editButton =
-        event.target.closest("[data-edit]");
-
-      const toggleButton =
-        event.target.closest("[data-toggle]");
-
-
-      if (editButton) {
-
-        const editId = editButton.dataset.edit;
-
-        const { data, error } = await client
-          .from("students")
-          .select("*")
-          .eq("id", editId)
-          .single();
-
-        if (error) {
-
-          alert(error.message);
-          return;
-
+            scene.add(mcGroup);
         }
-
-        showStudentForm(data);
-
-      }
-
-
-      if (toggleButton) {
-
-        const toggleId =
-          toggleButton.dataset.toggle;
-
-        const current =
-          toggleButton.dataset.active === "true";
-
-        toggleButton.disabled = true;
-
-        const { error } = await client
-          .from("students")
-          .update({
-            is_active: !current
-          })
-          .eq("id", toggleId);
-
-        if (error) {
-
-          alert(
-            "Gagal mengubah status: " + error.message
-          );
-
-          toggleButton.disabled = false;
-
-          return;
-
-        }
-
-        await loadStudents(
-          document.getElementById("searchStudent").value
-        );
-
-      }
-
-    };
-
-
-    await loadStudents();
-
-    return;
-
-  }
-
-
-  // ================================================
-  // HALAMAN DASHBOARD
-  // ================================================
-
-  if (page === "dashboard") {
-
-    pageContent.innerHTML = `
-
-      <section class="welcome">
-
-        <h1>Selamat Datang di Shifir B!</h1>
-
-        <p>
-          Panel pengelolaan game Cerdas Cermat
-          FIQIH dan TAUHID.
-        </p>
-
-      </section>
-
-
-      <div class="section-head">
-
-        <h2>Ringkasan Sistem</h2>
-
-      </div>
-
-
-      <section class="cards">
-
-        <div class="stat">
-
-          <div class="stat-icon">♙</div>
-
-          <div class="stat-label">
-            Total Murid
-          </div>
-
-          <div
-            class="stat-value"
-            id="countStudents"
-          >...</div>
-
-          <div class="stat-note">
-            Data peserta terdaftar
-          </div>
-
-        </div>
-
-
-        <div class="stat">
-
-          <div class="stat-icon">▤</div>
-
-          <div class="stat-label">
-            Total Soal
-          </div>
-
-          <div
-            class="stat-value"
-            id="countQuestions"
-          >...</div>
-
-          <div class="stat-note">
-            Seluruh bank soal
-          </div>
-
-        </div>
-
-
-        <div class="stat">
-
-          <div class="stat-icon">▦</div>
-
-          <div class="stat-label">
-            Total Room
-          </div>
-
-          <div
-            class="stat-value"
-            id="countRooms"
-          >...</div>
-
-          <div class="stat-note">
-            Room pertandingan
-          </div>
-
-        </div>
-
-
-        <div class="stat">
-
-          <div class="stat-icon">⚑</div>
-
-          <div class="stat-label">
-            Pertandingan
-          </div>
-
-          <div
-            class="stat-value"
-            id="countMatches"
-          >...</div>
-
-          <div class="stat-note">
-            Seluruh pertandingan
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <section class="lower">
-
-        <div class="panel">
-
-          <h3>Akses Cepat</h3>
-
-          <div class="quick">
-
-            <button data-go="students">
-              ♙ Data Murid
-              <small>Kelola data peserta</small>
-            </button>
-
-            <button data-go="questions">
-              ▤ Bank Soal
-              <small>Kelola soal FIQIH dan TAUHID</small>
-            </button>
-
-            <button data-go="add-question">
-              ＋ Tambah Soal
-              <small>Input soal baru</small>
-            </button>
-
-            <button data-go="import">
-              ⇧ Import Excel
-              <small>Unggah kumpulan soal</small>
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <div class="panel">
-
-          <h3>Informasi Sistem</h3>
-
-          <div class="notice">
-
-            Sistem Shifir B menggunakan room
-            berisi 5 pemain.
-
-            Peserta memilih FIQIH atau TAUHID
-            sebelum matchmaking.
-
-            Setiap room berjalan secara mandiri.
-
-          </div>
-
-          <div
-            class="notice"
-            style="margin-top:10px"
-          >
-
-            Tingkat kesulitan soal akan meningkat
-            otomatis dari mudah ke sedang lalu sulit.
-
-          </div>
-
-        </div>
-
-      </section>
-
-    `;
-
-
-    // Akses cepat
-    pageContent
-      .querySelectorAll("[data-go]")
-      .forEach(button => {
-
-        button.addEventListener("click", async () => {
-
-          const target = button.dataset.go;
-
-          document
-            .querySelectorAll("#navigation button")
-            .forEach(item => {
-
-              item.classList.toggle(
-                "active",
-                item.dataset.page === target
-              );
-
+// ... existing code ... -->
+                if (av.userData && av.userData.rightArm) {
+                    // Angkat tangan kanan saat menjawab soal, atau santai di samping badan saat diam
+                    const swingR = (activeMode === 'walk' || activeMode === 'jump') ? -Math.sin(time * 2.4 + i) * 0.55 : -0.04;
+                    const targetArmX = isResponding ? -2.3 : swingR;
+                    av.userData.rightArm.rotation.x += (targetArmX - av.userData.rightArm.rotation.x) * 0.18;
+                }
             });
 
-          await openPage(target);
+            // Animasi MC 3D yang alami, tenang, dan ekspresif seperti pembawa acara sungguhan
+            if (mcAvatarGroup) {
+                // Napas tenang & postur berwibawa
+                mcAvatarGroup.position.y = Math.sin(time * 0.9) * 0.01;
 
-        });
+                // Pandangan MC menoleh perlahan menyapa peserta kiri, tengah, dan kanan
+                const lookTargetY = isMCSpeaking
+                    ? Math.sin(time * 0.65) * 0.22
+                    : Math.sin(time * 0.35) * 0.12;
+                mcAvatarGroup.rotation.y += (lookTargetY - mcAvatarGroup.rotation.y) * 0.06;
 
-      });
+                if (mcAvatarGroup.userData && mcAvatarGroup.userData.headGroup) {
+                    // Anggukan kepala halus saat berbicara atau menyimak peserta
+                    const headNod = isMCSpeaking
+                        ? Math.sin(time * 2.2) * 0.045
+                        : Math.sin(time * 0.8) * 0.018;
+                    mcAvatarGroup.userData.headGroup.rotation.x += (headNod - mcAvatarGroup.userData.headGroup.rotation.x) * 0.1;
+                    mcAvatarGroup.userData.headGroup.rotation.y = Math.sin(time * 0.5) * 0.1;
+                }
 
+                if (mcAvatarGroup.userData && mcAvatarGroup.userData.rightArm) {
+                    // Tangan kanan mengangkat mikrofon mendekat saat MC berbicara, lalu turun rileks saat menyimak
+                    const micArmX = isMCSpeaking ? (-1.05 + Math.sin(time * 1.6) * 0.06) : -0.32;
+                    const micArmZ = isMCSpeaking ? -0.18 : -0.08;
+                    mcAvatarGroup.userData.rightArm.rotation.x += (micArmX - mcAvatarGroup.userData.rightArm.rotation.x) * 0.08;
+                    mcAvatarGroup.userData.rightArm.rotation.z += (micArmZ - mcAvatarGroup.userData.rightArm.rotation.z) * 0.08;
+                }
 
-    // Menghitung database
-    const [students, questions, rooms, matches] =
-      await Promise.all([
+                if (mcAvatarGroup.userData && mcAvatarGroup.userData.leftArm) {
+                    // Tangan kiri memegang kartu soal & memberi gestur ramah saat menjelaskan
+                    const cardArmX = isMCSpeaking ? (-0.65 + Math.cos(time * 1.4) * 0.08) : -0.25;
+                    mcAvatarGroup.userData.leftArm.rotation.x += (cardArmX - mcAvatarGroup.userData.leftArm.rotation.x) * 0.08;
+                }
+            }
+        }
 
-        getCount("students"),
-        getCount("questions"),
-        getCount("game_rooms"),
-        getCount("matches")
+        // Atur sudut kamera sesuai mode & orientasi layar HP (portrait lebih mundur agar Videotron + podium muat)
+// ... existing code ... -->
+        function startArenaMatch() {
+            document.getElementById('screen-lobby').classList.add('hidden');
+            document.getElementById('screen-arena').classList.remove('hidden');
+            clearInterval(gameState.timerInterval);
+            clearTimeout(gameState.botTimer);
+            clearTimeout(gameState.mcFlowTimer);
 
-      ]);
+            gameState.currentQ = 0;
+            gameState.contestants.forEach(c => c.score = 0);
+            updateScoreboardUI();
 
+            // Sapaan pembuka MC yang hangat & tidak terburu-buru sebelum soal pertama dimulai
+            document.getElementById('question-counter').textContent = `Pembukaan Studio`;
+            document.getElementById('question-category').textContent = `SELAMAT DATANG`;
+            document.getElementById('timer-display').textContent = `30`;
+            document.getElementById('buzzer-container').classList.add('hidden');
+            document.getElementById('options-grid').classList.add('hidden');
+            document.getElementById('options-grid').classList.remove('flex');
 
-    const values = {
+            updateVideotronCanvas("CERDAS CERMAT SHIFIR B", "Selamat datang di Studio Madrasah Miftahul Ulum!");
 
-      countStudents: students,
-      countQuestions: questions,
-      countRooms: rooms,
-      countMatches: matches
+            speakMCSequence([
+                {
+                    text: "Assalamu'alaikum warahmatullahi wabarakatuh...",
+                    subtitle: "Assalamu'alaikum warahmatullahi wabarakatuh...",
+                    pauseAfter: 550,
+                    rate: 0.87
+                },
+                {
+                    text: `Selamat datang kepada ${gameState.playerName} dan seluruh peserta di Studio Cerdas Cermat Shifir B, Madrasah Miftahul Ulum.`,
+                    subtitle: `Selamat datang ${gameState.playerName} & peserta di Studio Shifir B!`,
+                    pauseAfter: 600,
+                    rate: 0.88
+                },
+                {
+                    text: "Simak baik-baik setiap pertanyaan di layar Videotron... dan tekan bel jika sudah yakin dengan jawabannya. Kita mulai babak pertama!",
+                    subtitle: "Simak pertanyaan di Videotron, lalu tekan bel jika sudah yakin!",
+                    pauseAfter: 650,
+                    rate: 0.89
+                }
+            ], () => {
+                loadQuestion();
+            });
+        }
 
-    };
+        function updateScoreboardUI() {
+            const bar = document.getElementById('scoreboard-bar');
+            if (!bar) return;
 
+            bar.innerHTML = gameState.contestants.map((c, idx) => {
+                const isMe = c.isPlayer;
+                const badge = isMe ? '⭐' : `#${idx + 1}`;
+                const ringClass = isMe
+                    ? 'border-yellow-400 bg-amber-500/20'
+                    : 'border-sky-500/30 bg-slate-900/75';
+                return `
+                    <div class="rounded-xl px-1.5 sm:px-2.5 py-1 sm:py-1.5 border ${ringClass} text-center">
+                        <div class="text-[9px] sm:text-[10px] font-bold text-slate-300 truncate">${badge} ${c.name}</div>
+                        <div class="text-xs sm:text-sm font-black text-yellow-300 tabular-nums">${c.score}</div>
+                    </div>
+                `;
+            }).join('');
+        }
 
-    Object.entries(values).forEach(([id, value]) => {
+        function updateVideotronCanvas(titleText, bodyText, optionsArr = null) {
+            if (!videotronCtx || !videotronCanvas) return;
 
-      const element =
-        document.getElementById(id);
+            const w = videotronCanvas.width;
+            const h = videotronCanvas.height;
 
-      if (element) {
+            // Latar belakang layar LED studio TV
+            const grad = videotronCtx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#071b38');
+            grad.addColorStop(0.5, '#0c2d5c');
+            grad.addColorStop(1, '#08172e');
+            videotronCtx.fillStyle = grad;
+            videotronCtx.fillRect(0, 0, w, h);
 
-        element.textContent = value;
+            // Bingkai dekoratif emas & biru di tepi layar Videotron
+            videotronCtx.strokeStyle = '#facc15';
+            videotronCtx.lineWidth = 10;
+            videotronCtx.strokeRect(18, 18, w - 36, h - 36);
 
-      }
+            videotronCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+            videotronCtx.lineWidth = 3;
+            videotronCtx.strokeRect(32, 32, w - 64, h - 64);
 
-    });
+            // Header Judul / Kategori
+            videotronCtx.fillStyle = '#facc15';
+            videotronCtx.font = 'bold 34px Inter, sans-serif';
+            videotronCtx.textAlign = 'center';
+            videotronCtx.fillText(titleText || '', w / 2, 92);
 
-    return;
+            // Garis pemisah
+            videotronCtx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+            videotronCtx.lineWidth = 2;
+            videotronCtx.beginPath();
+            videotronCtx.moveTo(90, 116);
+            videotronCtx.lineTo(w - 90, 116);
+            videotronCtx.stroke();
 
-  }
+            // Fungsi pembungkus teks multi-baris otomatis
+            function wrapText(text, maxWidth, fontSize) {
+                videotronCtx.font = `bold ${fontSize}px Inter, sans-serif`;
+                const words = (text || '').split(' ');
+                const lines = [];
+                let line = '';
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    if (videotronCtx.measureText(testLine).width > maxWidth && n > 0) {
+                        lines.push(line.trim());
+                        line = words[n] + ' ';
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line.trim()) lines.push(line.trim());
+                return lines;
+            }
 
+            const qLines = wrapText(bodyText, w - 160, optionsArr ? 36 : 42);
+            videotronCtx.fillStyle = '#ffffff';
+            videotronCtx.font = `bold ${optionsArr ? 36 : 42}px Inter, sans-serif`;
+            const startY = optionsArr ? 172 : 230;
+            const lineHeight = optionsArr ? 46 : 56;
 
-  // ================================================
-  // HALAMAN MODUL LAIN
-  // ================================================
+            qLines.forEach((ln, idx) => {
+                videotronCtx.fillText(ln, w / 2, startY + idx * lineHeight);
+            });
 
-  const descriptions = {
+            // Tampilkan 4 pilihan ganda A, B, C, D di layar Videotron jika tersedia
+            if (Array.isArray(optionsArr) && optionsArr.length === 4) {
+                const labels = ['A', 'B', 'C', 'D'];
+                const optStartY = startY + qLines.length * lineHeight + 34;
+                const colW = (w - 180) / 2;
+                const rowH = 74;
 
-    students:
-      "Kelola data murid yang akan mengikuti pertandingan.",
+                optionsArr.forEach((optText, idx) => {
+                    const col = idx % 2;
+                    const row = Math.floor(idx / 2);
+                    const boxX = 75 + col * (colW + 30);
+                    const boxY = optStartY + row * (rowH + 18);
 
-    questions:
-      "Kelola bank soal berdasarkan mata pelajaran FIQIH dan TAUHID.",
+                    videotronCtx.fillStyle = 'rgba(15, 45, 88, 0.88)';
+                    videotronCtx.fillRect(boxX, boxY, colW, rowH);
 
-    "add-question":
-      "Formulir untuk menambahkan soal baru ke bank soal.",
+                    videotronCtx.strokeStyle = '#38bdf8';
+                    videotronCtx.lineWidth = 3;
+                    videotronCtx.strokeRect(boxX, boxY, colW, rowH);
 
-    import:
-      "Unggah file Excel untuk memasukkan banyak soal sekaligus.",
+                    // Lencana huruf A/B/C/D
+                    videotronCtx.fillStyle = '#facc15';
+                    videotronCtx.fillRect(boxX + 12, boxY + 13, 48, rowH - 26);
 
-    rounds:
-      "Atur jumlah soal, poin, waktu, dan aturan setiap babak.",
+                    videotronCtx.fillStyle = '#0f172a';
+                    videotronCtx.font = '900 28px Inter, sans-serif';
+                    videotronCtx.textAlign = 'center';
+                    videotronCtx.fillText(labels[idx], boxX + 36, boxY + rowH / 2 + 10);
 
-    rooms:
-      "Pantau room pertandingan dan jumlah pemain di setiap room.",
+                    videotronCtx.fillStyle = '#f8fafc';
+                    videotronCtx.font = 'bold 28px Inter, sans-serif';
+                    videotronCtx.textAlign = 'left';
+                    videotronCtx.fillText(optText, boxX + 74, boxY + rowH / 2 + 10);
+                    videotronCtx.textAlign = 'center';
+                });
+            }
 
-    history:
-      "Lihat riwayat pertandingan yang telah berlangsung.",
+            if (videotronTexture) {
+                videotronTexture.needsUpdate = true;
+            }
+        }
+// ... existing code ... -->
+        function loadQuestion() {
+// ... existing code ... -->
+        function endMatch() {
+// ... existing code ... -->
+            document.getElementById('screen-arena').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
 
-    ranking:
-      "Lihat peringkat peserta berdasarkan hasil pertandingan."
+            const playerScore = gameState.contestants[0].score;
+            const finalScoreEl = document.getElementById('final-player-score');
+            if (finalScoreEl) finalScoreEl.textContent = `${playerScore} Poin`;
 
-  };
+            // Urutkan peserta dari skor tertinggi ke terendah
+            const ranked = [...gameState.contestants].sort((a, b) => b.score - a.score);
+            const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+            const rankContainer = document.getElementById('final-rankings');
 
+            if (rankContainer) {
+                rankContainer.innerHTML = ranked.map((c, index) => {
+                    const highlight = c.isPlayer
+                        ? 'border-yellow-400 bg-amber-500/20'
+                        : 'border-slate-700/80 bg-slate-900/75';
+                    return `
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${highlight}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-lg shrink-0">${medals[index] || (index + 1)}</span>
+                                <span class="font-bold text-sm truncate ${c.isPlayer ? 'text-yellow-200' : 'text-white'}">${c.name}</span>
+                            </div>
+                            <span class="font-black text-sm text-sky-300 tabular-nums shrink-0">${c.score} pts</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
 
-  pageContent.innerHTML = `
+        function restartGame() {
+            playSound('click');
+            clearInterval(gameState.timerInterval);
+            clearTimeout(gameState.botTimer);
+            clearTimeout(gameState.mcFlowTimer);
+            stopMCSpeech();
+            document.getElementById('screen-result').classList.add('hidden');
+            gameState.contestants.forEach(c => c.score = 0);
+            gameState.currentQ = 0;
+            updateScoreboardUI();
+            startArenaMatch();
+        }
 
-    <div class="module-page">
-
-      <h2>
-        ${escapeHTML(pageNames[page] || "Halaman")}
-      </h2>
-
-      <p class="sub">
-        ${escapeHTML(descriptions[page] || "")}
-      </p>
-
-      <div class="notice">
-
-        Bagian ini belum memiliki fungsi pengelolaan
-        database. Modul tersebut perlu dikembangkan
-        sesuai struktur tabel Supabase.
-
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-// ==================================================
-// 14. MENJALANKAN PEMERIKSAAN SESI
-// ==================================================
-
-checkExistingSession();
-
-</script>
-
-</body>
-</html>
+        function backToHome() {
+// ... existing code ... -->
