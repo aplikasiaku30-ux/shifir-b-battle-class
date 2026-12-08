@@ -154,6 +154,12 @@
     }
   
 
+
+    /* Mode arena bersih: semua soal hanya tampil pada videotron 3D. */
+    #arena-hud > div:first-child { display: none !important; }
+    #arena-hud .ml-announcer,
+    .ml-announcer { display: none !important; }
+
     /* =========================================================
        SHIFIR B BATTLE ARENA — RESPONSIVE LANDSCAPE LAYOUT
        Semua panel memakai tinggi layar yang tersedia, tanpa
@@ -1667,6 +1673,67 @@
       document.getElementById('move-target-badge').textContent = `Slot ${app.activeSlot + 1}`;
     }
 
+    // MC AI: memakai suara Bahasa Indonesia yang tersedia di perangkat/browser.
+    // Kualitas suara mengikuti mesin TTS Android/Chrome yang terpasang.
+    let mcSpeechRun = 0;
+    function speakAsStudioMC(questionText, optionTexts) {
+      return new Promise(resolve => {
+        if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+          resolve(false);
+          return;
+        }
+        const runId = ++mcSpeechRun;
+        window.speechSynthesis.cancel();
+
+        const speak = () => {
+          if (runId !== mcSpeechRun) return resolve(false);
+          const voices = window.speechSynthesis.getVoices() || [];
+          const idVoices = voices.filter(v => /^id(-|$)/i.test(v.lang || ''));
+          const preferred = idVoices.find(v => /google|natural|neural|female| perempuan|indonesia/i.test(v.name || '')) || idVoices[0];
+
+          const lines = [
+            'Perhatian seluruh peserta. Berikut pertanyaannya.',
+            String(questionText || '').replace(/^Soal\s+\d+\s*\/\s*\d+\s*:\s*/i, ''),
+            ...(optionTexts || []).map((option, i) => {
+              const clean = String(option).replace(/^[A-D][.)]\s*/i, '');
+              return `Pilihan ${['A','B','C','D'][i] || ''}. ${clean}`;
+            }),
+            'Silakan berpikir dan bersiap menjawab.'
+          ];
+          const utterance = new SpeechSynthesisUtterance(lines.join('. '));
+          utterance.lang = preferred?.lang || 'id-ID';
+          if (preferred) utterance.voice = preferred;
+          utterance.rate = 0.91;
+          utterance.pitch = 0.92;
+          utterance.volume = 1;
+          let settled = false;
+          const finish = ok => {
+            if (settled) return;
+            settled = true;
+            if (runId === mcSpeechRun) resolve(ok);
+          };
+          utterance.onend = () => finish(true);
+          utterance.onerror = () => finish(false);
+          window.speechSynthesis.speak(utterance);
+          // Pengaman jika mesin suara WebView tidak mengirim event selesai.
+          setTimeout(() => finish(false), Math.max(18000, lines.join(' ').length * 105));
+        };
+
+        if (window.speechSynthesis.getVoices().length) speak();
+        else {
+          let started = false;
+          const startOnce = () => {
+            if (started) return;
+            started = true;
+            window.speechSynthesis.onvoiceschanged = null;
+            speak();
+          };
+          window.speechSynthesis.onvoiceschanged = startOnce;
+          setTimeout(startOnce, 900);
+        }
+      });
+    }
+
     function startQuestionTimer() {
       clearInterval(timerInterval);
       timeRemaining = 15;
@@ -1788,7 +1855,15 @@
         optWrap.appendChild(btn);
       });
 
-      startQuestionTimer();
+      // MC membacakan soal dan opsi terlebih dahulu; hitung mundur dimulai setelah pembacaan.
+      const spokenOptions = item.opts.map((txt, i) => `${labels[i]}. ${txt}`);
+      timeRemaining = 15;
+      app.videotronQuestion.timer = 'MC MEMBACA';
+      speakAsStudioMC(formattedQ, spokenOptions).then(() => {
+        if (app.qIndex === Number(formattedQ.match(/Soal\s+(\d+)/i)?.[1]) - 1) {
+          startQuestionTimer();
+        }
+      });
     }
 
     function handleAnswerChoice(pickedIdx, btnEl, correctIdx) {
@@ -2093,64 +2168,74 @@
       const ctx = canvas.getContext('2d');
 
       const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#040e22');
-      grad.addColorStop(0.5, '#091d42');
-      grad.addColorStop(1, '#040c1d');
+      grad.addColorStop(0, '#071a38');
+      grad.addColorStop(0.55, '#0b2852');
+      grad.addColorStop(1, '#030b1b');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
-      for (let y = 0; y < canvas.height; y += 6) {
-        ctx.fillRect(0, y, canvas.width, 2);
-      }
+      // Garis LED halus agar layar terasa seperti videotron studio.
+      ctx.fillStyle = 'rgba(255,255,255,.035)';
+      for (let y = 0; y < canvas.height; y += 7) ctx.fillRect(0, y, canvas.width, 2);
 
       ctx.strokeStyle = '#f5c96b';
       ctx.lineWidth = 12;
       ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+      ctx.strokeStyle = 'rgba(34,211,238,.75)';
       ctx.lineWidth = 3;
-      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+      ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
 
-      // Header bar: LIVE indicator, Category & Turn on left, Timer on right
-      ctx.fillStyle = 'rgba(11, 28, 64, 0.96)';
-      ctx.fillRect(42, 42, canvas.width - 84, 76);
-
+      // Header videotron: kategori, giliran, dan timer.
+      ctx.fillStyle = 'rgba(3,12,29,.92)';
+      ctx.fillRect(48, 48, canvas.width - 96, 68);
       ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(82, 80, 11, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.arc(82, 82, 10, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fde68a';
-      ctx.font = 'bold 28px Arial';
+      ctx.font = 'bold 27px Arial';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`LIVE VIDEOTRON · ${payload.category}  |  ${payload.turn}`, 108, 81);
+      ctx.fillText(`LIVE STUDIO  •  ${String(payload.category || 'SHIFIR B').toUpperCase()}  •  ${String(payload.turn || '')}`, 110, 82, 1190);
 
       ctx.fillStyle = '#07152e';
-      ctx.fillRect(canvas.width - 220, 54, 162, 52);
-      ctx.strokeStyle = '#67e8f9';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(canvas.width - 220, 54, 162, 52);
-
+      ctx.fillRect(canvas.width - 205, 57, 132, 50);
+      ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 2;
+      ctx.strokeRect(canvas.width - 205, 57, 132, 50);
       ctx.fillStyle = '#67e8f9';
-      ctx.font = 'bold 30px Arial';
+      ctx.font = 'bold 29px Arial';
       ctx.textAlign = 'center';
-      ctx.fillText(`⏱ ${payload.timer}`, canvas.width - 139, 81);
+      ctx.fillText(`⏱ ${payload.timer || ''}`, canvas.width - 139, 82);
 
-      // Clean studio display frame so question & choices only render once in the interactive videotron overlay
-      ctx.fillStyle = 'rgba(6, 17, 40, 0.52)';
-      ctx.fillRect(42, 134, canvas.width - 84, 342);
-      ctx.strokeStyle = 'rgba(245, 201, 107, 0.32)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(42, 134, canvas.width - 84, 342);
+      // Pertanyaan menjadi fokus utama di layar videotron.
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 43px Arial';
+      wrapCanvasText(ctx, payload.question || 'Pertanyaan akan ditampilkan di sini', 95, 205, 1410, 57, 3);
 
-      ctx.fillStyle = '#eab338';
-      ctx.fillRect(42, 490, canvas.width - 84, 34);
-      ctx.fillStyle = '#050914';
-      ctx.font = 'bold 20px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText('SHIFIR B CERDAS CERMAT STUDIO · PILIH JAWABAN LANGSUNG DI LAYAR STUDIO', canvas.width / 2, 507);
+      // Pilihan jawaban ditampilkan langsung di bawah pertanyaan, dua kolom.
+      const options = Array.isArray(payload.options) ? payload.options : [];
+      const positions = [
+        {x: 72, y: 350}, {x: 815, y: 350},
+        {x: 72, y: 448}, {x: 815, y: 448}
+      ];
+      options.slice(0, 4).forEach((option, i) => {
+        const p = positions[i];
+        ctx.fillStyle = 'rgba(2,10,26,.78)';
+        ctx.fillRect(p.x, p.y - 35, 710, 76);
+        ctx.strokeStyle = 'rgba(103,232,249,.72)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(p.x, p.y - 35, 710, 76);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 29px Arial';
+        ctx.textAlign = 'left';
+        wrapCanvasText(ctx, option, p.x + 22, p.y + 2, 665, 34, 2);
+      });
+
+      if (!options.length) {
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 35px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('SELAMAT BERTANDING', canvas.width / 2, 390);
+      }
 
       return new THREE.CanvasTexture(canvas);
     }
@@ -2161,6 +2246,41 @@
     const videotronScreen = new THREE.Mesh(new THREE.BoxGeometry(15.2, 5.3, 0.2), videotronMat);
     videotronScreen.position.set(0, 5.15, -6.82);
     scene.add(videotronScreen);
+
+    // Klik pilihan langsung pada permukaan videotron (bukan panel HTML).
+    const videotronRaycaster = new THREE.Raycaster();
+    const videotronPointer = new THREE.Vector2();
+    renderer.domElement.style.cursor = 'default';
+    renderer.domElement.addEventListener('pointerup', event => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      videotronPointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      videotronPointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      videotronRaycaster.setFromCamera(videotronPointer, camera);
+      const hit = videotronRaycaster.intersectObject(videotronScreen, false)[0];
+      if (!hit || !hit.uv) return;
+
+      const canvasX = hit.uv.x * 1600;
+      const canvasY = (1 - hit.uv.y) * 560;
+      const optionRects = [
+        { x1: 72, x2: 782, y1: 315, y2: 391 },
+        { x1: 815, x2: 1525, y1: 315, y2: 391 },
+        { x1: 72, x2: 782, y1: 413, y2: 489 },
+        { x1: 815, x2: 1525, y1: 413, y2: 489 }
+      ];
+      const picked = optionRects.findIndex(r =>
+        canvasX >= r.x1 && canvasX <= r.x2 && canvasY >= r.y1 && canvasY <= r.y2
+      );
+      if (picked < 0) return;
+
+      const app = window.GameApp;
+      if (!app || app.qIndex >= QUIZ_BANK.length) return;
+      const hiddenButton = document.querySelectorAll('#q-options .opt-choice')[picked];
+      if (!hiddenButton || hiddenButton.disabled) return;
+      if (typeof window.handleAnswerChoice === 'function') {
+        window.handleAnswerChoice(picked, hiddenButton, QUIZ_BANK[app.qIndex].ans);
+      }
+    });
 
     // Realistic Tiered Quiz Podium Builder
     function buildRealisticPodium(accentHex) {
