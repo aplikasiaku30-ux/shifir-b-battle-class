@@ -404,6 +404,122 @@
       html.compact-landscape #quiz-card-box { padding: 5px 8px; }
     }
 
+
+    /* =========================================================
+       VISUAL REFINEMENT — SHIFIR B STUDIO
+       Layout konsisten, hierarki jelas, dan kartu tidak berdesakan.
+    ========================================================== */
+    :root {
+      --studio-navy: #07152b;
+      --studio-blue: #102b52;
+      --studio-gold: #f3c969;
+      --studio-cyan: #66e4f4;
+    }
+    body { background: #050b18; }
+    #top-hud {
+      min-height: 58px;
+      padding: 9px clamp(12px, 2.4vw, 32px);
+      background: linear-gradient(180deg, rgba(3,9,22,.96), rgba(5,13,30,.78), transparent);
+      border-bottom: 1px solid rgba(243,201,105,.16);
+      backdrop-filter: blur(12px);
+    }
+    #top-hud > div:first-child > div:first-child {
+      border-radius: 12px;
+      box-shadow: 0 0 22px rgba(243,201,105,.2);
+    }
+    .ml-glass {
+      background: linear-gradient(145deg, rgba(15,35,69,.96), rgba(5,14,31,.96));
+      border: 1px solid rgba(115,174,224,.24);
+      border-radius: 18px;
+      box-shadow: 0 16px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+      backdrop-filter: blur(14px);
+    }
+    .ml-btn-gold {
+      border-radius: 12px;
+      background: linear-gradient(135deg,#fff0bc 0%,#f3c969 48%,#bd8523 100%);
+      box-shadow: 0 7px 22px rgba(243,201,105,.22), inset 0 1px rgba(255,255,255,.8);
+    }
+    #screen-login {
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(25,91,139,.22), transparent 52%),
+        linear-gradient(135deg,rgba(3,9,22,.64),rgba(4,12,28,.9));
+    }
+    .login-card { border-color: rgba(243,201,105,.32); }
+    #screen-draft, #arena-hud {
+      background: linear-gradient(135deg,rgba(3,9,22,.58),rgba(4,12,28,.78));
+    }
+    #screen-draft > div, #arena-hud > div { min-width: 0; }
+    #avatar-grid { align-items: stretch; }
+    .avatar-choice-card {
+      min-height: 154px;
+      display: grid;
+      grid-template-columns: 74px minmax(0,1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 10px !important;
+      border-radius: 15px !important;
+      background: linear-gradient(145deg,rgba(16,37,70,.96),rgba(5,14,30,.96)) !important;
+      border-color: rgba(132,164,205,.22) !important;
+      overflow: hidden;
+    }
+    .avatar-choice-card.is-selected {
+      border-color: var(--studio-gold) !important;
+      background: linear-gradient(145deg,rgba(86,62,22,.58),rgba(8,20,39,.98)) !important;
+      box-shadow: 0 0 0 1px rgba(243,201,105,.25), 0 10px 24px rgba(0,0,0,.26);
+    }
+    .avatar-illustration {
+      width: 74px; height: 126px; display:flex; align-items:center; justify-content:center;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.12),rgba(4,12,28,.35));
+      overflow:hidden;
+    }
+    .avatar-illustration svg { width:100%; height:100%; display:block; }
+    .avatar-choice-copy { min-width:0; }
+    .avatar-choice-copy .avatar-name { font-size:12px; line-height:1.35; font-weight:900; color:#fff; }
+    .avatar-choice-copy .avatar-role { font-size:10px; line-height:1.45; color:#bdcce0; margin-top:5px; }
+    #selected-av-swatch { box-shadow:0 0 16px currentColor; }
+    #room-slots-grid > div { min-height:74px; }
+    #arena-hud { pointer-events:none; }
+    #arena-hud > * { pointer-events:auto; }
+    #quiz-card-box {
+      border-radius:16px;
+      background:linear-gradient(145deg,rgba(5,17,39,.96),rgba(7,29,57,.92));
+      box-shadow:0 12px 38px rgba(0,0,0,.32),0 0 28px rgba(243,201,105,.10);
+    }
+    .opt-choice {
+      min-height:38px;
+      border-radius:11px !important;
+      line-height:1.35;
+    }
+    #arena-scoreboard > button {
+      min-height:66px;
+      border-radius:13px;
+      backdrop-filter:blur(10px);
+    }
+    .move-pad-btn { border-radius:10px; }
+    .ml-announcer {
+      position:fixed; z-index:60; left:50%; top:50%;
+      width:min(88vw,560px); padding:20px 24px;
+      text-align:center; pointer-events:none;
+      transform:translate(-50%,-50%) scale(.95);
+      border:1px solid rgba(255,225,153,.72); border-radius:20px;
+      background:linear-gradient(145deg,rgba(12,34,68,.97),rgba(4,12,28,.98));
+      box-shadow:0 20px 70px rgba(0,0,0,.55),0 0 42px rgba(243,201,105,.22);
+      transition:opacity .22s ease,transform .22s ease;
+    }
+    .ml-announcer.opacity-100 { opacity:1; }
+    .ml-announcer.opacity-0 { opacity:0; }
+    .ml-announcer.scale-100 { transform:translate(-50%,-50%) scale(1); }
+    .ml-announcer-kicker { color:#75e7f4; font-size:9px; font-weight:900; letter-spacing:.22em; }
+    .ml-announcer-title { margin-top:6px; color:#ffe6a3; font-family:Cinzel,serif; font-size:clamp(19px,3vw,30px); font-weight:900; }
+    .ml-announcer-sub { margin-top:5px; color:#e2e8f0; font-size:12px; font-weight:700; }
+    @media (max-width:700px) {
+      .avatar-choice-card { grid-template-columns:60px minmax(0,1fr); min-height:128px; padding:7px !important; gap:7px; }
+      .avatar-illustration { width:60px; height:106px; }
+      .avatar-choice-copy .avatar-name { font-size:10px; }
+      .avatar-choice-copy .avatar-role { font-size:9px; }
+    }
+
   </style>
 </head>
 <body class="relative w-screen h-screen overflow-hidden bg-[#040814] text-slate-100">
@@ -701,6 +817,13 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Pengumuman pertandingan -->
+  <div id="ml-announcer" class="ml-announcer opacity-0 scale-95" aria-live="polite">
+    <div class="ml-announcer-kicker">SHIFIR B • LIVE STUDIO</div>
+    <div id="announcer-title" class="ml-announcer-title">SELAMAT DATANG</div>
+    <div id="announcer-sub" class="ml-announcer-sub"></div>
   </div>
 
   <!-- =========================================================
@@ -1092,15 +1215,18 @@
     let announcerTimeout = null;
     function showAnnouncer(title, subtitle = '') {
       const box = document.getElementById('ml-announcer');
-      document.getElementById('announcer-title').textContent = title;
-      document.getElementById('announcer-sub').textContent = subtitle;
-      box.classList.remove('opacity-0', 'scale-90');
+      const titleEl = document.getElementById('announcer-title');
+      const subEl = document.getElementById('announcer-sub');
+      if (!box || !titleEl || !subEl) return;
+      titleEl.textContent = title;
+      subEl.textContent = subtitle;
+      box.classList.remove('opacity-0', 'scale-95');
       box.classList.add('opacity-100', 'scale-100');
 
       clearTimeout(announcerTimeout);
       announcerTimeout = setTimeout(() => {
         box.classList.remove('opacity-100', 'scale-100');
-        box.classList.add('opacity-0', 'scale-90');
+        box.classList.add('opacity-0', 'scale-95');
       }, 1750);
     }
 
@@ -1198,6 +1324,45 @@
       showAnnouncer('PILIH AVATAR PELAJAR', `${studentRecord.name.toUpperCase()} MASUK LOBBY`);
     });
 
+    function makeAvatarPreviewSVG(av) {
+      const shirt = av.accentHex;
+      const lower = '#' + av.sarungColor.toString(16).padStart(6, '0');
+      const headwear = '#' + av.capColor.toString(16).padStart(6, '0');
+      const isGirl = av.hijab;
+      return `
+        <svg viewBox="0 0 100 170" role="img" aria-label="Ilustrasi avatar full body">
+          <defs>
+            <linearGradient id="avbg-${av.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${shirt}" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#07152b" stop-opacity=".1"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="50" cy="158" rx="28" ry="5" fill="#020817" opacity=".65"/>
+          ${isGirl ? `
+            <path d="M36 86 Q50 78 64 86 L78 145 Q50 153 22 145Z" fill="${lower}" stroke="#ffffff" stroke-opacity=".18"/>
+            <path d="M34 35 Q50 19 66 35 L74 69 Q70 88 50 90 Q30 88 26 69Z" fill="${headwear}" stroke="#ffffff" stroke-opacity=".35"/>
+            <path d="M37 43 Q50 35 63 43 L60 70 Q50 82 40 70Z" fill="#f2c49e"/>
+          ` : `
+            <path d="M37 84 L63 84 L66 145 L34 145Z" fill="${lower}" stroke="#ffffff" stroke-opacity=".18"/>
+            <path d="M35 30 Q50 17 65 30 L65 45 L35 45Z" fill="${headwear}"/>
+            <ellipse cx="50" cy="43" rx="16" ry="18" fill="#f2c49e"/>
+            <path d="M34 32 Q50 17 66 32 L65 39 Q50 31 35 40Z" fill="#182338"/>
+          `}
+          <path d="M34 78 Q50 70 66 78 L70 111 Q50 120 30 111Z" fill="${shirt}" stroke="#ffffff" stroke-opacity=".45"/>
+          <path d="M39 79 L50 91 L61 79" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M34 84 L24 111 L29 115 L41 96" fill="${shirt}" stroke="#ffffff" stroke-opacity=".35"/>
+          <path d="M66 84 L76 111 L71 115 L59 96" fill="${shirt}" stroke="#ffffff" stroke-opacity=".35"/>
+          <circle cx="27" cy="115" r="4" fill="#f2c49e"/><circle cx="73" cy="115" r="4" fill="#f2c49e"/>
+          <path d="M38 145 L37 157 L47 157 L49 145Z M52 145 L53 157 L63 157 L62 145Z" fill="#172033"/>
+          <path d="M34 157 Q42 153 49 158 L49 164 L30 164Z M51 158 Q59 153 67 157 L70 164 L51 164Z" fill="#080d18"/>
+          <circle cx="44" cy="43" r="1.8" fill="#172033"/><circle cx="56" cy="43" r="1.8" fill="#172033"/>
+          <path d="M45 51 Q50 55 55 51" fill="none" stroke="#a34c54" stroke-width="1.8" stroke-linecap="round"/>
+          ${av.glasses ? '<rect x="37" y="39" width="12" height="8" rx="3" fill="none" stroke="#172033" stroke-width="2"/><rect x="51" y="39" width="12" height="8" rx="3" fill="none" stroke="#172033" stroke-width="2"/><path d="M49 42H51" stroke="#172033" stroke-width="2"/>' : ''}
+          ${!isGirl && av.peci ? `<path d="M34 28 Q50 22 66 28 L64 34 Q50 30 36 34Z" fill="${headwear}" stroke="#ffffff" stroke-opacity=".4"/>` : ''}
+          <path d="M30 87 L22 101 L30 112" fill="none" stroke="#f5c96b" stroke-width="2" opacity=".8"/>
+        </svg>`;
+    }
+
     function renderAvatarDraft() {
       const app = window.GameApp;
       const grid = document.getElementById('avatar-grid');
@@ -1207,22 +1372,23 @@
         const selected = av.id === app.selectedAvatarId;
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `p-2.5 rounded-xl border text-left transition cursor-pointer ${
-          selected
-            ? 'bg-amber-400/20 border-[#f5c96b] shadow-[0_0_18px_rgba(245,201,107,0.3)]'
-            : 'bg-slate-950/75 border-slate-700/80 hover:border-cyan-400/60'
-        }`;
+        card.className = `avatar-choice-card ${selected ? 'is-selected' : ''}`;
+        card.setAttribute('aria-pressed', selected ? 'true' : 'false');
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-1 mb-1.5">
-            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${
-              av.gender === 'Cewek'
-                ? 'bg-pink-500/20 text-pink-200 border border-pink-400/40'
-                : 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-            }">${av.gender}</span>
-            <span class="w-3 h-3 rounded-full" style="background:${av.accentHex}"></span>
+          <div class="avatar-illustration">${makeAvatarPreviewSVG(av)}</div>
+          <div class="avatar-choice-copy">
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${
+                av.gender === 'Cewek'
+                  ? 'bg-pink-500/20 text-pink-200 border border-pink-400/40'
+                  : 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
+              }">${av.gender}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${av.accentHex}"></span>
+            </div>
+            <div class="avatar-name">${av.name}</div>
+            <div class="avatar-role">${av.role}</div>
+            <div class="mt-2 text-[9px] font-black tracking-wider ${selected ? 'text-amber-200' : 'text-cyan-200'}">${selected ? '✓ DIPILIH' : 'PILIH AVATAR'}</div>
           </div>
-          <div class="text-xs font-extrabold text-white leading-tight">${av.name}</div>
-          <div class="text-[10px] text-slate-300 mt-0.5 line-clamp-1">${av.role}</div>
         `;
         card.addEventListener('click', () => {
           SoundEngine.sfxClick();
@@ -1335,8 +1501,17 @@
         return;
       }
 
+      const alreadyInRoom = app.roomPlayers.some(p => p.student && p.student.id === rec.id);
+      if (alreadyInRoom) {
+        msg.textContent = 'Murid ini sudah terdaftar di room.';
+        return;
+      }
       const emptyIdx = app.roomPlayers.findIndex(p => !p.student);
-      const targetIdx = emptyIdx !== -1 ? emptyIdx : Math.min(4, app.selectedSlotIndex);
+      if (emptyIdx === -1) {
+        msg.textContent = 'Room sudah penuh (5/5 murid).';
+        return;
+      }
+      const targetIdx = emptyIdx;
 
       app.roomPlayers[targetIdx] = {
         student: rec,
@@ -1755,11 +1930,18 @@
 
       window.addEventListener('keydown', e => {
         const k = e.key.toLowerCase();
+        if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
         if (k === 'w' || e.key === 'ArrowUp') padState.up = true;
         if (k === 's' || e.key === 'ArrowDown') padState.down = true;
         if (k === 'a' || e.key === 'ArrowLeft') padState.left = true;
         if (k === 'd' || e.key === 'ArrowRight') padState.right = true;
         syncMovementVector(0, 0);
+      });
+
+      window.addEventListener('blur', () => {
+        Object.keys(padState).forEach(k => padState[k] = false);
+        syncMovementVector(0, 0);
+        resetKnob();
       });
 
       window.addEventListener('keyup', e => {
@@ -1822,7 +2004,10 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(initialSize.width, initialSize.height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.appendChild(renderer.domElement);
@@ -1876,11 +2061,12 @@
       const lines = [];
       let line = '';
 
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line ? `${line} ${words[i]}` : words[i];
+      let wordIndex = 0;
+      for (; wordIndex < words.length; wordIndex++) {
+        const testLine = line ? `${line} ${words[wordIndex]}` : words[wordIndex];
         if (ctx.measureText(testLine).width > maxWidth && line) {
           lines.push(line);
-          line = words[i];
+          line = words[wordIndex];
           if (lines.length >= maxLines) break;
         } else {
           line = testLine;
@@ -1888,7 +2074,7 @@
       }
       if (line && lines.length < maxLines) {
         lines.push(line);
-      } else if (i < words.length && lines.length === maxLines) {
+      } else if (wordIndex < words.length && lines.length === maxLines) {
         lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
       }
 
@@ -2050,149 +2236,107 @@
       return new THREE.CanvasTexture(canvas);
     }
 
-    // Human-Proportioned Student Avatar Builder (Cowok & Cewek)
+    // Full-body cartoon student rig: kepala, badan, lengan, tangan,
+    // kaki, sepatu, busana dan aksesori. Struktur rig tetap kompatibel
+    // dengan animasi jalan, idle, reaksi benar/salah.
     function buildStudentAvatar(avSpec) {
       const group = new THREE.Group();
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c29b, roughness: 0.62 });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: avSpec.shirtColor, roughness: 0.55 });
-      const lowerMat = new THREE.MeshStandardMaterial({ color: avSpec.sarungColor, roughness: 0.68 });
-      const capMat = new THREE.MeshStandardMaterial({ color: avSpec.capColor, roughness: 0.5 });
-      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45 });
-
+      const mat = (color, roughness = 0.68, metalness = 0) =>
+        new THREE.MeshStandardMaterial({ color, roughness, metalness });
+      const skinMat = mat(0xf1c29b, 0.78);
+      const shirtMat = mat(avSpec.shirtColor, 0.62);
+      const lowerMat = mat(avSpec.sarungColor, 0.72);
+      const capMat = mat(avSpec.capColor, 0.56);
+      const shoeMat = mat(0x111827, 0.48);
+      const trimMat = mat(avSpec.accentNum, 0.38, 0.18);
+      const darkMat = mat(0x182338, 0.7);
       const hipGroup = new THREE.Group();
-      hipGroup.position.y = 0.84;
+      hipGroup.position.y = 0.72;
       group.add(hipGroup);
 
-      const leftLeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.52, 6, 12), lowerMat);
-      leftLeg.position.set(-0.15, -0.34, 0);
-      leftLeg.castShadow = true;
+      const makeMesh = (geometry, material, parent, position, scale) => {
+        const mesh = new THREE.Mesh(geometry, material);
+        if (position) mesh.position.set(...position);
+        if (scale) mesh.scale.set(...scale);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
 
-      const rightLeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.52, 6, 12), lowerMat);
-      rightLeg.position.set(0.15, -0.34, 0);
-      rightLeg.castShadow = true;
-
-      const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.3), shoeMat);
-      leftShoe.position.set(0, -0.32, 0.05);
-      leftLeg.add(leftShoe);
-
-      const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.3), shoeMat);
-      rightShoe.position.set(0, -0.32, 0.05);
-      rightLeg.add(rightShoe);
-
-      hipGroup.add(leftLeg, rightLeg);
+      // Lower body and shoes. A modest gap between feet keeps the silhouette clear.
+      const leftLeg = makeMesh(new THREE.CapsuleGeometry(0.105, 0.48, 6, 12), lowerMat, hipGroup, [-0.145, -0.34, 0]);
+      const rightLeg = makeMesh(new THREE.CapsuleGeometry(0.105, 0.48, 6, 12), lowerMat, hipGroup, [0.145, -0.34, 0]);
+      makeMesh(new THREE.BoxGeometry(0.19, 0.105, 0.31), shoeMat, leftLeg, [0, -0.30, 0.055]);
+      makeMesh(new THREE.BoxGeometry(0.19, 0.105, 0.31), shoeMat, rightLeg, [0, -0.30, 0.055]);
+      makeMesh(new THREE.BoxGeometry(0.19, 0.025, 0.25), trimMat, leftLeg, [0, -0.245, 0.07]);
+      makeMesh(new THREE.BoxGeometry(0.19, 0.025, 0.25), trimMat, rightLeg, [0, -0.245, 0.07]);
 
       if (avSpec.hijab) {
-        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 0.68, 20), lowerMat);
-        skirt.position.set(0, -0.32, 0);
-        skirt.castShadow = true;
-        hipGroup.add(skirt);
+        const skirt = makeMesh(new THREE.CylinderGeometry(0.22, 0.37, 0.76, 24), lowerMat, hipGroup, [0, -0.31, 0]);
+        skirt.scale.z = 0.88;
+        makeMesh(new THREE.TorusGeometry(0.29, 0.025, 8, 28), trimMat, hipGroup, [0, -0.67, 0]);
+      } else {
+        // Long modest sarung with subtle woven stripe details.
+        const sarung = makeMesh(new THREE.CylinderGeometry(0.22, 0.27, 0.66, 24), lowerMat, hipGroup, [0, -0.30, 0]);
+        sarung.scale.z = 0.82;
+        for (let y = -0.55; y <= -0.12; y += 0.14) {
+          const stripe = makeMesh(new THREE.TorusGeometry(0.235, 0.009, 5, 24), trimMat, hipGroup, [0, y, 0]);
+          stripe.scale.z = 0.82;
+        }
       }
 
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.46, 8, 16), shirtMat);
-      torso.position.set(0, 0.34, 0);
-      torso.castShadow = true;
-      hipGroup.add(torso);
+      // Torso, collar, front buttons and waist trim.
+      const torso = makeMesh(new THREE.CapsuleGeometry(0.245, 0.42, 8, 18), shirtMat, hipGroup, [0, 0.31, 0], [1.08, 1, 0.88]);
+      makeMesh(new THREE.CylinderGeometry(0.085, 0.095, 0.10, 16), skinMat, hipGroup, [0, 0.65, 0]);
+      makeMesh(new THREE.TorusGeometry(0.16, 0.018, 7, 24), trimMat, hipGroup, [0, 0.54, 0.015]);
+      for (let i = 0; i < 3; i++) {
+        makeMesh(new THREE.SphereGeometry(0.018, 8, 8), trimMat, hipGroup, [0, 0.40 - i * 0.09, 0.214]);
+      }
+      makeMesh(new THREE.BoxGeometry(0.34, 0.40, 0.15), darkMat, hipGroup, [0, 0.30, -0.22]); // tas
 
-      const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 0.16), shoeMat);
-      backpack.position.set(0, 0.36, -0.22);
-      backpack.castShadow = true;
-      hipGroup.add(backpack);
+      // Shoulder joints and arms, kept as direct rig references for animation.
+      const leftArm = makeMesh(new THREE.CapsuleGeometry(0.075, 0.37, 6, 12), shirtMat, hipGroup, [-0.30, 0.39, 0.015]);
+      const rightArm = makeMesh(new THREE.CapsuleGeometry(0.075, 0.37, 6, 12), shirtMat, hipGroup, [0.30, 0.39, 0.015]);
+      leftArm.rotation.z = 0.16;
+      rightArm.rotation.z = -0.16;
+      makeMesh(new THREE.SphereGeometry(0.078, 14, 12), skinMat, leftArm, [0, -0.245, 0.015]);
+      makeMesh(new THREE.SphereGeometry(0.078, 14, 12), skinMat, rightArm, [0, -0.245, 0.015]);
 
-      const book = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.22, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x047857, roughness: 0.5 })
-      );
-      book.position.set(0.14, 0.34, 0.23);
-      book.rotation.set(-0.2, 0.25, 0.15);
-      hipGroup.add(book);
-
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.12, 14), skinMat);
-      neck.position.set(0, 0.72, 0);
-      hipGroup.add(neck);
-
+      // Head and expressive face.
       const headGroup = new THREE.Group();
-      headGroup.position.set(0, 0.96, 0.02);
+      headGroup.position.set(0, 0.91, 0.035);
       hipGroup.add(headGroup);
-
-      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 24), skinMat);
-      headMesh.castShadow = true;
-      headGroup.add(headMesh);
-
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), eyeMat);
-      leftEye.position.set(-0.075, 0.02, 0.21);
-      const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), eyeMat);
-      rightEye.position.set(0.075, 0.02, 0.21);
-      headGroup.add(leftEye, rightEye);
-
-      const smile = new THREE.Mesh(
-        new THREE.BoxGeometry(0.08, 0.015, 0.02),
-        new THREE.MeshBasicMaterial({ color: 0x9f1239 })
-      );
-      smile.position.set(0, -0.06, 0.22);
-      headGroup.add(smile);
+      makeMesh(new THREE.SphereGeometry(0.235, 28, 24), skinMat, headGroup, [0, 0, 0], [0.96, 1.08, 0.92]);
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x172033, roughness: 0.35 });
+      makeMesh(new THREE.SphereGeometry(0.027, 12, 10), eyeMat, headGroup, [-0.078, 0.025, 0.255]);
+      makeMesh(new THREE.SphereGeometry(0.027, 12, 10), eyeMat, headGroup, [0.078, 0.025, 0.255]);
+      makeMesh(new THREE.SphereGeometry(0.012, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), headGroup, [-0.085, 0.036, 0.267]);
+      makeMesh(new THREE.SphereGeometry(0.012, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), headGroup, [0.071, 0.036, 0.267]);
+      const smile = makeMesh(new THREE.TorusGeometry(0.045, 0.009, 6, 18, Math.PI), new THREE.MeshBasicMaterial({ color: 0x9f4b54 }), headGroup, [0, -0.075, 0.265]);
+      smile.rotation.z = Math.PI;
 
       if (avSpec.hijab) {
-        const hijabDome = new THREE.Mesh(new THREE.SphereGeometry(0.255, 24, 24), capMat);
-        hijabDome.position.set(0, 0.03, -0.01);
-        hijabDome.castShadow = true;
-
-        const hijabShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.31, 0.34, 20), capMat);
-        hijabShoulder.position.set(0, -0.17, -0.02);
-        hijabShoulder.castShadow = true;
-
-        headGroup.add(hijabDome, hijabShoulder);
+        makeMesh(new THREE.SphereGeometry(0.255, 24, 20), capMat, headGroup, [0, 0.045, -0.018], [1.03, 1.05, 0.98]);
+        makeMesh(new THREE.CylinderGeometry(0.22, 0.31, 0.38, 24), capMat, headGroup, [0, -0.17, -0.015]);
+        makeMesh(new THREE.TorusGeometry(0.25, 0.018, 8, 28), trimMat, headGroup, [0, -0.31, 0.005]);
+        // Face opening keeps eyes and smile visible.
       } else {
-        const hairCap = new THREE.Mesh(
-          new THREE.SphereGeometry(0.236, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
-          shoeMat
-        );
-        hairCap.position.set(0, 0.02, -0.01);
-        headGroup.add(hairCap);
-
+        makeMesh(new THREE.SphereGeometry(0.238, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.53), darkMat, headGroup, [0, 0.035, -0.015]);
         if (avSpec.peci) {
-          const peci = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.14, 20), capMat);
-          peci.position.set(0, 0.23, 0);
-          peci.castShadow = true;
-          headGroup.add(peci);
+          makeMesh(new THREE.CylinderGeometry(0.17, 0.18, 0.13, 24), capMat, headGroup, [0, 0.235, 0]);
+          makeMesh(new THREE.TorusGeometry(0.17, 0.012, 6, 24), trimMat, headGroup, [0, 0.18, 0]);
         }
       }
 
       if (avSpec.glasses) {
-        const frameMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
-        const lensL = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.015), frameMat);
-        lensL.position.set(-0.075, 0.025, 0.225);
-        const lensR = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.015), frameMat);
-        lensR.position.set(0.075, 0.025, 0.225);
-        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 0.015), frameMat);
-        bridge.position.set(0, 0.025, 0.225);
-        headGroup.add(lensL, lensR, bridge);
+        const frameMat = mat(0x172033, 0.32, 0.15);
+        makeMesh(new THREE.TorusGeometry(0.052, 0.009, 6, 18), frameMat, headGroup, [-0.078, 0.025, 0.275]);
+        makeMesh(new THREE.TorusGeometry(0.052, 0.009, 6, 18), frameMat, headGroup, [0.078, 0.025, 0.275]);
+        makeMesh(new THREE.BoxGeometry(0.055, 0.012, 0.012), frameMat, headGroup, [0, 0.025, 0.275]);
       }
 
-      const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.42, 6, 10), shirtMat);
-      leftArm.position.set(-0.29, 0.45, 0);
-      leftArm.rotation.z = 0.14;
-      leftArm.castShadow = true;
-
-      const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.42, 6, 10), shirtMat);
-      rightArm.position.set(0.29, 0.45, 0.04);
-      rightArm.rotation.set(-0.28, 0, -0.14);
-      rightArm.castShadow = true;
-
-      hipGroup.add(leftArm, rightArm);
-
-      return {
-        group,
-        hipGroup,
-        headGroup,
-        leftLeg,
-        rightLeg,
-        leftArm,
-        rightArm,
-        shirtMat,
-        lowerMat,
-        capMat
-      };
+      return { group, hipGroup, headGroup, leftLeg, rightLeg, leftArm, rightArm, shirtMat, lowerMat, capMat };
     }
 
     // Create 5 Studio Podiums + 5 Controllable Student Avatars
@@ -2320,10 +2464,24 @@
         const displayName = roomP.student ? roomP.name : `Peserta ${idx + 1}`;
 
         if (slotObj.appliedAvatarId !== avSpec.id) {
+          // Rebuild the rig so hijab/peci/kacamata and gender-specific clothing
+          // actually change with the selected avatar, not just their colors.
+          scene.remove(slotObj.rig.group);
+          slotObj.rig.group.traverse(obj => {
+            if (obj.isMesh) {
+              obj.geometry.dispose();
+              if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+              else if (obj.material) obj.material.dispose();
+            }
+          });
+          slotObj.rig = buildStudentAvatar(avSpec);
+          slotObj.rig.group.position.set(
+            slotObj.podium.group.position.x,
+            slotObj.podium.deckHeight,
+            slotObj.podium.group.position.z + 1.55
+          );
+          scene.add(slotObj.rig.group);
           slotObj.appliedAvatarId = avSpec.id;
-          slotObj.rig.shirtMat.color.setHex(avSpec.shirtColor);
-          slotObj.rig.lowerMat.color.setHex(avSpec.sarungColor);
-          slotObj.rig.capMat.color.setHex(avSpec.capColor);
           slotObj.podium.accentBand.material.color.setHex(avSpec.accentNum);
           slotObj.podium.accentBand.material.emissive.setHex(avSpec.accentNum);
           slotObj.plateMat.map = createNameplateTexture(idx + 1, displayName, avSpec.accentNum);
@@ -2389,7 +2547,7 @@
           slotObj.rig.rightLeg.rotation.x = -swing;
           slotObj.rig.leftArm.rotation.x = -swing * 0.7;
           slotObj.rig.rightArm.rotation.x = swing * 0.7;
-          slotObj.rig.hipGroup.position.y = 0.84 + Math.abs(Math.cos(slotObj.walkPhase)) * 0.05;
+          slotObj.rig.hipGroup.position.y = 0.72 + Math.abs(Math.cos(slotObj.walkPhase)) * 0.05;
         } else if (st.reactionTimers[idx] <= 0) {
           const isFocus =
             (st.phase === 'arena' && idx === st.activeSlot) ||
@@ -2402,7 +2560,7 @@
           slotObj.rig.rightArm.rotation.x *= 0.82;
           slotObj.rig.leftArm.rotation.z = 0.14 + Math.sin(t * idleSpd + idx) * idleAmp;
           slotObj.rig.rightArm.rotation.z = -0.14 - Math.sin(t * idleSpd + idx) * idleAmp;
-          slotObj.rig.hipGroup.position.y = 0.84 + Math.abs(Math.sin(t * idleSpd + idx)) * idleAmp;
+          slotObj.rig.hipGroup.position.y = 0.72 + Math.abs(Math.sin(t * idleSpd + idx)) * idleAmp;
           if (!isFocus) {
             slotObj.rig.group.rotation.y = THREE.MathUtils.lerp(slotObj.rig.group.rotation.y, 0, 0.08);
           }
